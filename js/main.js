@@ -1618,6 +1618,18 @@
 
       var DGS_EVENTS = [
         {
+          id: 'https://files.leadconnectorhq.com/file/6b0ecf8d927691569cf48a41/business-show-australia.png', w: 1000, h: 750,
+          alt: 'Business Show Australia 2026',
+          title: 'Business Show Australia 2026',
+          year: 2026
+        },
+        {
+          id: 'https://files.leadconnectorhq.com/file/6b0ed12f3abd65885587aeb1/start-up-summit-1.png', w: 1000, h: 750,
+          alt: 'Start-Up Summit',
+          title: 'Start-Up Summit',
+          year: 2026
+        },
+        {
           id: 'https://files.leadconnectorhq.com/file/6b03a02fd40dd20617aff762/pcti.jpg', w: 1000, h: 750,
           alt: 'PCTI',
           title: 'PCTI',
