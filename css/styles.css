@@ -29222,6 +29222,15 @@ html.dgs-pl-lock body {
   color: #00B39F;
 }
 
+/* About only: the line sits beside the album button, so it stays a step
+   below a section heading and doesn't compete with the button. */
+.dgs-culture .dgs-culture__cta p:where(.dgs-css-photo,.dgs-css-photo *) {
+  font-size: clamp(1.35rem, 1.05rem + 1.1vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  max-inline-size: 32ch;
+}
+
 /* the section ends with the CTA row: bottom space matches the gap above it */
 .dgs-culture.dgs-culture:where(.dgs-css-photo,.dgs-css-photo *) {
   padding-bottom: clamp(3rem, 5vw, 4.5rem) !important;
