@@ -21,7 +21,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <!-- CDN (use this line when pasting into GHL): <link rel="stylesheet" href="https://dgs-assets.vercel.app/css/styles.css"> -->
+  <!-- CDN (use this line when pasting into GHL): <link rel="stylesheet" href="https://dgs-omega.vercel.app/css/styles.css"> -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.25/dist/lenis.css">
 
@@ -71,10 +71,10 @@
   </script>
 </head>
 
-<body class="dgs-page dgs-css-growth-hub dgs-css-growth-insights dgs-css-growth-article">
+<body class="dgs-page dgs-css-growth-hub dgs-css-growth-insights dgs-css-growth-article dgs-css-photo">
   <!-- GHL drops <body> classes, and this page's CSS is scoped to them. KEEP THIS when pasting into GHL,
        above the page content, so the page is styled from the first paint (not when main.js loads). -->
-  <script>document.body.classList.add('dgs-page', 'dgs-css-growth-hub', 'dgs-css-growth-insights', 'dgs-css-growth-article');</script>
+  <script>document.body.classList.add('dgs-page', 'dgs-css-growth-hub', 'dgs-css-growth-insights', 'dgs-css-growth-article', 'dgs-css-photo');</script>
 
   <!-- HEADER / NAVIGATION -->
   <!-- dgs:include:navbar:start | AUTO-GENERATED from includes/navbar.html — edit that file, then run: npm run build:includes -->
@@ -605,12 +605,13 @@
 </header>
 <!-- dgs:include:navbar:end -->
 
-  <main data-dgs-js="growth-article" data-dgs-css="dgs-css-growth-hub dgs-css-growth-insights dgs-css-growth-article">
+  <main data-dgs-js="growth-article" data-dgs-css="dgs-css-growth-hub dgs-css-growth-insights dgs-css-growth-article dgs-css-photo">
     <!-- HERO SECTION -->
-    <section class="dgs-hero dgs-service-hero" id="dgs-growth-hub-hero">
-      <!-- Duotone photo backdrop: grayscale base, navy/teal colour blend, then a scrim -->
-      <div class="dgs-hero-duotone dgs-il-d9cdb6dd0a" aria-hidden="true"
-       >
+    <section class="dgs-hero dgs-service-hero dgs-hero--photo" id="dgs-growth-hub-hero">
+      <!-- Real DGS photograph (DGS Album: codex-workshop-singapore), graded toward navy by the scrim -->
+      <div class="dgs-hero-photo" aria-hidden="true">
+        <img src="https://dgs-omega.vercel.app/images/album/codex-workshop-singapore.webp" alt="" width="2000" height="1500"
+          fetchpriority="high" decoding="async" class="dgs-no-fade" style="--focus: 50% 55%">
       </div>
       <div class="dgs-hero-scrim" aria-hidden="true"></div>
       <div class="dgs-hero-mesh-overlay"></div>
@@ -652,6 +653,9 @@
           </div>
         </div>
       </div>
+      <a class="dgs-hero-photo-cap" href="/about/album">Codex Workshop, Singapore &middot; 2026<svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7" /></svg><span class="dgs-sr-only">, see the DGS Album</span></a>
     </section>
 
     <!-- JUMP NAV: becomes sticky once it hits the viewport top -->
@@ -669,7 +673,7 @@
     <section class="dgs-hub-section dgs-section--light dgs-ghi dgs-ga" id="learn">
       <div class="dgs-container">
         <!-- Featured Insight -->
-        <a href="/growth-hub/ai-readiness-test" class="dgs-ghi-featured dgs-reveal" data-cat="ai-strategy">
+        <a href="/growth-hub/ai-readiness-test" class="dgs-ghi-featured dgs-pe-feature dgs-reveal" data-cat="ai-strategy">
           <div class="dgs-ghi-featured-media">
             <img src="https://dgs-omega.vercel.app/images/opt/6a916b4b8ff22d3a754353a3.webp" alt="Interactive AI readiness assessment dashboard" loading="lazy">
           </div>
@@ -686,7 +690,7 @@
         <h3 class="dgs-ghi-section-label dgs-reveal">Thought Leadership</h3>
         <p class="dgs-ghi-section-intro dgs-reveal">Perspective before tactics. Where AI, leadership, and business
           systems are heading, and what it means for your next decision.</p>
-        <div class="dgs-ga-related-grid dgs-reveal">
+        <div class="dgs-ga-related-grid dgs-pe-lead dgs-reveal">
 
           <a href="/growth-hub/ai-ceo-five-questions" class="dgs-ga-related-card dgs-reveal">
             <div class="dgs-ga-related-media"><img src="https://dgs-omega.vercel.app/images/opt/6aa211688d826740050461bc.webp" alt="" loading="lazy"></div>
@@ -760,8 +764,10 @@
           <p>Use it this week or it doesn't belong here.</p>
         </div>
 
-        <div class="dgs-resource-grid dgs-reveal">
-          <a href="/growth-hub/ai-readiness-checklist" class="dgs-resource-card dgs-reveal">
+        <div class="dgs-rail dgs-rail--cards dgs-reveal" data-dgs-rail data-rail-label="Practical resources">
+          <div class="dgs-rail__viewport">
+        <div class="dgs-resource-grid dgs-rail__track" tabindex="0" role="group" aria-label="Practical resources. Use the arrow keys or drag to browse.">
+          <a href="/growth-hub/ai-readiness-checklist" class="dgs-resource-card dgs-rail__item">
             <div class="dgs-resource-media">
               <img loading="lazy" decoding="async" alt="AI Readiness Checklist cover"
                 src="https://dgs-omega.vercel.app/images/opt/6aa210a8ad2361f5d37d6a0b.webp">
@@ -780,7 +786,7 @@
             </div>
           </a>
 
-          <a href="/growth-hub/sop-template-pack" class="dgs-resource-card dgs-reveal">
+          <a href="/growth-hub/sop-template-pack" class="dgs-resource-card dgs-rail__item">
             <div class="dgs-resource-media">
               <img loading="lazy" decoding="async" alt="SOP Template Pack cover"
                 src="https://dgs-omega.vercel.app/images/opt/6aa210a8ad2361f5d37d6a14.webp">
@@ -799,7 +805,7 @@
             </div>
           </a>
 
-          <a href="/growth-hub/speed-to-lead-playbook" class="dgs-resource-card dgs-reveal">
+          <a href="/growth-hub/speed-to-lead-playbook" class="dgs-resource-card dgs-rail__item">
             <div class="dgs-resource-media">
               <img loading="lazy" decoding="async" alt="Speed-to-Lead Playbook cover"
                 src="https://dgs-omega.vercel.app/images/opt/6aa210a8bfc1456f8c921903.webp">
@@ -818,7 +824,7 @@
             </div>
           </a>
 
-          <a href="/growth-hub/remote-onboarding-checklist" class="dgs-resource-card dgs-reveal">
+          <a href="/growth-hub/remote-onboarding-checklist" class="dgs-resource-card dgs-rail__item">
             <div class="dgs-resource-media">
               <img loading="lazy" decoding="async" alt="Remote Onboarding Checklist cover"
                 src="https://dgs-omega.vercel.app/images/opt/6aa210a866840b0458dddb5c.webp">
@@ -837,7 +843,7 @@
             </div>
           </a>
 
-          <a href="/growth-hub/compliance-calendar-template" class="dgs-resource-card dgs-reveal">
+          <a href="/growth-hub/compliance-calendar-template" class="dgs-resource-card dgs-rail__item">
             <div class="dgs-resource-media">
               <img loading="lazy" decoding="async" alt="Compliance Calendar Template cover"
                 src="https://dgs-omega.vercel.app/images/opt/6aa210a866840b0458dddb58.webp">
@@ -855,6 +861,8 @@
               </div>
             </div>
           </a>
+        </div>
+          </div>
         </div>
       </div>
     </section>
@@ -931,10 +939,15 @@
         <div class="dgs-hub-head dgs-reveal">
           <h2>Community</h2>
           <p>Live events, workshops, webinars, and speaking engagements for modern operators.</p>
+          <a class="dgs-pe-link" href="/about/album">See where we've been in the DGS Album<svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" /></svg></a>
         </div>
 
-        <div class="dgs-conn-list dgs-reveal">
-          <a href="/growth-hub/adaptive-leadership-for-a-changing-world" class="dgs-conn-card">
+        <div class="dgs-rail dgs-rail--events dgs-reveal" data-dgs-rail data-rail-label="Community events">
+          <div class="dgs-rail__viewport">
+        <div class="dgs-conn-list dgs-rail__track" tabindex="0" role="group" aria-label="Community events. Use the arrow keys or drag to browse.">
+          <a href="/growth-hub/adaptive-leadership-for-a-changing-world" class="dgs-conn-card dgs-rail__item">
             <div class="dgs-conn-media">
               <img src="https://dgs-omega.vercel.app/images/opt/event-adaptive-leadership-2026.webp"
                 alt="Silhouetted leader standing on a rocky summit above a city skyline at sunrise" loading="lazy">
@@ -950,7 +963,7 @@
               </div>
             </div>
           </a>
-          <a href="/growth-hub/top-40-filipino-founders-on-linkedin" class="dgs-conn-card">
+          <a href="/growth-hub/top-40-filipino-founders-on-linkedin" class="dgs-conn-card dgs-rail__item">
             <div class="dgs-conn-media">
               <img src="https://dgs-omega.vercel.app/images/opt/event-top-40-filipino-founders-2026.webp"
                 alt="Honorees on stage in front of The Top 40 backdrop at the awarding ceremony" loading="lazy">
@@ -966,7 +979,7 @@
               </div>
             </div>
           </a>
-          <a href="/growth-hub/recruitment-reimagined" class="dgs-conn-card">
+          <a href="/growth-hub/recruitment-reimagined" class="dgs-conn-card dgs-rail__item">
             <div class="dgs-conn-media">
               <img src="https://dgs-omega.vercel.app/images/opt/event-recruitment-reimagined-2026.webp"
                 alt="Faith Natividad speaking with a microphone in front of a presentation screen" loading="lazy">
@@ -982,7 +995,7 @@
               </div>
             </div>
           </a>
-          <a href="/growth-hub/future-of-agencies-cebu-summit" class="dgs-conn-card">
+          <a href="/growth-hub/future-of-agencies-cebu-summit" class="dgs-conn-card dgs-rail__item">
             <div class="dgs-conn-media">
               <img src="https://dgs-omega.vercel.app/images/opt/event-future-of-agencies-cebu-2026.webp"
                 alt="Cebu Summit 2026 title art in bold yellow type on a blue tropical background" loading="lazy">
@@ -998,7 +1011,7 @@
               </div>
             </div>
           </a>
-          <a href="/growth-hub/ai-linkedin-b2b-growth-accelerator" class="dgs-conn-card">
+          <a href="/growth-hub/ai-linkedin-b2b-growth-accelerator" class="dgs-conn-card dgs-rail__item">
             <div class="dgs-conn-media">
               <img src="https://dgs-omega.vercel.app/images/opt/event-ai-linkedin-b2b-growth-2026.webp"
                 alt="Faith Natividad presenting with a microphone beside a flip chart" loading="lazy">
@@ -1014,7 +1027,7 @@
               </div>
             </div>
           </a>
-          <a href="/growth-hub/from-operator-to-orchestrator-batch-2" class="dgs-conn-card">
+          <a href="/growth-hub/from-operator-to-orchestrator-batch-2" class="dgs-conn-card dgs-rail__item">
             <div class="dgs-conn-media">
               <img src="https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97a560c7069f4fc7ad5d92.jpg"
                 alt="Professionals collaborating around laptops during a hands-on business workshop" loading="lazy">
@@ -1031,6 +1044,8 @@
               </div>
             </div>
           </a>
+        </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1321,13 +1336,12 @@
     <script>
       (function () {
         var s = document.createElement('script');
-        s.src = 'https://dgs-assets.vercel.app/js/main.js';
+        s.src = 'https://dgs-omega.vercel.app/js/main.js';
         s.async = false;
         document.body.appendChild(s);
       })();
     </script>
-    main.js now also contains the Growth Hub article code, so the
-    separate dgs-growth-article.js load is no longer needed. -->
+    main.js contains the Growth Hub article code (it activates through data-dgs-js="growth-article" on <main>), so no separate script is needed. -->
   <script src="js/main.js"></script>
   <!-- Jump nav "stays stuck past the Learn widget" fix — page-scoped
        inline script (same pattern as the FAQ accordion script right

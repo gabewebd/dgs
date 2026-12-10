@@ -1591,6 +1591,127 @@
      older published pages still have their own inline copy.
      ════════════════════════════════════════════════════════════ */
 
+  /* ════════════════════════════════════════════════════════════
+     DGS PHOTO LIBRARY: the single source for every DGS photograph
+     used by the events gallery (About/Growth Hub), the About culture
+     section, the Growth Hub hero rails and the DGS Album (/about/album).
+
+     One entry per photo, newest first:
+       slug   file name of the optimised copies in images/album/
+              (<slug>.webp, longest edge 2000px) and images/album/thumb/
+              (<slug>.webp, longest edge 960px). Regenerate both with
+              `python scripts/build-album-images.py` after adding a photo.
+       src    the original upload (kept for the events gallery and as the
+              source the build script downloads from).
+       w, h   the events-gallery tile hint (unchanged from the original
+              gallery); pw, ph are the photo's real pixel size, used by
+              the album to keep each photo's own proportions.
+       cat    the album collection key (see DGS_ALBUM_COLLECTIONS).
+       title  the caption, exactly as published in the events gallery.
+       alt    what the photo shows, for screen readers.
+
+     To add a photo: add an entry here (newest at the top), run the build
+     script, push. The gallery, the album and its counts update from this
+     list; nothing else needs editing.
+     ════════════════════════════════════════════════════════════ */
+  var DGS_PHOTO_LIBRARY = [
+    { slug: 'business-show-australia-2026', src: 'https://files.leadconnectorhq.com/file/6b0ecf8d927691569cf48a41/business-show-australia.png', w: 1000, h: 750, pw: 1440, ph: 1800, cat: 'summits', year: 2026,
+      title: 'Business Show Australia 2026', alt: 'Attendees at the entrance to Business Show Australia 2026' },
+    { slug: 'start-up-summit', src: 'https://files.leadconnectorhq.com/file/6b0ed12f3abd65885587aeb1/start-up-summit-1.png', w: 1000, h: 750, pw: 1257, ph: 705, cat: 'stage', year: 2026,
+      title: 'Start-Up Summit', alt: 'The audience at the Start-Up Summit' },
+    { slug: 'pcti', src: 'https://files.leadconnectorhq.com/file/6b03a02fd40dd20617aff762/pcti.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'summits', year: 2026,
+      title: 'PCTI', alt: 'A full ballroom of attendees posing together at PCTI' },
+    { slug: 'top-40-filipino-founders-linkedin', src: 'https://files.leadconnectorhq.com/file/6afe774e8b5100b36aeeaac2/907783546-2907330889636730-8610671553601362742-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'culture', year: 2026,
+      title: 'Top 40 Filipino Founders on LinkedIn', alt: 'Honorees on stage at the Top 40 Filipino Founders on LinkedIn awarding' },
+    { slug: 'negosyante-babae', src: 'https://files.leadconnectorhq.com/file/6afe7452898cec9ac74fe539/827311644-2103451086940065-7296267610938115637-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'stage', year: 2026,
+      title: 'Negosyante Babae', alt: 'Speakers standing together on stage at Negosyante Babae' },
+    { slug: 'ai-linkedin-b2b-growth-accelerator', src: 'https://files.leadconnectorhq.com/file/6afe6e138b5100b36aed42f7/dji-20000422010625-0042-d.jpg', w: 1000, h: 750, pw: 3840, ph: 2160, cat: 'workshops', year: 2026,
+      title: 'AI LinkedIn B2B Growth Accelerator', alt: 'Two presenters on stage in front of the AI LinkedIn B2B Growth Accelerator screen' },
+    { slug: 'rk-bistro-workshop', src: 'https://files.leadconnectorhq.com/file/6afe724f8b5100b36aedec2e/846432526-2119051762046664-382372328201439617-n.jpg', w: 1000, h: 750, pw: 1536, ph: 2048, cat: 'workshops', year: 2026,
+      title: 'RK Bistro Workshop', alt: 'Workshop participants posing together at RK Bistro' },
+    { slug: 'corporate-training-workshop', src: 'https://files.leadconnectorhq.com/file/6afe7371306ac23751f0cd9a/859155517-2125669784718195-8831804139920544010-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'workshops', year: 2026,
+      title: 'Corporate Training Workshop', alt: 'Corporate training participants holding their certificates' },
+    { slug: 'csr-activity', src: 'https://files.leadconnectorhq.com/file/6afe7396d50d9db796e415ee/791274699-2081722472446260-7453920498332791100-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'culture', year: 2026,
+      title: 'CSR Activity', alt: 'Volunteers gathered outdoors at night during a CSR activity' },
+    { slug: 'angeles-city-library', src: 'https://files.leadconnectorhq.com/file/6afe6e88639028582b1e54eb/dji-20000528012435-0414-d.jpg', w: 1000, h: 750, pw: 3840, ph: 2160, cat: 'stage', year: 2026,
+      title: 'Angeles City Library', alt: 'A speaker addressing a full auditorium at Angeles City Library' },
+    { slug: 'chrc-leadership-global-uncertainty', src: 'https://files.leadconnectorhq.com/file/6afe6cb1639028582b1e1482/img-5096.png', w: 1000, h: 750, pw: 1320, ph: 1534, cat: 'stage', year: 2026,
+      title: 'CHRC | Leadership in Times of Global Uncertainty', alt: 'Speakers and guests posing together at CHRC: Leadership in Times of Global Uncertainty' },
+    { slug: 'macci', src: 'https://files.leadconnectorhq.com/file/6afe70f4306ac23751f060cd/835359660-2112466092705231-6279581201383432550-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'summits', year: 2026,
+      title: 'MACCI', alt: 'Guests seated at tables during a MACCI event' },
+    { slug: 'nvidia', src: 'https://files.leadconnectorhq.com/file/6afe7215306ac23751f08d1d/screenshot-2026-11-19-115026.png', w: 1000, h: 750, pw: 903, ph: 672, cat: 'summits', year: 2026,
+      title: 'NVIDIA', alt: 'A selfie with a guest in an NVIDIA shirt at an NVIDIA event' },
+    { slug: 'unleash', src: 'https://files.leadconnectorhq.com/file/6afe71e8898cec9ac74f7581/screenshot-2026-11-19-114941.png', w: 1000, h: 750, pw: 1161, ph: 652, cat: 'summits', year: 2026,
+      title: 'UNLEASH', alt: 'A banquet hall of guests at UNLEASH' },
+    { slug: 'costume-party', src: 'https://files.leadconnectorhq.com/file/6afe736dd50d9db796e40cc5/862229894-2136619283623245-3005200146199097419-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1386, cat: 'culture', year: 2026,
+      title: 'Costume Party', alt: 'Adults and children in costume posing in front of balloons at a costume party' },
+    { slug: 'asian-institute-of-management', src: 'https://files.leadconnectorhq.com/file/6afe7118306ac23751f06683/840643336-2113983235886850-3639730628837456678-n.jpg', w: 1000, h: 750, pw: 1800, ph: 1350, cat: 'stage', year: 2026,
+      title: 'Asian Institute of Management', alt: 'Participants seated in a tiered lecture hall at the Asian Institute of Management' },
+    { slug: 'ai-business-summit-cebu', src: 'https://files.leadconnectorhq.com/file/6afe6dc8639028582b1e3859/839389520-2111545829463924-1739407911606806130-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'summits', year: 2026,
+      title: 'AI Business Summit Cebu', alt: 'Group photo of attendees at AI Business Summit Cebu' },
+    { slug: 'pcci-induction-quezon-city', src: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97c9cec7069f4fc7b07bd5.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'summits', year: 2026,
+      title: 'PCCI Induction &amp; General Membership Meeting, Quezon City', alt: 'Induction and General Membership Meeting of the Philippine Chamber of Commerce and Industry, Quezon City' },
+    { slug: 'elevate-business-leadership-summit', src: 'https://files.leadconnectorhq.com/file/6ab3c7ad89b8b9422b969f3c/elevate-business-leadership-summit.jpg', w: 1000, h: 750, pw: 1152, ph: 2048, cat: 'stage', year: 2026,
+      title: 'Elevate Business Leadership Summit', alt: 'A panel discussion on stage at the Elevate Business Leadership Summit' },
+    { slug: 'hrex-manila', src: 'https://files.leadconnectorhq.com/file/6ab3c7adfef86e60d51e963e/hrex-manila.jpg', w: 1000, h: 750, pw: 3840, ph: 2160, cat: 'summits', year: 2026,
+      title: 'HREX Manila', alt: 'People at an exhibition booth at HREX Manila' },
+    { slug: 'top-100-linkedin', src: 'https://files.leadconnectorhq.com/file/6ab3c7adf07a3cb6d48c802c/top-100-linkedin.jpg', w: 1000, h: 750, pw: 3840, ph: 2160, cat: 'culture', year: 2026,
+      title: 'Top 100 LinkedIn', alt: 'Guests networking at the Top 100 LinkedIn event' },
+    { slug: 'ai-workshop-bgc', src: 'https://files.leadconnectorhq.com/file/6ab3c7ad18384d888bb005d8/ai-workshop-in-bgc.jpg', w: 1000, h: 750, pw: 1536, ph: 2048, cat: 'workshops', year: 2026,
+      title: 'AI Workshop in BGC', alt: 'Participants working on laptops during an AI workshop in BGC' },
+    { slug: 'business-show-asia-singapore', src: 'https://dgs-omega.vercel.app/images/opt/6a97c9e5c7069f4fc7b07d9d.webp', w: 1000, h: 750, pw: 1500, ph: 2000, cat: 'stage', year: 2026,
+      title: 'Business Show Asia, Singapore', alt: 'Business Show Asia in Singapore' },
+    { slug: 'collaborative-learning-singapore', src: 'https://dgs-omega.vercel.app/images/opt/6a97cc65c7069f4fc7b0be24.webp', w: 1000, h: 750, pw: 1600, ph: 900, cat: 'workshops', year: 2026,
+      title: 'Collaborative Learning Session, Singapore', alt: 'Collaborative learning session in Singapore' },
+    { slug: 'ai-for-claude-business-leaders', src: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97c9d507f362e3214044b5.jpg', w: 1000, h: 750, pw: 2048, ph: 1236, cat: 'workshops', year: 2026,
+      title: 'AI for Claude and Business Leaders', alt: 'AI session for Claude and business leaders' },
+    { slug: 'codex-workshop-singapore', src: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97cc530ba3728cefcaee5d.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'workshops', year: 2026,
+      title: 'Codex Workshop, Singapore', alt: 'Codex workshop in Singapore' },
+    { slug: 'operator-to-orchestrator-b1-day1', src: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97c9ccfac7854efe1f4f9a.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'workshops', year: 2026,
+      title: 'From Operator to Orchestrator, Batch 1 &middot; Day 1', alt: 'From Operator to Orchestrator workshop, Batch 1, Day 1' },
+    { slug: 'operator-to-orchestrator-b1-day2', src: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97cc4c07f362e3214084d5.jpg', w: 1000, h: 750, pw: 2048, ph: 1366, cat: 'workshops', year: 2026,
+      title: 'From Operator to Orchestrator, Batch 1 &middot; Day 2', alt: 'From Operator to Orchestrator workshop, Batch 1, Day 2' },
+    { slug: 'ai-claude-masterclass', src: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97cfbb0ba3728cefcb3756.jpg', w: 1000, h: 750, pw: 2048, ph: 1280, cat: 'workshops', year: 2026,
+      title: 'AI + Claude Masterclass', alt: 'AI + Claude masterclass session' },
+    { slug: 'hla-2nd-anniversary', src: 'https://dgs-omega.vercel.app/images/opt/6a83dac91082d6487705e899.webp', w: 1000, h: 750, pw: 2000, ph: 1500, cat: 'culture', year: 2026,
+      title: 'HLA - 2nd Anniversary', alt: 'HLA - 2nd Anniversary celebration and gathering' },
+    { slug: 'gohighlevel-manila-day-1', src: 'https://dgs-omega.vercel.app/images/opt/6a83dac999074f5ef6527271.webp', w: 1000, h: 750, pw: 802, ph: 695, cat: 'summits', year: 2026,
+      title: 'GoHighLevel Manila - Day 1', alt: 'GoHighLevel Manila Day 1 presentation and summit' },
+    { slug: 'gohighlevel-manila-day-2', src: 'https://dgs-omega.vercel.app/images/opt/6a83dac91082d6487705e894.webp', w: 750, h: 1000, pw: 999, ph: 748, cat: 'summits', year: 2026,
+      title: 'GoHighLevel Manila - Day 2', alt: 'GoHighLevel Manila Day 2 networking and connection' },
+    { slug: 'house-creatives-shoot', src: 'https://dgs-omega.vercel.app/images/opt/6a83dac9fe4291bd10b0c6c0.webp', w: 1000, h: 750, pw: 1299, ph: 728, cat: 'culture', year: 2026,
+      title: 'House Creatives Shoot', alt: 'House Creatives Shoot creative production team session' },
+    { slug: 'doc-auntie-k', src: 'https://dgs-omega.vercel.app/images/opt/6a83dac91082d6487705e88f.webp', w: 750, h: 1000, pw: 999, ph: 749, cat: 'culture', year: 2026,
+      title: 'Doc Auntie K.', alt: 'Doc Auntie K. community spotlight presentation' }
+  ];
+
+  /* Album collections, in page order. `cover` is the photo the album index
+     shows for the collection. `layout` picks the composition
+     ("mosaic" = asymmetric grid, "film" = horizontal strip at each photo's
+     own proportions, "frames" = horizontal strip of tall portrait crops),
+     so neighbouring collections never share a layout. */
+  var DGS_ALBUM_COLLECTIONS = [
+    { key: 'workshops', cover: 'operator-to-orchestrator-b1-day2', title: 'Workshops &amp; Training', layout: 'mosaic',
+      blurb: 'Two-day cohorts, AI masterclasses and corporate training days. The rooms where people stop taking notes and start building.' },
+    { key: 'stage', cover: 'angeles-city-library', title: 'On Stage', layout: 'film',
+      blurb: 'Talks and panels, from a packed auditorium in Angeles City to Business Show Asia in Singapore. Mostly about AI, and how to lead through it.' },
+    { key: 'summits', cover: 'ai-business-summit-cebu', title: 'Summits &amp; Expos', layout: 'mosaic-reverse',
+      blurb: 'Expo halls, chamber meetings and summit ballrooms, from Manila and Cebu all the way to Australia.' },
+    { key: 'culture', cover: 'top-40-filipino-founders-linkedin', title: 'Recognition &amp; Culture', layout: 'frames',
+      blurb: 'Award nights, an anniversary, a costume party and a night of outreach. The stuff that never makes it into a proposal.' }
+  ];
+
+  /* Where images/album/ lives: next to the main.js that is running, so the
+     album loads local copies in a checkout and the dgs-omega copies on GHL. */
+  var DGS_ASSET_BASE = (function () {
+    var s = document.querySelector('script[src*="js/main.js"]');
+    var src = s && s.src ? s.src : '';
+    return src ? src.replace(/js\/main\.js.*$/, '') : 'https://dgs-omega.vercel.app/';
+  })();
+
+  window.DGS_PHOTO_LIBRARY = DGS_PHOTO_LIBRARY;
+  window.DGS_ALBUM_COLLECTIONS = DGS_ALBUM_COLLECTIONS;
+
   /* ─── MODULE: events-gallery (was js/dgs-events-gallery.js) ───
      About "Where we show up" + Growth Hub events gallery and lightbox */
   dgsModule('events-gallery', { legacyFile: 'dgs-events-gallery.js' }, function () {
@@ -1616,212 +1737,11 @@
         return 'https://images.unsplash.com/photo-' + id + '?q=80&w=1600&auto=format';
       }
 
-      var DGS_EVENTS = [
-        {
-          id: 'https://files.leadconnectorhq.com/file/6b0ecf8d927691569cf48a41/business-show-australia.png', w: 1000, h: 750,
-          alt: 'Business Show Australia 2026',
-          title: 'Business Show Australia 2026',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6b0ed12f3abd65885587aeb1/start-up-summit-1.png', w: 1000, h: 750,
-          alt: 'Start-Up Summit',
-          title: 'Start-Up Summit',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6b03a02fd40dd20617aff762/pcti.jpg', w: 1000, h: 750,
-          alt: 'PCTI',
-          title: 'PCTI',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe774e8b5100b36aeeaac2/907783546-2907330889636730-8610671553601362742-n.jpg', w: 1000, h: 750,
-          alt: 'Top 40 Filipino Founders on LinkedIn',
-          title: 'Top 40 Filipino Founders on LinkedIn',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe7452898cec9ac74fe539/827311644-2103451086940065-7296267610938115637-n.jpg', w: 1000, h: 750,
-          alt: 'Negosyante Babae',
-          title: 'Negosyante Babae',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe6e138b5100b36aed42f7/dji-20000422010625-0042-d.jpg', w: 1000, h: 750,
-          alt: 'AI LinkedIn B2B Growth Accelerator',
-          title: 'AI LinkedIn B2B Growth Accelerator',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe724f8b5100b36aedec2e/846432526-2119051762046664-382372328201439617-n.jpg', w: 1000, h: 750,
-          alt: 'RK Bistro Workshop',
-          title: 'RK Bistro Workshop',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe7371306ac23751f0cd9a/859155517-2125669784718195-8831804139920544010-n.jpg', w: 1000, h: 750,
-          alt: 'Corporate Training Workshop',
-          title: 'Corporate Training Workshop',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe7396d50d9db796e415ee/791274699-2081722472446260-7453920498332791100-n.jpg', w: 1000, h: 750,
-          alt: 'CSR Activity',
-          title: 'CSR Activity',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe6e88639028582b1e54eb/dji-20000528012435-0414-d.jpg', w: 1000, h: 750,
-          alt: 'Angeles City Library',
-          title: 'Angeles City Library',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe6cb1639028582b1e1482/img-5096.png', w: 1000, h: 750,
-          alt: 'CHRC | Leadership in Times of Global Uncertainty',
-          title: 'CHRC | Leadership in Times of Global Uncertainty',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe70f4306ac23751f060cd/835359660-2112466092705231-6279581201383432550-n.jpg', w: 1000, h: 750,
-          alt: 'MACCI',
-          title: 'MACCI',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe7215306ac23751f08d1d/screenshot-2026-11-19-115026.png', w: 1000, h: 750,
-          alt: 'NVIDIA',
-          title: 'NVIDIA',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe71e8898cec9ac74f7581/screenshot-2026-11-19-114941.png', w: 1000, h: 750,
-          alt: 'UNLEASH',
-          title: 'UNLEASH',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe736dd50d9db796e40cc5/862229894-2136619283623245-3005200146199097419-n.jpg', w: 1000, h: 750,
-          alt: 'Costume Party',
-          title: 'Costume Party',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe7118306ac23751f06683/840643336-2113983235886850-3639730628837456678-n.jpg', w: 1000, h: 750,
-          alt: 'Asian Institute of Management',
-          title: 'Asian Institute of Management',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6afe6dc8639028582b1e3859/839389520-2111545829463924-1739407911606806130-n.jpg', w: 1000, h: 750,
-          alt: 'AI Business Summit Cebu',
-          title: 'AI Business Summit Cebu',
-          year: 2026
-        },
-        {
-          id: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97c9cec7069f4fc7b07bd5.jpg', w: 1000, h: 750,
-          alt: 'Induction and General Membership Meeting of the Philippine Chamber of Commerce and Industry, Quezon City',
-          title: 'PCCI Induction & General Membership Meeting, Quezon City',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6ab3c7ad89b8b9422b969f3c/elevate-business-leadership-summit.jpg', w: 1000, h: 750,
-          alt: 'Elevate Business Leadership Summit',
-          title: 'Elevate Business Leadership Summit',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6ab3c7adfef86e60d51e963e/hrex-manila.jpg', w: 1000, h: 750,
-          alt: 'HREX Manila',
-          title: 'HREX Manila',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6ab3c7adf07a3cb6d48c802c/top-100-linkedin.jpg', w: 1000, h: 750,
-          alt: 'Top 100 LinkedIn',
-          title: 'Top 100 LinkedIn',
-          year: 2026
-        },
-        {
-          id: 'https://files.leadconnectorhq.com/file/6ab3c7ad18384d888bb005d8/ai-workshop-in-bgc.jpg', w: 1000, h: 750,
-          alt: 'AI Workshop in BGC',
-          title: 'AI Workshop in BGC',
-          year: 2026
-        },
-        {
-          id: 'https://dgs-omega.vercel.app/images/opt/6a97c9e5c7069f4fc7b07d9d.webp', w: 1000, h: 750,
-          alt: 'Business Show Asia in Singapore',
-          title: 'Business Show Asia, Singapore',
-          year: 2026
-        },
-        {
-          id: 'https://dgs-omega.vercel.app/images/opt/6a97cc65c7069f4fc7b0be24.webp', w: 1000, h: 750,
-          alt: 'Collaborative learning session in Singapore',
-          title: 'Collaborative Learning Session, Singapore',
-          year: 2026
-        },
-        {
-          id: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97c9d507f362e3214044b5.jpg', w: 1000, h: 750,
-          alt: 'AI session for Claude and business leaders',
-          title: 'AI for Claude and Business Leaders',
-          year: 2026
-        },
-        {
-          id: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97cc530ba3728cefcaee5d.jpg', w: 1000, h: 750,
-          alt: 'Codex workshop in Singapore',
-          title: 'Codex Workshop, Singapore',
-          year: 2026
-        },
-        {
-          id: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97c9ccfac7854efe1f4f9a.jpg', w: 1000, h: 750,
-          alt: 'From Operator to Orchestrator workshop, Batch 1, Day 1',
-          title: 'From Operator to Orchestrator, Batch 1 &middot; Day 1',
-          year: 2026
-        },
-        {
-          id: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97cc4c07f362e3214084d5.jpg', w: 1000, h: 750,
-          alt: 'From Operator to Orchestrator workshop, Batch 1, Day 2',
-          title: 'From Operator to Orchestrator, Batch 1 &middot; Day 2',
-          year: 2026
-        },
-        {
-          id: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97cfbb0ba3728cefcb3756.jpg', w: 1000, h: 750,
-          alt: 'AI + Claude masterclass session',
-          title: 'AI + Claude Masterclass',
-          year: 2026
-        },
-        {
-          id: 'https://dgs-omega.vercel.app/images/opt/6a83dac91082d6487705e899.webp', w: 1000, h: 750,
-          alt: 'HLA - 2nd Anniversary celebration and gathering',
-          title: 'HLA - 2nd Anniversary',
-          year: 2026
-        },
-        {
-          id: 'https://dgs-omega.vercel.app/images/opt/6a83dac999074f5ef6527271.webp', w: 1000, h: 750,
-          alt: 'GoHighLevel Manila Day 1 presentation and summit',
-          title: 'GoHighLevel Manila - Day 1',
-          year: 2026
-        },
-        {
-          id: 'https://dgs-omega.vercel.app/images/opt/6a83dac91082d6487705e894.webp', w: 750, h: 1000,
-          alt: 'GoHighLevel Manila Day 2 networking and connection',
-          title: 'GoHighLevel Manila - Day 2',
-          year: 2026
-        },
-        {
-          id: 'https://dgs-omega.vercel.app/images/opt/6a83dac9fe4291bd10b0c6c0.webp', w: 1000, h: 750,
-          alt: 'House Creatives Shoot creative production team session',
-          title: 'House Creatives Shoot',
-          year: 2026
-        },
-        {
-          id: 'https://dgs-omega.vercel.app/images/opt/6a83dac91082d6487705e88f.webp', w: 750, h: 1000,
-          alt: 'Doc Auntie K. community spotlight presentation',
-          title: 'Doc Auntie K.',
-          year: 2026
-        }
-      ].map(function (ev) {
+      /* Built from DGS_PHOTO_LIBRARY (top of this file): same photos, order,
+         titles and tile hints as before, one list to maintain. */
+      var DGS_EVENTS = DGS_PHOTO_LIBRARY.map(function (p) {
+        return { id: p.src, w: p.w, h: p.h, alt: p.alt, title: p.title, year: p.year };
+      }).map(function (ev) {
         if (ev.id && ev.id.indexOf('http') === 0) {
           ev.image = ev.id;
           ev.full = ev.id;
@@ -2294,6 +2214,635 @@
         }
       });
     })();
+  });
+
+  /* ─── MODULE: photo-album ───
+     Everything photographic built from DGS_PHOTO_LIBRARY:
+       [data-dgs-album]            the DGS Album page (/about/album): every
+                                   collection, each in its own layout
+       [data-dgs-album-index]      the album's collection index (cover + count)
+       [data-dgs-photo-mosaic]     an asymmetric grid of the listed slugs
+       [data-dgs-photo-rail]       a horizontal strip of the listed slugs
+       [data-dgs-rail]             any horizontal strip already in the HTML
+                                   (Growth Hub resources and events)
+       [data-dgs-album-count]      text = number of photos / collections
+     Strips scroll natively (touch), drag with the mouse, page with the
+     prev/next buttons and the arrow keys. Every photo opens the viewer
+     (.dgs-pl): previous/next within its group, arrow keys, swipe, Escape,
+     caption, position and a thumbnail strip. */
+  dgsModule('photo-album', {}, function () {
+    var LIB = window.DGS_PHOTO_LIBRARY || [];
+    var COLS = window.DGS_ALBUM_COLLECTIONS || [];
+    if (!LIB.length) return;
+
+    /* Local preview: pages hard-code album photos on the CDN (GHL needs
+       absolute URLs). When main.js itself is served from somewhere else
+       (a local copy of the repo), read those photos from that same copy,
+       so new photos show before they are deployed. No-op on the live site. */
+    var CDN_ALBUM = 'https://dgs-omega.vercel.app/images/album/';
+    if (DGS_ASSET_BASE.indexOf('https://dgs-omega.vercel.app/') !== 0) {
+      Array.prototype.forEach.call(
+        document.querySelectorAll('img[src^="' + CDN_ALBUM + '"]'),
+        function (img) { img.src = DGS_ASSET_BASE + 'images/album/' + img.getAttribute('src').slice(CDN_ALBUM.length); }
+      );
+    }
+
+    var BY_SLUG = {};
+    LIB.forEach(function (p) { BY_SLUG[p.slug] = p; });
+    var COL_BY_KEY = {};
+    COLS.forEach(function (c) { COL_BY_KEY[c.key] = c; });
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+    var ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+    var CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+    function photosIn(key) { return LIB.filter(function (p) { return p.cat === key; }); }
+    function slugList(attr) {
+      return (attr || '').split(',').map(function (s) { return BY_SLUG[s.trim()]; }).filter(Boolean);
+    }
+    function textOf(html) {
+      var d = document.createElement('div');
+      d.innerHTML = html;
+      return d.textContent;
+    }
+    function fitWidth(p, edge) {
+      var s = Math.min(1, edge / Math.max(p.pw, p.ph));
+      return Math.round(p.pw * s);
+    }
+    function full(p) { return DGS_ASSET_BASE + 'images/album/' + p.slug + '.webp'; }
+    function thumb(p) { return DGS_ASSET_BASE + 'images/album/thumb/' + p.slug + '.webp'; }
+    function srcset(p) { return thumb(p) + ' ' + fitWidth(p, 960) + 'w, ' + full(p) + ' ' + fitWidth(p, 2000) + 'w'; }
+
+    /* One photo tile. The caption rides on the photo and appears on hover
+       or keyboard focus with the site's duotone, the same treatment as the
+       events gallery cards. */
+    function tileHTML(p, sizes, i) {
+      return (
+        '<figure class="dgs-ph" style="--ar:' + p.pw + '/' + p.ph + ';--i:' + (i || 0) + '" data-slug="' + p.slug + '">' +
+          '<button type="button" class="dgs-ph__btn" aria-label="View photo: ' + textOf(p.title).replace(/"/g, '&quot;') + '">' +
+            '<span class="dgs-ph__media">' +
+              '<img class="dgs-no-fade" src="' + thumb(p) + '" srcset="' + srcset(p) + '" sizes="' + sizes + '" ' +
+                'width="' + fitWidth(p, 960) + '" height="' + Math.round(fitWidth(p, 960) * p.ph / p.pw) + '" ' +
+                'alt="' + p.alt.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async" draggable="false">' +
+              '<span class="dgs-ph__tone" aria-hidden="true"></span>' +
+              '<span class="dgs-ph__cap" aria-hidden="true">' + p.title + '</span>' +
+            '</span>' +
+          '</button>' +
+        '</figure>'
+      );
+    }
+
+    function mosaicHTML(photos, variant, label) {
+      return (
+        '<div class="dgs-mosaic dgs-mosaic--' + (variant || 'a') + '" data-dgs-photo-group="' + label + '">' +
+          photos.map(function (p, i) {
+            return tileHTML(p, '(max-width: 760px) 92vw, (max-width: 1280px) 58vw, 760px', i);
+          }).join('') +
+        '</div>'
+      );
+    }
+
+    function railHTML(photos, variant, label) {
+      return (
+        /* Photo strips have no arrows or progress bar: drag, swipe,
+           trackpad and the arrow keys move them. */
+        '<div class="dgs-rail dgs-rail--' + (variant || 'film') + '" data-dgs-rail data-rail-bare data-dgs-photo-group="' + label + '">' +
+          '<div class="dgs-rail__viewport">' +
+            '<div class="dgs-rail__track" tabindex="0" role="group" aria-label="' + label + ', ' + photos.length + ' photos. Use the arrow keys or drag to browse.">' +
+              photos.map(function (p, i) {
+                return '<div class="dgs-rail__item">' + tileHTML(p, '(max-width: 760px) 80vw, 560px', i) + '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function railControlsHTML(label) {
+      return (
+        '<div class="dgs-rail__controls">' +
+          '<div class="dgs-rail__progress" aria-hidden="true"><span class="dgs-rail__progress-fill"></span></div>' +
+          '<button type="button" class="dgs-rail__btn" data-rail-dir="-1" aria-label="Previous photos in ' + label + '">' + ARROW_L + '</button>' +
+          '<button type="button" class="dgs-rail__btn" data-rail-dir="1" aria-label="Next photos in ' + label + '">' + ARROW_R + '</button>' +
+        '</div>'
+      );
+    }
+
+    /* ── Horizontal strips: drag, buttons, keys, progress ── */
+    var DRAG_THRESHOLD = 6;
+    function bindRail(root) {
+      if (!root || root.dataset.railBound) return;
+      var track = root.querySelector('.dgs-rail__track');
+      if (!track) return;
+      root.dataset.railBound = '1';
+      if (!root.hasAttribute('data-rail-bare') && !root.querySelector('.dgs-rail__controls')) {
+        root.insertAdjacentHTML('beforeend', railControlsHTML(root.getAttribute('data-rail-label') || 'this list'));
+      }
+      var prev = root.querySelector('[data-rail-dir="-1"]');
+      var next = root.querySelector('[data-rail-dir="1"]');
+      var fill = root.querySelector('.dgs-rail__progress-fill');
+
+      track.querySelectorAll('img, a').forEach(function (el) { el.setAttribute('draggable', 'false'); });
+
+      function step() {
+        var item = track.firstElementChild;
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        var one = item ? item.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+        return Math.max(one, Math.floor(track.clientWidth / one) * one);
+      }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth;
+        var atStart = track.scrollLeft <= 4;
+        var atEnd = track.scrollLeft >= max - 4;
+        if (prev) prev.disabled = atStart;
+        if (next) next.disabled = atEnd || max <= 4;
+        root.classList.toggle('is-static', max <= 4);
+        if (fill) {
+          var visible = track.scrollWidth ? track.clientWidth / track.scrollWidth : 1;
+          var pos = max > 0 ? track.scrollLeft / max : 0;
+          fill.style.width = (visible * 100).toFixed(2) + '%';
+          fill.style.transform = 'translateX(' + (pos * (1 / Math.max(visible, 0.0001) - 1) * 100).toFixed(2) + '%)';
+        }
+      }
+      function page(dir) {
+        stopGlide();
+        track.scrollBy({ left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+      if (prev) prev.addEventListener('click', function () { page(-1); });
+      if (next) next.addEventListener('click', function () { page(1); });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      track.addEventListener('keydown', function (e) {
+        if (e.target !== track) return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          page(e.key === 'ArrowRight' ? 1 : -1);
+        }
+      });
+
+      /* Mouse drag: move/up are bound to document (not pointer capture) so
+         the click that follows a plain press still reaches the photo; a
+         press that actually dragged swallows that one click instead. */
+      var down = false, moved = false, startX = 0, startLeft = 0;
+      var lastX = 0, lastT = 0, vel = 0, glideRaf = 0;
+      function swallow(e) { e.stopPropagation(); e.preventDefault(); }
+      function stopGlide() { if (glideRaf) cancelAnimationFrame(glideRaf); glideRaf = 0; }
+      /* After a mouse drag the strip keeps moving and slows to a stop, the
+         way a touch swipe does, instead of halting under the cursor. */
+      function glide(v) {
+        if (reduceMotion || Math.abs(v) < 0.05) return;
+        var prevT = performance.now();
+        function frame(t) {
+          var dt = Math.min(48, t - prevT); prevT = t;
+          var before = track.scrollLeft;
+          track.scrollLeft = before - v * dt;
+          v *= Math.pow(0.94, dt / 16.7);
+          if (Math.abs(v) < 0.02 || track.scrollLeft === before) { glideRaf = 0; return; }
+          glideRaf = requestAnimationFrame(frame);
+        }
+        glideRaf = requestAnimationFrame(frame);
+      }
+      track.addEventListener('wheel', stopGlide, { passive: true });
+      track.addEventListener('touchstart', stopGlide, { passive: true });
+      function onMove(e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > DRAG_THRESHOLD) {
+          moved = true;
+          track.classList.add('is-dragging');
+        }
+        if (moved) {
+          track.scrollLeft = startLeft - dx;
+          var now = performance.now(), dt = now - lastT;
+          if (dt > 0) vel = vel * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
+          lastX = e.clientX; lastT = now;
+        }
+      }
+      function onUp() {
+        if (!down) return;
+        down = false;
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        if (moved) {
+          track.addEventListener('click', swallow, { capture: true, once: true });
+          setTimeout(function () { track.removeEventListener('click', swallow, true); }, 0);
+          track.classList.remove('is-dragging');
+          /* A pause before letting go means no throw. */
+          glide(performance.now() - lastT > 80 ? 0 : vel);
+        }
+      }
+      track.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) return;
+        stopGlide();
+        down = true; moved = false;
+        startX = e.clientX; startLeft = track.scrollLeft;
+        lastX = e.clientX; lastT = performance.now(); vel = 0;
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+      });
+      track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+      update();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+      window.addEventListener('load', update);
+    }
+
+    /* ── One authored entrance: photos in a mosaic unveil upward, in
+       sequence, the first time the grid reaches the viewport. ── */
+    var unveilIO = ('IntersectionObserver' in window && !reduceMotion) ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          unveilIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
+    function armUnveil(el) {
+      if (!unveilIO || !el) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < (window.innerHeight || 0) * 0.92 && r.bottom > 0) { el.classList.add('is-in'); return; }
+      el.classList.add('is-armed');
+      unveilIO.observe(el);
+    }
+
+    function markLoaded(scope) {
+      scope.querySelectorAll('.dgs-ph img').forEach(function (img) {
+        var fig = img.closest('.dgs-ph');
+        if (img.complete && img.naturalWidth) fig.classList.add('is-loaded');
+        else img.addEventListener('load', function () { fig.classList.add('is-loaded'); }, { once: true });
+        img.addEventListener('error', function () { fig.classList.add('is-loaded', 'is-broken'); }, { once: true });
+      });
+    }
+
+    /* GHL re-renders custom-code blocks after load and can wipe what a script
+       drew (see the Growth Hub Community block). Redraw any mount that comes
+       back empty during the first 30 seconds. */
+    var mounts = [];
+    function keep(el, draw) {
+      mounts.push({ el: el, draw: draw });
+      draw(el);
+    }
+    var watchUntil = Date.now() + 30000;
+    var watchTimer = setInterval(function () {
+      if (Date.now() > watchUntil) { clearInterval(watchTimer); return; }
+      mounts.forEach(function (m) {
+        var el = m.el.isConnected ? m.el : null;
+        if (!el) {
+          var sel = m.el.getAttribute('data-dgs-mount-id');
+          el = sel ? document.querySelector('[data-dgs-mount-id="' + sel + '"]') : null;
+          if (el) m.el = el;
+        }
+        if (el && !el.firstElementChild) m.draw(el);
+      });
+    }, 300);
+    var mountSeq = 0;
+    function mountId(el) {
+      if (!el.getAttribute('data-dgs-mount-id')) el.setAttribute('data-dgs-mount-id', 'm' + (++mountSeq));
+    }
+
+    function drawMosaic(el) {
+      var photos = slugList(el.getAttribute('data-dgs-photo-mosaic'));
+      el.innerHTML = mosaicHTML(photos, el.getAttribute('data-variant') || 'a', el.getAttribute('data-label') || 'Photos');
+      markLoaded(el);
+      armUnveil(el.firstElementChild);
+    }
+    function drawRail(el) {
+      var photos = slugList(el.getAttribute('data-dgs-photo-rail'));
+      el.innerHTML = railHTML(photos, el.getAttribute('data-variant') || 'film', el.getAttribute('data-label') || 'Photos');
+      markLoaded(el);
+      bindRail(el.firstElementChild);
+    }
+
+
+    function drawAlbum(el) {
+      el.innerHTML = COLS.map(function (c) {
+        var photos = photosIn(c.key);
+        if (!photos.length) return '';
+        var label = textOf(c.title);
+        var body;
+        if (c.layout === 'mosaic' || c.layout === 'mosaic-reverse') {
+          body = mosaicHTML(photos, c.layout === 'mosaic' ? 'a' : 'b', label);
+        } else {
+          body = railHTML(photos, c.layout, label);
+        }
+        return (
+          '<section class="dgs-album-col dgs-album-col--' + c.layout + '" id="' + c.key + '" aria-labelledby="dgs-album-' + c.key + '-title">' +
+            '<div class="dgs-container">' +
+              '<header class="dgs-album-col__head">' +
+                '<h2 class="dgs-album-col__title" id="dgs-album-' + c.key + '-title">' + c.title + '</h2>' +
+                '<p class="dgs-album-col__blurb">' + c.blurb + '</p>' +
+                '<p class="dgs-album-col__meta">' +
+                  '<button type="button" class="dgs-album-col__open" data-dgs-open-group="' + label + '">View as slideshow' + ARROW_R + '</button>' +
+                '</p>' +
+              '</header>' +
+            '</div>' +
+            body +
+          '</section>'
+        );
+      }).join('');
+      markLoaded(el);
+      el.querySelectorAll('.dgs-mosaic').forEach(armUnveil);
+      el.querySelectorAll('[data-dgs-rail]').forEach(bindRail);
+    }
+
+    function drawIndex(el) {
+      el.innerHTML = COLS.map(function (c) {
+        var photos = photosIn(c.key);
+        if (!photos.length) return '';
+        var cover = BY_SLUG[c.cover] || photos[0];
+        return (
+          '<a class="dgs-album-index__item" href="#' + c.key + '">' +
+            '<span class="dgs-ph__media">' +
+              '<img class="dgs-no-fade" src="' + thumb(cover) + '" alt="" loading="lazy" decoding="async" draggable="false" ' +
+                'width="' + fitWidth(cover, 960) + '" height="' + Math.round(fitWidth(cover, 960) * cover.ph / cover.pw) + '">' +
+              '<span class="dgs-ph__tone"></span>' +
+              '<span class="dgs-ph__cap">' + c.title + '</span>' +
+            '</span>' +
+          '</a>'
+        );
+      }).join('');
+    }
+
+    document.querySelectorAll('[data-dgs-album-count]').forEach(function (el) {
+      var what = el.getAttribute('data-dgs-album-count');
+      el.textContent = what === 'collections' ? COLS.length : LIB.length;
+    });
+    document.querySelectorAll('[data-dgs-photo-mosaic]').forEach(function (el) { mountId(el); keep(el, drawMosaic); });
+    document.querySelectorAll('[data-dgs-photo-rail]').forEach(function (el) { mountId(el); keep(el, drawRail); });
+    document.querySelectorAll('[data-dgs-album]').forEach(function (el) { mountId(el); keep(el, drawAlbum); });
+    document.querySelectorAll('[data-dgs-album-index]').forEach(function (el) { mountId(el); keep(el, drawIndex); });
+
+    /* In-page links on the album (collection index, "back to all
+       collections") glide to their section instead of jumping.
+       The site runs native scrolling with scroll-behavior off, so the
+       easing is done here. Any wheel/touch/key input takes over. */
+    var glideTo = (function () {
+      var raf = 0;
+      function cancel() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+        window.addEventListener(t, cancel, { passive: true });
+      });
+      function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      return function (y) {
+        cancel();
+        var from = window.scrollY, dist = y - from;
+        if (reduceMotion || Math.abs(dist) < 2) { window.scrollTo(0, y); return; }
+        var dur = Math.min(1300, Math.max(550, Math.abs(dist) * 0.45)), t0 = performance.now();
+        // Where Lenis runs, let it do the glide so the two never fight.
+        if (window.dgsLenis && typeof window.dgsLenis.scrollTo === 'function') {
+          window.dgsLenis.scrollTo(y, { duration: dur / 1000 });
+          return;
+        }
+        function frame(now) {
+          var k = Math.min(1, (now - t0) / dur);
+          window.scrollTo(0, from + dist * ease(k));
+          raf = k < 1 ? requestAnimationFrame(frame) : 0;
+        }
+        raf = requestAnimationFrame(frame);
+      };
+    })();
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-dgs-album-index] a[href^="#"], .dgs-album-outro a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      e.preventDefault();
+      e.stopPropagation(); // keeps Lenis's own anchor handler (on window) out of it
+      var top = target.getBoundingClientRect().top + window.scrollY;
+      var up = top < window.scrollY;
+      var header = document.querySelector('.dgs-header');
+      /* Going down the site header hides; going up it comes back over the top. */
+      var offset = up && header ? header.offsetHeight : 0;
+      glideTo(Math.max(0, top - offset));
+      if (history.replaceState) history.replaceState(null, '', '#' + target.id);
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    });
+    document.querySelectorAll('[data-dgs-rail]').forEach(bindRail);
+
+    /* ── Photo viewer ── */
+    var pl, plView, plTrack, plTitle, plMeta, plCount, plStrip, plPrev, plNext, plClose;
+    var group = [], groupLabel = '', at = 0, returnFocus = null;
+
+    function buildViewer() {
+      if (pl) return;
+      pl = document.createElement('div');
+      pl.className = 'dgs-pl';
+      pl.setAttribute('role', 'dialog');
+      pl.setAttribute('aria-modal', 'true');
+      pl.setAttribute('aria-labelledby', 'dgsPlTitle');
+      pl.hidden = true;
+      pl.innerHTML =
+        '<div class="dgs-pl__bar">' +
+          '<p class="dgs-pl__count" aria-live="polite"></p>' +
+          '<button type="button" class="dgs-pl__close" aria-label="Close photo viewer">' + CLOSE + '</button>' +
+        '</div>' +
+        '<div class="dgs-pl__stage">' +
+          '<button type="button" class="dgs-pl__nav dgs-pl__nav--prev" aria-label="Previous photo">' + ARROW_L + '</button>' +
+          '<div class="dgs-pl__viewport"><div class="dgs-pl__track"></div></div>' +
+          '<button type="button" class="dgs-pl__nav dgs-pl__nav--next" aria-label="Next photo">' + ARROW_R + '</button>' +
+        '</div>' +
+        '<div class="dgs-pl__foot">' +
+          '<div class="dgs-pl__caption"><p class="dgs-pl__title" id="dgsPlTitle"></p><p class="dgs-pl__meta"></p></div>' +
+          '<div class="dgs-pl__strip" role="group" aria-label="All photos in this set"></div>' +
+        '</div>';
+      document.body.appendChild(pl);
+      plView = pl.querySelector('.dgs-pl__viewport');
+      plTrack = pl.querySelector('.dgs-pl__track');
+      plTitle = pl.querySelector('.dgs-pl__title');
+      plMeta = pl.querySelector('.dgs-pl__meta');
+      plCount = pl.querySelector('.dgs-pl__count');
+      plStrip = pl.querySelector('.dgs-pl__strip');
+      plPrev = pl.querySelector('.dgs-pl__nav--prev');
+      plNext = pl.querySelector('.dgs-pl__nav--next');
+      plClose = pl.querySelector('.dgs-pl__close');
+
+      plPrev.addEventListener('click', function () { go(at - 1, -1); });
+      plNext.addEventListener('click', function () { go(at + 1, 1); });
+      plClose.addEventListener('click', closeViewer);
+      pl.addEventListener('click', function (e) {
+        var c = e.target.classList;
+        if (e.target === pl || c.contains('dgs-pl__stage') || c.contains('dgs-pl__viewport') || c.contains('dgs-pl__slide')) closeViewer();
+      });
+      plStrip.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-pl-i]');
+        if (b) go(+b.getAttribute('data-pl-i'), +b.getAttribute('data-pl-i') > at ? 1 : -1);
+      });
+      /* Drag / swipe: the photos follow the finger or mouse 1:1, then ease
+         to the next photo (or back) on release. Vertical touch moves are
+         left to the browser (touch-action: pan-y). */
+      var dragOn = false, dragMoved = false, sx = 0, sy = 0, ddx = 0, lx = 0, lt = 0, dv = 0;
+      function plSwallow(e) { e.stopPropagation(); e.preventDefault(); }
+      plView.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('button')) return;
+        dragOn = true; dragMoved = false; ddx = 0; dv = 0;
+        sx = lx = e.clientX; sy = e.clientY; lt = performance.now();
+        window.addEventListener('pointermove', onDrag);
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+      });
+      function onDrag(e) {
+        if (!dragOn) return;
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (!dragMoved) {
+          if (Math.abs(dx) < DRAG_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
+          dragMoved = true;
+          pl.classList.add('is-dragging');
+        }
+        /* rubber-band past the first and last photo */
+        if ((at === 0 && dx > 0) || (at === group.length - 1 && dx < 0)) dx *= 0.3;
+        ddx = dx;
+        var now = performance.now(), dt = now - lt;
+        if (dt > 0) dv = dv * 0.6 + ((e.clientX - lx) / dt) * 0.4;
+        lx = e.clientX; lt = now;
+        placeTrack(false, ddx);
+      }
+      function endDrag(e) {
+        if (!dragOn) return;
+        dragOn = false;
+        window.removeEventListener('pointermove', onDrag);
+        window.removeEventListener('pointerup', endDrag);
+        window.removeEventListener('pointercancel', endDrag);
+        if (!dragMoved) return;
+        pl.classList.remove('is-dragging');
+        pl.addEventListener('click', plSwallow, { capture: true, once: true });
+        setTimeout(function () { pl.removeEventListener('click', plSwallow, true); }, 0);
+        var w = plView.clientWidth || 1;
+        var flick = performance.now() - lt < 80 ? dv : 0;
+        var target = at;
+        if (e.type !== 'pointercancel') {
+          if (ddx < -w * 0.18 || flick < -0.45) target = at + 1;
+          else if (ddx > w * 0.18 || flick > 0.45) target = at - 1;
+        }
+        target = Math.max(0, Math.min(group.length - 1, target));
+        if (target !== at) { at = target; show(); } else placeTrack(true, 0);
+      }
+      plView.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+      /* On document, not the dialog: a click or drag on the photo leaves
+         focus on <body>, and the keys must keep working. */
+      document.addEventListener('keydown', function (e) {
+        if (!pl || pl.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeViewer(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1, 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1, -1); }
+        else if (e.key === 'Home') { e.preventDefault(); go(0, -1); }
+        else if (e.key === 'End') { e.preventDefault(); go(group.length - 1, 1); }
+        else if (e.key === 'Tab') {
+          var f = Array.prototype.filter.call(pl.querySelectorAll('button'), function (b) { return !b.disabled && b.offsetParent !== null; });
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+    }
+
+    function placeTrack(animate, dx) {
+      plTrack.style.transition = animate && !reduceMotion ? 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
+      plTrack.style.transform = 'translate3d(calc(' + (-at * 100) + '% + ' + (dx || 0) + 'px), 0, 0)';
+    }
+
+    /* Load the photo on screen and its neighbours; the rest wait. */
+    function ensureSlides() {
+      for (var j = at - 1; j <= at + 2; j++) {
+        var sl = plTrack.children[j];
+        if (!sl) continue;
+        var im = sl.querySelector('img');
+        if (im && !im.getAttribute('src')) im.src = im.getAttribute('data-src');
+      }
+      Array.prototype.forEach.call(plTrack.children, function (sl, j) {
+        if (j === at) sl.removeAttribute('aria-hidden'); else sl.setAttribute('aria-hidden', 'true');
+      });
+    }
+
+    function show(animate) {
+      var p = group[at];
+      if (!p) return;
+      ensureSlides();
+      placeTrack(animate !== false, 0);
+      plTitle.innerHTML = p.title;
+      var col = COL_BY_KEY[p.cat];
+      plMeta.innerHTML = (col ? col.title + ' &middot; ' : '') + p.year;
+      plCount.textContent = 'Photo ' + (at + 1) + ' of ' + group.length + (groupLabel ? ' · ' + groupLabel : '');
+      plPrev.disabled = at === 0;
+      plNext.disabled = at === group.length - 1;
+      plStrip.querySelectorAll('[data-pl-i]').forEach(function (b) {
+        var on = +b.getAttribute('data-pl-i') === at;
+        b.classList.toggle('is-current', on);
+        if (on) {
+          b.setAttribute('aria-current', 'true');
+          var s = plStrip, l = b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2;
+          s.scrollTo({ left: l, behavior: reduceMotion ? 'auto' : 'smooth' });
+        } else b.removeAttribute('aria-current');
+      });
+    }
+
+    function go(i) {
+      if (i < 0 || i >= group.length || i === at) return;
+      at = i;
+      show(true);
+    }
+
+    function openViewer(photos, index, label, from) {
+      buildViewer();
+      group = photos;
+      groupLabel = label || '';
+      at = Math.max(0, Math.min(index, photos.length - 1));
+      returnFocus = from || document.activeElement;
+      plStrip.innerHTML = photos.map(function (p, i) {
+        return '<button type="button" class="dgs-pl__thumb" data-pl-i="' + i + '" aria-label="Photo ' + (i + 1) + ': ' + textOf(p.title).replace(/"/g, '&quot;') + '">' +
+          '<img class="dgs-no-fade" src="' + thumb(p) + '" alt="" loading="lazy" decoding="async" draggable="false"></button>';
+      }).join('');
+      plTrack.innerHTML = photos.map(function (p, i) {
+        return '<figure class="dgs-pl__slide" data-i="' + i + '">' +
+          '<img class="dgs-pl__img dgs-no-fade" data-src="' + full(p) + '" alt="' + p.alt.replace(/"/g, '&quot;') + '" ' +
+            'width="' + fitWidth(p, 2000) + '" height="' + Math.round(fitWidth(p, 2000) * p.ph / p.pw) + '" decoding="async" draggable="false">' +
+        '</figure>';
+      }).join('');
+      plStrip.hidden = photos.length < 2;
+      pl.hidden = false;
+      document.documentElement.classList.add('dgs-pl-lock');
+      // Pages that still run Lenis: stop it so the page can't scroll behind.
+      if (window.dgsLenis && typeof window.dgsLenis.stop === 'function') window.dgsLenis.stop();
+      requestAnimationFrame(function () { pl.classList.add('is-open'); });
+      show(false);
+      plClose.focus({ preventScroll: true });
+    }
+
+    function closeViewer() {
+      if (!pl || pl.hidden) return;
+      pl.classList.remove('is-open');
+      document.documentElement.classList.remove('dgs-pl-lock');
+      if (window.dgsLenis && typeof window.dgsLenis.start === 'function') window.dgsLenis.start();
+      setTimeout(function () { pl.hidden = true; plTrack.innerHTML = ''; }, reduceMotion ? 0 : 260);
+      if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
+    }
+
+    function groupFrom(root) {
+      var figs = root.querySelectorAll('.dgs-ph[data-slug]');
+      return Array.prototype.map.call(figs, function (f) { return BY_SLUG[f.getAttribute('data-slug')]; }).filter(Boolean);
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('.dgs-ph__btn');
+      if (btn) {
+        var fig = btn.closest('.dgs-ph');
+        var root = btn.closest('[data-dgs-photo-group]') || document.body;
+        var photos = groupFrom(root);
+        var idx = photos.indexOf(BY_SLUG[fig.getAttribute('data-slug')]);
+        openViewer(photos, Math.max(0, idx), root.getAttribute('data-dgs-photo-group') || '', btn);
+        return;
+      }
+      var opener = e.target.closest && e.target.closest('[data-dgs-open-group]');
+      if (opener) {
+        var label = opener.getAttribute('data-dgs-open-group');
+        var g = document.querySelector('[data-dgs-photo-group="' + label + '"]');
+        if (g) openViewer(groupFrom(g), 0, label, opener);
+      }
+    });
   });
 
   /* ─── MODULE: growth-insights (was js/dgs-growth-insights.js) ───

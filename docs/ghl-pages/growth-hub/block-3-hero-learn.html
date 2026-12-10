@@ -1,8 +1,9 @@
     <!-- HERO SECTION -->
-    <section class="dgs-hero dgs-service-hero" id="dgs-growth-hub-hero">
-      <!-- Duotone photo backdrop: grayscale base, navy/teal colour blend, then a scrim -->
-      <div class="dgs-hero-duotone dgs-il-d9cdb6dd0a" aria-hidden="true"
-       >
+    <section class="dgs-hero dgs-service-hero dgs-hero--photo" id="dgs-growth-hub-hero">
+      <!-- Real DGS photograph (DGS Album: codex-workshop-singapore), graded toward navy by the scrim -->
+      <div class="dgs-hero-photo" aria-hidden="true">
+        <img src="https://dgs-omega.vercel.app/images/album/codex-workshop-singapore.webp" alt="" width="2000" height="1500"
+          fetchpriority="high" decoding="async" class="dgs-no-fade" style="--focus: 50% 55%">
       </div>
       <div class="dgs-hero-scrim" aria-hidden="true"></div>
       <div class="dgs-hero-mesh-overlay"></div>
@@ -44,6 +45,9 @@
           </div>
         </div>
       </div>
+      <a class="dgs-hero-photo-cap" href="/about/album">Codex Workshop, Singapore &middot; 2026<svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7" /></svg><span class="dgs-sr-only">, see the DGS Album</span></a>
     </section>
 
     <!-- JUMP NAV: becomes sticky once it hits the viewport top -->
@@ -61,7 +65,7 @@
     <section class="dgs-hub-section dgs-section--light dgs-ghi dgs-ga" id="learn">
       <div class="dgs-container">
         <!-- Featured Insight -->
-        <a href="/growth-hub/ai-readiness-test" class="dgs-ghi-featured dgs-reveal" data-cat="ai-strategy">
+        <a href="/growth-hub/ai-readiness-test" class="dgs-ghi-featured dgs-pe-feature dgs-reveal" data-cat="ai-strategy">
           <div class="dgs-ghi-featured-media">
             <img src="https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a916b4b8ff22d3a754353a3.png" alt="Interactive AI readiness assessment dashboard" loading="lazy">
           </div>

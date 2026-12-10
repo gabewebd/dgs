@@ -32,16 +32,16 @@
     rel="stylesheet">
 
   <!-- Stylesheets -->
-  <!-- CDN (use this line when pasting into GHL): <link rel="stylesheet" href="https://dgs-assets.vercel.app/css/styles.css"> -->
+  <!-- CDN (use this line when pasting into GHL): <link rel="stylesheet" href="https://dgs-omega.vercel.app/css/styles.css"> -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.25/dist/lenis.css">
 
 </head>
 
-<body class="dgs-page dgs-css-about dgs-css-events-gallery">
+<body class="dgs-page dgs-css-about dgs-css-events-gallery dgs-css-photo">
   <!-- GHL drops <body> classes, and this page's CSS is scoped to them. KEEP THIS when pasting into GHL,
        above the page content, so the page is styled from the first paint (not when main.js loads). -->
-  <script>document.body.classList.add('dgs-page', 'dgs-css-about', 'dgs-css-events-gallery');</script>
+  <script>document.body.classList.add('dgs-page', 'dgs-css-about', 'dgs-css-events-gallery', 'dgs-css-photo');</script>
 
   <!--============================================================
       HEADER / NAVIGATION
@@ -574,12 +574,14 @@
 </header>
 <!-- dgs:include:navbar:end -->
 
-  <main data-dgs-css="dgs-css-about dgs-css-events-gallery">
+  <main data-dgs-css="dgs-css-about dgs-css-events-gallery dgs-css-photo">
 
     <!-- HERO -->
-    <section class="dgs-hero dgs-service-hero" id="dgs-about-hero">
-      <div class="dgs-hero-duotone dgs-il-725d748587" aria-hidden="true"
-       >
+    <section class="dgs-hero dgs-service-hero dgs-hero--photo" id="dgs-about-hero">
+      <!-- Real DGS photograph (DGS Album: operator-to-orchestrator-b1-day1), graded toward navy by the scrim -->
+      <div class="dgs-hero-photo" aria-hidden="true">
+        <img src="https://dgs-omega.vercel.app/images/album/operator-to-orchestrator-b1-day1.webp" alt="" width="2000" height="1500"
+          fetchpriority="high" decoding="async" class="dgs-no-fade" style="--focus: 50% 38%">
       </div>
       <div class="dgs-hero-scrim" aria-hidden="true"></div>
       <div class="dgs-hero-mesh-overlay"></div>
@@ -620,6 +622,9 @@
           </div>
         </div>
       </div>
+      <a class="dgs-hero-photo-cap" href="/about/album">From Operator to Orchestrator, Batch 1 &middot; 2026<svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7" /></svg><span class="dgs-sr-only">, see the DGS Album</span></a>
     </section>
 
     <!--============================================================
@@ -1395,27 +1400,54 @@
     </section>
 
     <!--============================================================
-        SECTION 3.6: WHERE WE SHOW UP (Events & Moments Gallery)
+        SECTION 3.6: WHERE WE SHOW UP (culture, photo-led)
+        Photos, captions and the album link come from DGS_PHOTO_LIBRARY
+        in main.js (module "photo-album"); list slugs to change a photo.
         ============================================================-->
-    <section class="dgs-section dgs-section--light dgs-il-1432561cbb" id="events"
-     >
+    <section class="dgs-section dgs-section--light dgs-culture" id="culture" aria-labelledby="dgs-culture-title">
+      <span id="events" aria-hidden="true"></span>
       <div class="dgs-container">
 
-        <div class="dgs-section-head dgs-reveal dgs-il-354b423d13"
-         >
-          <span class="dgs-eyebrow dgs-il-2fe2ed9959"
-           >Community</span>
-          <h2 class="dgs-il-adb029d8cc"
-           >
-            Where We Show Up.
-          </h2>
-          <p class="dgs-il-14a0687fbe">
+        <div class="dgs-culture__head dgs-reveal">
+          <h2 id="dgs-culture-title">Where We Show Up.</h2>
+          <p>
             From industry events to workshops and community sessions, we stay close to the people and ideas shaping the
             future of work.
           </p>
         </div>
+      </div>
 
-        <div class="dgs-events-gallery-wrap" id="dgsEventsGalleryCompact"></div>
+      <!-- Full-bleed photo sets: edge to edge, divided by a hairline -->
+      <div data-dgs-photo-mosaic="negosyante-babae,ai-linkedin-b2b-growth-accelerator,top-100-linkedin,chrc-leadership-global-uncertainty,ai-claude-masterclass"
+          data-label="Where we show up"></div>
+
+      <div class="dgs-container dgs-culture__band">
+        <div class="dgs-culture__more">
+          <h3>More from 2026</h3>
+        </div>
+      </div>
+      <div data-dgs-photo-rail="business-show-australia-2026,costume-party,pcti,business-show-asia-singapore,hrex-manila,ai-business-summit-cebu,hla-2nd-anniversary,csr-activity,codex-workshop-singapore,gohighlevel-manila-day-1"
+          data-variant="film" data-label="More from 2026"></div>
+
+      <div class="dgs-container">
+        <div class="dgs-culture__cta">
+          <p>Every event, session and gathering, <span>in one place.</span></p>
+          <a href="/about/album" class="dgs-btn-saas dgs-btn-saas--ink dgs-btn-saas--lg" id="dgs-culture-album-btn">
+            <span class="dgs-btn-flip">
+              <span class="dgs-btn-flip-track">
+                <span class="dgs-btn-flip-line">Explore the DGS Album<span class="dgs-btn-icon"><svg viewBox="0 0 24 24"
+                      fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg></span></span>
+                <span class="dgs-btn-flip-line" aria-hidden="true">Explore the DGS Album<span class="dgs-btn-icon"><svg
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg></span></span>
+              </span>
+            </span>
+          </a>
+        </div>
 
       </div>
     </section>
@@ -1601,7 +1633,7 @@
 
   <!-- Scripts -->
   <script src="https://unpkg.com/lenis@1.3.25/dist/lenis.min.js"></script>
-  <!-- CDN (use this line when pasting into GHL): <script src="https://dgs-assets.vercel.app/js/main.js"></script> -->
+  <!-- CDN (use this line when pasting into GHL): <script src="https://dgs-omega.vercel.app/js/main.js"></script> -->
   <script src="js/main.js"></script>
 
   <!-- Core Differentiators carousel: prev/next page the strip by roughly
