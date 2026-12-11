@@ -1621,7 +1621,7 @@
       title: 'Start-Up Summit', alt: 'The audience at the Start-Up Summit' },
     { slug: 'pcti', src: 'https://files.leadconnectorhq.com/file/6b03a02fd40dd20617aff762/pcti.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'summits', year: 2026,
       title: 'PCTI', alt: 'A full ballroom of attendees posing together at PCTI' },
-    { slug: 'top-40-filipino-founders-linkedin', src: 'https://files.leadconnectorhq.com/file/6afe774e8b5100b36aeeaac2/907783546-2907330889636730-8610671553601362742-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'culture', year: 2026,
+    { slug: 'top-40-filipino-founders-linkedin', src: 'https://files.leadconnectorhq.com/file/6afe774e8b5100b36aeeaac2/907783546-2907330889636730-8610671553601362742-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'stage', year: 2026,
       title: 'Top 40 Filipino Founders on LinkedIn', alt: 'Honorees on stage at the Top 40 Filipino Founders on LinkedIn awarding' },
     { slug: 'negosyante-babae', src: 'https://files.leadconnectorhq.com/file/6afe7452898cec9ac74fe539/827311644-2103451086940065-7296267610938115637-n.jpg', w: 1000, h: 750, pw: 2048, ph: 1536, cat: 'stage', year: 2026,
       title: 'Negosyante Babae', alt: 'Speakers standing together on stage at Negosyante Babae' },
@@ -1655,7 +1655,7 @@
       title: 'Elevate Business Leadership Summit', alt: 'A panel discussion on stage at the Elevate Business Leadership Summit' },
     { slug: 'hrex-manila', src: 'https://files.leadconnectorhq.com/file/6ab3c7adfef86e60d51e963e/hrex-manila.jpg', w: 1000, h: 750, pw: 3840, ph: 2160, cat: 'summits', year: 2026,
       title: 'HREX Manila', alt: 'People at an exhibition booth at HREX Manila' },
-    { slug: 'top-100-linkedin', src: 'https://files.leadconnectorhq.com/file/6ab3c7adf07a3cb6d48c802c/top-100-linkedin.jpg', w: 1000, h: 750, pw: 3840, ph: 2160, cat: 'culture', year: 2026,
+    { slug: 'top-100-linkedin', src: 'https://files.leadconnectorhq.com/file/6ab3c7adf07a3cb6d48c802c/top-100-linkedin.jpg', w: 1000, h: 750, pw: 3840, ph: 2160, cat: 'summits', year: 2026,
       title: 'Top 100 LinkedIn', alt: 'Guests networking at the Top 100 LinkedIn event' },
     { slug: 'ai-workshop-bgc', src: 'https://files.leadconnectorhq.com/file/6ab3c7ad18384d888bb005d8/ai-workshop-in-bgc.jpg', w: 1000, h: 750, pw: 1536, ph: 2048, cat: 'workshops', year: 2026,
       title: 'AI Workshop in BGC', alt: 'Participants working on laptops during an AI workshop in BGC' },
@@ -1673,7 +1673,7 @@
       title: 'From Operator to Orchestrator, Batch 1 &middot; Day 2', alt: 'From Operator to Orchestrator workshop, Batch 1, Day 2' },
     { slug: 'ai-claude-masterclass', src: 'https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97cfbb0ba3728cefcb3756.jpg', w: 1000, h: 750, pw: 2048, ph: 1280, cat: 'workshops', year: 2026,
       title: 'AI + Claude Masterclass', alt: 'AI + Claude masterclass session' },
-    { slug: 'hla-2nd-anniversary', src: 'https://dgs-omega.vercel.app/images/opt/6a83dac91082d6487705e899.webp', w: 1000, h: 750, pw: 2000, ph: 1500, cat: 'culture', year: 2026,
+    { slug: 'hla-2nd-anniversary', src: 'https://dgs-omega.vercel.app/images/opt/6a83dac91082d6487705e899.webp', w: 1000, h: 750, pw: 2000, ph: 1500, cat: 'summits', year: 2026,
       title: 'HLA - 2nd Anniversary', alt: 'HLA - 2nd Anniversary celebration and gathering' },
     { slug: 'gohighlevel-manila-day-1', src: 'https://dgs-omega.vercel.app/images/opt/6a83dac999074f5ef6527271.webp', w: 1000, h: 750, pw: 802, ph: 695, cat: 'summits', year: 2026,
       title: 'GoHighLevel Manila - Day 1', alt: 'GoHighLevel Manila Day 1 presentation and summit' },
@@ -1694,11 +1694,11 @@
     { key: 'workshops', cover: 'operator-to-orchestrator-b1-day2', title: 'Workshops &amp; Training', layout: 'mosaic',
       blurb: 'Two-day cohorts, AI masterclasses and corporate training days. The rooms where people stop taking notes and start building.' },
     { key: 'stage', cover: 'angeles-city-library', title: 'On Stage', layout: 'film',
-      blurb: 'Talks and panels, from a packed auditorium in Angeles City to Business Show Asia in Singapore. Mostly about AI, and how to lead through it.' },
+      blurb: 'Talks, panels and recognitions, from a packed auditorium in Angeles City to Business Show Asia in Singapore. Mostly about AI, and how to lead through it.' },
     { key: 'summits', cover: 'ai-business-summit-cebu', title: 'Summits &amp; Expos', layout: 'mosaic-reverse',
-      blurb: 'Expo halls, chamber meetings and summit ballrooms, from Manila and Cebu all the way to Australia.' },
-    { key: 'culture', cover: 'top-40-filipino-founders-linkedin', title: 'Recognition &amp; Culture', layout: 'frames',
-      blurb: 'Award nights, an anniversary, a costume party and a night of outreach. The stuff that never makes it into a proposal.' }
+      blurb: 'Expo halls, chamber meetings, community milestones and summit ballrooms, from Manila and Cebu all the way to Australia.' },
+    { key: 'culture', cover: 'costume-party', title: 'Culture &amp; Community', layout: 'frames',
+      blurb: 'Costume parties, creative shoots and nights of outreach. The people behind the work, and the moments that never make it into a proposal.' }
   ];
 
   /* Where images/album/ lives: next to the main.js that is running, so the

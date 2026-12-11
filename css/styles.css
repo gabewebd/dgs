@@ -28463,13 +28463,11 @@ html.dgs-is-touch .dgs-fsol-reveal:where(.dgs-css-index,.dgs-css-index *) {
   transform: translateY(0);
 }
 
-/* Touch screens have no hover: keep the caption readable at rest. */
+/* Touch screens have no hover: photos stay clean, with no caption at
+   rest. The title shows in the full-screen viewer when a photo is opened. */
 @media (hover: none) {
   .dgs-ph .dgs-ph__cap:where(.dgs-css-photo,.dgs-css-photo *) {
-    opacity: 1;
-    transform: none;
-    padding-top: 2.25rem;
-    font-size: 0.85rem;
+    display: none;
   }
 }
 
@@ -29172,7 +29170,11 @@ html.dgs-pl-lock body {
 /* Full-width navy band labelling the strip below it, flush against the
    photo grid above and the strip below. */
 .dgs-culture .dgs-culture__band:where(.dgs-css-photo,.dgs-css-photo *) {
-  margin: 0;
+  /* -1px overlaps the grid's last row, so sub-pixel rounding of the
+     vw-based row height can't leave a light seam above the band */
+  position: relative;
+  z-index: 1;
+  margin: -1px 0 0;
   background: #0A1F33;
 }
 
