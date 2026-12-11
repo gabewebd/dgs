@@ -2991,7 +2991,7 @@
 
       /* Used to build absolute URLs for ai_solution_*_url below — GHL's email
          workflow needs a real link, not a site-relative one. */
-      const SITE_ORIGIN = 'https://www.digitalgrowthscale.com';
+      const SITE_ORIGIN = 'https://digitalgrowthscale.com';
 
       const DIMENSIONS = [
         { id: 'leadership', label: 'Leadership' },
@@ -3199,7 +3199,7 @@
          native scroll position from its own internal virtual scroll state
          every frame. A raw window.scrollTo() gets fought and pulled back,
          so restart's "scroll to top" has to go through Lenis's own
-         scrollTo() once Lenis exists (see js/dgs-growth-article.js's
+         scrollTo() once Lenis exists (see the Growth Hub article section's
          scrollToTarget() for the same fix). Falls back to native
          window.scrollTo when Lenis isn't on the page. */
       function scrollToTop() {
@@ -3616,6 +3616,155 @@
     })();
   });
 
+  /* ─── MODULE: v5-motion (Design System 5.0 section entrances) ───
+     Only acts on pages with .dgs-v5[data-block] sections (styles.css Part E).
+     Sections already on screen are marked .is-in BEFORE html.v5-motion is
+     added, so nothing visible ever blinks out. Others get .is-in once as they
+     enter (their [data-enter] children rise 16px, staggered by --i). GHL's
+     hydration can replace a block's element; a MutationObserver re-scans so a
+     replaced section is never left hidden. Reduced motion: everything shown. */
+  dgsModule('v5-motion', {}, function () {
+    var SEL = '.dgs-v5[data-block]';
+    if (!document.querySelector(SEL)) return;
+    var root = document.documentElement;
+    function showAll() {
+      document.querySelectorAll(SEL).forEach(function (s) { s.classList.add('is-in'); });
+    }
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) { showAll(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+    function scan() {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      document.querySelectorAll(SEL).forEach(function (s) {
+        if (s.hasAttribute('data-v5-seen')) return;
+        s.setAttribute('data-v5-seen', '');
+        if (s.getBoundingClientRect().top < vh * 0.92) s.classList.add('is-in');
+        else io.observe(s);
+      });
+    }
+    scan();
+    root.classList.add('v5-motion');
+    var pending = false;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      setTimeout(function () { pending = false; scan(); }, 120);
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+
+  /* ─── MODULE: v5-showcase (role tabs that switch interface panels) ───
+     [data-v5-showcase] holds role="tab" buttons (aria-controls -> panel id).
+     Auto-advances every data-autocycle ms only while on screen; pauses on
+     hover/focus; stops for good once someone picks a tab; a visible pause
+     button ([data-v5-pause]) satisfies WCAG 2.2.2. Items marked
+     [data-showcase-item] in the same section follow the active tab. */
+  dgsModule('v5-showcase', {}, function () {
+    function init(root) {
+      if (root.__v5Showcase) return;
+      root.__v5Showcase = true;
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+      if (!tabs.length) return;
+      var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+      var section = root.closest('[data-block]') || document;
+      var items = Array.prototype.slice.call(section.querySelectorAll('[data-showcase-item]'));
+      var pauseBtn = root.querySelector('[data-v5-pause]');
+      var ms = parseInt(root.getAttribute('data-autocycle'), 10) || 5000;
+      var active = 0, timer = null, hovering = false, stopped = prefersReducedMotion, inView = false;
+      root.style.setProperty('--v-cycle', ms + 'ms');
+      function show(n, focus) {
+        active = (n + tabs.length) % tabs.length;
+        tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === active ? 'true' : 'false'); t.tabIndex = k === active ? 0 : -1; });
+        panels.forEach(function (p, k) { if (p) p.hidden = k !== active; });
+        items.forEach(function (it, k) { it.classList.toggle('is-active', k === active); });
+        if (focus) tabs[active].focus();
+      }
+      /* .is-running is re-added after a reflow on every schedule so a CSS
+         countdown on the active tab restarts in step with the timer. */
+      function schedule() {
+        clearTimeout(timer);
+        root.classList.remove('is-running');
+        if (stopped || hovering || !inView) return;
+        void root.offsetWidth;
+        root.classList.add('is-running');
+        timer = setTimeout(function () { show(active + 1); schedule(); }, ms);
+      }
+      function stop() {
+        stopped = true; clearTimeout(timer); root.classList.remove('is-running');
+        if (pauseBtn) { pauseBtn.setAttribute('aria-pressed', 'true'); pauseBtn.querySelector('.v-sr').textContent = 'Play rotation'; }
+      }
+      tabs.forEach(function (t, k) {
+        t.addEventListener('click', function () { stop(); show(k); });
+        t.addEventListener('keydown', function (e) {
+          var next = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active - 1, ArrowUp: active - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (next === undefined) return;
+          e.preventDefault(); stop(); show(next, true);
+        });
+      });
+      if (pauseBtn) {
+        if (prefersReducedMotion) pauseBtn.hidden = true;
+        pauseBtn.addEventListener('click', function () {
+          if (stopped) {
+            stopped = false; pauseBtn.setAttribute('aria-pressed', 'false');
+            pauseBtn.querySelector('.v-sr').textContent = 'Pause rotation'; schedule();
+          } else { stop(); }
+        });
+      }
+      root.addEventListener('pointerenter', function () { hovering = true; schedule(); });
+      root.addEventListener('pointerleave', function () { hovering = false; schedule(); });
+      root.addEventListener('focusin', function () { hovering = true; schedule(); });
+      root.addEventListener('focusout', function () { hovering = false; schedule(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { inView = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(root);
+      }
+      show(0);
+    }
+    function scan() { document.querySelectorAll('[data-v5-showcase]').forEach(init); }
+    scan();
+    if (document.querySelector('.dgs-v5')) new MutationObserver(function () { scan(); }).observe(document.body, { childList: true, subtree: true });
+  });
+
+  /* ─── MODULE: v5-compare (before/after slider) ───
+     The range input drives --pos on [data-v5-compare]. On pointer devices
+     the input covers the panel (drag anywhere); on touch it is a scrubber
+     under it so vertical swipes still scroll. Once on screen it sweeps
+     50 -> 78 -> 22 -> 50 so both screens show (skipped for reduced motion
+     or if someone already touched it). */
+  dgsModule('v5-compare', {}, function () {
+    function init(root) {
+      if (root.__v5Compare) return;
+      root.__v5Compare = true;
+      var input = root.querySelector('input[type="range"]');
+      if (!input) return;
+      var touched = false;
+      function set(v) { root.style.setProperty('--pos', v + '%'); }
+      input.addEventListener('input', function () { touched = true; set(input.value); });
+      set(input.value);
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(function () {
+          if (touched) return;
+          var t0 = null, dur = 2200;
+          (function step(ts) {
+            if (touched) return;
+            if (t0 === null) t0 = ts;
+            var p = Math.min((ts - t0) / dur, 1);
+            set(50 + 28 * Math.sin(p * Math.PI * 2));
+            if (p < 1) requestAnimationFrame(step); else set(input.value);
+          })(performance.now());
+        }, 600);
+      }, { threshold: 0.5 });
+      io.observe(root);
+    }
+    function scan() { document.querySelectorAll('[data-v5-compare]').forEach(init); }
+    scan();
+    if (document.querySelector('.dgs-v5')) new MutationObserver(function () { scan(); }).observe(document.body, { childList: true, subtree: true });
+  });
+
   /* ─── MODULE: premium-viz-legacy (was js/dgs-premium-viz.js) ───
      Solution pages: reveal + counters for the .dgs-pv-panel "Who it is for" and "KPIs we track" panels (only runs if that markup exists) */
   dgsModule('premium-viz-legacy', { legacyFile: 'dgs-premium-viz.js' }, function () {
@@ -3909,6 +4058,85 @@
           window.addEventListener('resize', updateArrows);
           updateArrows();
         })();
+  });
+
+  /* ─── MODULE: about-editorial ───
+     About (editorial redesign, styles.css C31): the four leadership tabs
+     (click, arrow keys, prev/next buttons) and the CSR route, which draws
+     once when it scrolls into view. Stands down when its markup is absent,
+     so the original About page keeps its own carousel modules. */
+  dgsModule('about-editorial', { consolidatedOnly: true }, function () {
+    var root = document.querySelector('[data-dgs-leaders]');
+    if (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+      var photos = Array.prototype.slice.call(root.querySelectorAll('[data-leader-photo]'));
+      var counter = root.querySelector('[data-leader-current]');
+      var current = 0;
+
+      var show = function (index, focusTab) {
+        var n = tabs.length;
+        current = ((index % n) + n) % n;
+        tabs.forEach(function (tab, i) {
+          var on = i === current;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach(function (p, i) { p.classList.toggle('is-active', i === current); });
+        photos.forEach(function (img, i) {
+          var on = i === current;
+          if (on && img.loading === 'lazy') img.loading = 'eager';
+          img.classList.toggle('is-active', on);
+        });
+        if (counter) counter.textContent = String(current + 1);
+        if (focusTab) tabs[current].focus();
+      };
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { show(i, false); });
+        tab.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); show(current + 1, true); }
+          else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); show(current - 1, true); }
+          else if (k === 'Home') { e.preventDefault(); show(0, true); }
+          else if (k === 'End') { e.preventDefault(); show(tabs.length - 1, true); }
+        });
+      });
+
+      root.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('[data-leader-step]');
+        if (btn) show(current + parseInt(btn.getAttribute('data-leader-step'), 10), false);
+      });
+
+      // Warm the other portraits once the section is near, so switching never
+      // shows an empty frame.
+      if ('IntersectionObserver' in window) {
+        var warm = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (en) { return en.isIntersecting; })) return;
+          photos.forEach(function (img) { img.loading = 'eager'; });
+          warm.disconnect();
+        }, { rootMargin: '600px 0px' });
+        warm.observe(root);
+      }
+    }
+
+    var route = document.querySelector('[data-dgs-route]');
+    if (route && !prefersReducedMotion && 'IntersectionObserver' in window) {
+      var r = route.getBoundingClientRect();
+      // Only arm a route that is still below the fold; one already on screen
+      // (a reload mid-page) stays drawn.
+      if (r.top > window.innerHeight) {
+        route.classList.add('is-armed');
+        var drawIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            route.classList.add('is-in');
+            drawIo.disconnect();
+          });
+        }, { threshold: 0.35 });
+        drawIo.observe(route);
+      }
+    }
   });
 
   /* ─── MODULE: audit-testimonials (was an inline <script>) ───
@@ -5176,7 +5404,7 @@ if (!window.__dgsGrowthArticleRan && document.querySelector('[data-dgs-js~="grow
    That native widget paginates its results SERVER-SIDE — confirmed by
    this exact codebase's own pagination handling elsewhere (see
    wireRestore()/wirePaginationScrollAnchor() above, and the matching
-   .pagination-button logic in js/dgs-careers.js): clicking a page
+   .pagination-button logic in the Careers section): clicking a page
    number replaces the widget's DOM via an async request, meaning only
    ONE page's worth of cards exists in the HTML at any given time.
    A plain fetch() of /growth-hub therefore only ever sees each
@@ -5206,7 +5434,7 @@ if (!window.__dgsGrowthArticleRan && document.querySelector('[data-dgs-js~="grow
    defensive fallback (that's the shape documented for the Careers
    listing widget elsewhere in this codebase; GHL could render Growth
    Hub the same way on a future layout change) — it is NOT what's live
-   today. GHL's Grid layout is also documented (js/dgs-careers.js
+   today. GHL's Grid layout is also documented (the Careers section
    flattenGridCards()) to sometimes nest card N+1 INSIDE card N instead
    of as a proper sibling; querySelectorAll finds every match regardless
    of nesting depth, in true document order — confirmed by actually
@@ -5391,12 +5619,12 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
 /* ============================================================
    DGS CAREERS — LISTING + DETAIL TEMPLATE
    Vanilla JS, no dependencies. Mirrors the proven technique set from
-   js/dgs-growth-article.js (native-GHL-content lifecycle: idempotent
+   the Growth Hub article section (native-GHL-content lifecycle: idempotent
    re-assertion via a body-level MutationObserver, since GHL's Vue
    hydration can replace .blog-html-container-single wholesale — see
    that file's own header comments for the full rationale, not
    re-derived here). Kept in its own file per project convention:
-   Careers is isolated from Growth Hub, so dgs-growth-article.js is
+   Careers is isolated from Growth Hub, so the Growth Hub article section is
    never touched and this never runs anything on a Growth Hub page
    (every selector below is Careers-specific: .dgs-career-post,
    .dgs-car-*, or generic GHL blog-post classes scoped through them).
@@ -5407,7 +5635,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
 (function () {
   'use strict';
 
-  /* Same fix as js/dgs-growth-article.js's identical guard: stops the
+  /* Same fix as the Growth Hub article section's identical guard: stops the
      browser's own scroll-restoration from landing a reload partway
      down a career detail page (where there's no real content yet at
      that instant) before the GHL widget's content lands a moment
@@ -5438,7 +5666,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
   }
 
   /* Lenis-aware smooth scroll, same reasoning as
-     js/dgs-growth-article.js's scrollToTarget(): js/main.js drives
+     the Growth Hub article section's scrollToTarget(): js/main.js drives
      Lenis with autoRaf:true, so a raw window.scrollTo() gets fought
      and pulled back by Lenis's own untouched internal scroll state
      one frame later. */
@@ -5458,7 +5686,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
   /* Force the viewport to the top exactly once, right as this script
      starts running — before the GHL widget has had any chance to
      inject/replace content and reflow the page. Same reasoning as
-     js/dgs-growth-article.js's identical call: routed through
+     the Growth Hub article section's identical call: routed through
      scrollToTarget() (Lenis-aware) rather than a raw window.scrollTo(),
      runs once here and never again, so it never fights the user's own
      scrolling later. No-ops visually on the listing page (already at
@@ -5560,7 +5788,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
 
   /* ─── GHL: relabel the native "Back to Blog" link ───
      Same TreeWalker approach as renameBackButton() in
-     dgs-growth-article.js: the visible text is a text node nested
+     the Growth Hub article section: the visible text is a text node nested
      inside <span>, not a direct child of the <a>, and GHL hardcodes
      both the text and aria-label. */
   function renameBackButton() {
@@ -5583,7 +5811,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
 
   /* ─── GHL: fix the native "Back to Top" button ───
      Same clone-to-strip-GHL's-own-handler fix as fixBackToTop() in
-     dgs-growth-article.js — a capture-phase document listener alone
+     the Growth Hub article section — a capture-phase document listener alone
      was proven insufficient there (GHL's Vue @click binding is
      attached directly to the button node), so this removes it
      outright by replacing the node with a clone. Lands on the job
@@ -5626,7 +5854,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
      move, nothing for GHL's own render pass to fight. */
 
   /* ─── GHL: reveal the native posting once it's actually there ───
-     Same pattern as revealArticle() in js/dgs-growth-article.js:
+     Same pattern as revealArticle() in the Growth Hub article section:
      .dgs-ghl-native-blog-slot (see css/dgs-careers-detail.css) starts
      hidden via opacity/visibility (space stays reserved, nothing
      below it jumps once the real posting lands). This adds
@@ -5650,7 +5878,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
       /* data-car-wait guards against re-attaching this pair on every
          MutationObserver tick before the image finishes loading —
          same reasoning as revealArticle()'s identical guard in
-         js/dgs-growth-article.js. */
+         the Growth Hub article section. */
       if (!img.getAttribute('data-car-wait')) {
         img.setAttribute('data-car-wait', '1');
         img.addEventListener('load', revealCareer, { once: true });
@@ -5661,7 +5889,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
     slot.classList.add('is-ready');
   }
   /* Failsafe only, not the reveal mechanism itself — same reasoning
-     as the identical timeout in js/dgs-growth-article.js. */
+     as the identical timeout in the Growth Hub article section. */
   setTimeout(function () {
     var slot = document.querySelector('[data-ghl-native-blog]');
     if (slot) slot.classList.add('is-ready');
@@ -5671,7 +5899,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
      Career Detail pages never show a table of contents (explicit
      project decision, 2026-09-17) — removed outright rather than kept
      as unused dead code. Growth Hub's own .dgs-ga-toc equivalent in
-     dgs-growth-article.js is untouched. */
+     the Growth Hub article section is untouched. */
 
   /* ============================================================
      LISTING PAGE (career-main-layout.html) — everything below
@@ -5740,7 +5968,7 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
 
   /* Always run once AND always observe — not gated behind an initial
      .blog-html-container-single presence check, which would race
-     GHL's own render (same reasoning as dgs-growth-article.js).
+     GHL's own render (same reasoning as the Growth Hub article section).
      Every function above already no-ops safely when its target
      doesn't exist yet, so this is also a safe no-op on the listing
      page for the life of that page. */
