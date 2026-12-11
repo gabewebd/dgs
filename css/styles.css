@@ -29962,6 +29962,12 @@ html.dgs-pl-lock body {
   }
 }
 
+/* The base .dgs-hero has a 1px near-white bottom border; under a navy
+   hero it reads as a thin white line, so heroes end flush. */
+section.dgs-hero {
+  border-bottom: 0 !important;
+}
+
 /* ---- end C32 ---- */
 
 /* ============================================================
