@@ -29927,39 +29927,38 @@ html.dgs-pl-lock body {
 
 
 /* ============================================================
-   C32. FULL-VIEWPORT HEROES  (sitewide, desktop)
-   Every page hero is at least one full screen tall on desktop, like
-   the DGS Album hero, with its content centred in that height. The
-   nav overlays the hero, so the hero's own top padding still clears
-   it. Background layers are absolutely positioned, so only the
-   content wrappers take part in the column; they get full width so
-   their max-width + auto margins keep centring them.
+   C32. FULL-VIEWPORT HEROES  (sitewide, every screen size)
+   Every page hero is at least one full screen tall, on desktop and
+   mobile, like the DGS Album hero, with its content centred in that
+   height. svh keeps it to the visible screen on phones (address bar
+   showing). The nav overlays the hero, so the hero's own top padding
+   still clears it. Background layers are absolutely positioned, so
+   only the content wrappers take part in the column; they get full
+   width so their max-width + auto margins keep centring them.
    ============================================================ */
-@media (min-width: 1024px) {
-  section.dgs-hero,
-  section.dgs-ga-hero,
-  section.dgs-legal-hero,
-  section.dgs-career-hero,
-  section.dgs-launch-hero,
-  section.dgs-hub-hero {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100vh !important;
-    min-height: 100svh !important;
-    box-sizing: border-box;
-  }
+section.dgs-hero,
+section.dgs-ga-hero,
+section.dgs-legal-hero,
+section.dgs-career-hero,
+section.dgs-launch-hero,
+section.dgs-hub-hero {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  box-sizing: border-box;
+}
 
-  section.dgs-hero > .dgs-container,
-  section.dgs-ga-hero > .dgs-container,
-  section.dgs-ga-hero > .dgs-ga-hero-inner,
-  section.dgs-legal-hero > .dgs-container,
-  section.dgs-career-hero > .dgs-container,
-  section.dgs-launch-hero > .dgs-container,
-  section.dgs-hub-hero > .dgs-container,
-  section.dgs-hero > .dgs-hero-bottom-row-centered {
-    width: 100%;
-  }
+section.dgs-hero > .dgs-container,
+section.dgs-ga-hero > .dgs-container,
+section.dgs-ga-hero > .dgs-ga-hero-inner,
+section.dgs-legal-hero > .dgs-container,
+section.dgs-career-hero > .dgs-container,
+section.dgs-launch-hero > .dgs-container,
+section.dgs-hub-hero > .dgs-container,
+section.dgs-hero > .dgs-hero-bottom-row-centered {
+  width: 100%;
 }
 
 /* The base .dgs-hero has a 1px near-white bottom border; under a navy
