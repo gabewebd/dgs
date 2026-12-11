@@ -1937,7 +1937,19 @@ html.dgs-menu-open .dgs-header.dgs-header--hidden {
 /* The form pads itself 6px on the sides (room for the focus ring);
    pull the iframe out by the same amount so fields line up with the
    title. Transparent so the card shows through. */
+/* GHL's form_embed.js hides the iframe (opacity 0, visibility hidden,
+   absolute at left -9999px) until the form posts "ready" after
+   hydrating, so the card sat empty and then jumped open. The form is
+   server-rendered with its own CSS, so it can show as soon as it
+   paints: keep it in flow and visible, and reserve its real height
+   (198px with the 2026-12-11 form CSS; GHL's resizer sets the exact value) so nothing shifts when it arrives. */
 .dgs-footer .dgs-footer-newsletter-iframe {
+  position: static !important;
+  left: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  height: 198px;
   width: calc(100% + 12px);
   margin: 0 -6px;
   background: transparent;
@@ -29967,7 +29979,984 @@ section.dgs-hero {
   border-bottom: 0 !important;
 }
 
+/* Hero photos settle in the same way as the About and DGS Album hero
+   photos (dgsHeroPhotoIn, C30): a slow zoom from 1.07 to rest on load.
+   The duotone box already clips (overflow: hidden), so only its photo
+   layer moves; the Home hero video gets the same settle. */
+section.dgs-hero .dgs-hero-duotone::before,
+section.dgs-hub-hero .dgs-hero-duotone::before,
+section.dgs-hero .dgs-hero-bg-video {
+  animation: dgsHeroPhotoIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.dgs-hero .dgs-hero-duotone::before,
+  section.dgs-hub-hero .dgs-hero-duotone::before,
+  section.dgs-hero .dgs-hero-bg-video {
+    animation: none;
+  }
+}
+
 /* ---- end C32 ---- */
+
+/* ============================================================
+   C33. SITE NAV + FOOTER v2  (scope: .dgs-nav-v2, .dgs-footer--v2)
+   The shared header and footer redrawn in the Operating Map system:
+   flat navy and paper, one floating white panel per menu (the only
+   place a shadow is allowed), 8px corners, DGS Line outline icons in
+   teal-soft chips, no eyebrows, glows or gradients.
+   Scoped to new classes so pages still running the previous header
+   and footer markup keep their look until they are re-pasted.
+   ============================================================ */
+
+/* ── Icons ── */
+.dgs-nav-v2 .dgs-nav-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.dgs-nav-v2 .dgs-ni,
+.dgs-nav-v2 .dgs-dropdown-arrow,
+.dgs-nav-v2 .dgs-mobile-link-arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.dgs-nav-v2 .dgs-ni {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+
+/* ── Desktop top row ── */
+.dgs-nav-v2 .dgs-nav-links {
+  gap: clamp(1.25rem, 2.1vw, 2.25rem);
+}
+
+.dgs-nav-v2 .dgs-nav-links > a,
+.dgs-nav-v2 .dgs-dropdown-toggle {
+  white-space: nowrap;
+}
+
+.dgs-nav-v2 .dgs-nav-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dgs-nav-v2 .dgs-nav-links > a:focus-visible,
+.dgs-nav-v2 .dgs-dropdown-toggle:focus-visible {
+  outline: 2px solid #00B39F;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* A menu opened from the keyboard gets the same solid bar as hover. */
+.dgs-header.dgs-nav-v2:has(.dgs-nav-links :focus-visible) {
+  background-color: #0A1F33 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.dgs-nav-v2 .dgs-dropdown-toggle {
+  gap: 0.35rem;
+}
+
+.dgs-nav-v2 .dgs-dropdown-toggle .dgs-dropdown-arrow {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.5;
+  opacity: 0.7;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.15s ease;
+}
+
+.dgs-nav-v2 .dgs-nav-item:hover > .dgs-dropdown-toggle,
+.dgs-nav-v2 .dgs-nav-item:focus-within > .dgs-dropdown-toggle {
+  color: var(--action-teal);
+}
+
+.dgs-nav-v2 .dgs-nav-item:hover > .dgs-dropdown-toggle .dgs-dropdown-arrow,
+.dgs-nav-v2 .dgs-nav-item:focus-within > .dgs-dropdown-toggle .dgs-dropdown-arrow {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* ── Desktop menu panels ── */
+.dgs-nav-v2 .dgs-mega {
+  position: absolute;
+  top: calc(100% + 1.15rem + 8px);
+  z-index: 1000;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  color: #0A1F33;
+  border: 1px solid #DCE3EA;
+  border-radius: 8px;
+  box-shadow: 0 28px 56px -18px rgba(6, 18, 31, 0.45), 0 6px 16px -6px rgba(6, 18, 31, 0.2);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.16s ease, transform 0.24s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 0.2s;
+}
+
+/* Hover bridge: keeps the menu open while the pointer crosses the gap
+   between the top link and the panel. Only live while the panel is. */
+.dgs-nav-v2 .dgs-mega::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 2rem;
+}
+
+.dgs-nav-v2 .dgs-nav-item:hover > .dgs-mega,
+.dgs-nav-v2 .dgs-nav-item:focus-within > .dgs-mega {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.18s ease, transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s;
+}
+
+/* Wide menus sit centred under the whole header. */
+@media (min-width: 1024px) {
+  .dgs-nav-v2 .dgs-nav {
+    position: relative;
+  }
+
+  .dgs-nav-v2 .dgs-nav-item--wide {
+    position: static;
+  }
+}
+
+.dgs-nav-v2 .dgs-mega--wide {
+  top: calc(100% + 8px);
+  left: 50%;
+  width: min(1040px, calc(100vw - 3rem));
+  transform: translate(-50%, 8px);
+}
+
+.dgs-nav-v2 .dgs-nav-item:hover > .dgs-mega--wide,
+.dgs-nav-v2 .dgs-nav-item:focus-within > .dgs-mega--wide {
+  transform: translate(-50%, 0);
+}
+
+/* Menu rows: chip + title + one line */
+.dgs-nav-v2 .dgs-mega a.dgs-mega-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  color: #0A1F33;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.dgs-nav-v2 .dgs-mega a::after {
+  display: none;
+}
+
+.dgs-nav-v2 .dgs-mega-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #DDF5F1;
+  color: #00796B;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dgs-nav-v2 .dgs-mega-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.dgs-nav-v2 .dgs-mega-title {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #0A1F33;
+}
+
+.dgs-nav-v2 .dgs-mega-desc {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #556274;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dgs-nav-v2 .dgs-mega a.dgs-mega-item:hover {
+    background: #F0F4F8;
+    color: #0A1F33;
+  }
+
+  .dgs-nav-v2 .dgs-mega a.dgs-mega-item:hover .dgs-mega-chip {
+    background: #0A1F33;
+    color: #5FE3D1;
+  }
+}
+
+.dgs-nav-v2 .dgs-mega a:focus-visible {
+  outline: 2px solid #00796B;
+  outline-offset: -2px;
+}
+
+.dgs-nav-v2 .dgs-mega a.dgs-mega-item.is-current {
+  background: #F0F4F8;
+}
+
+.dgs-nav-v2 .dgs-mega a.dgs-mega-item.is-current .dgs-mega-chip {
+  background: #00B39F;
+  color: #06121F;
+}
+
+/* About: three rows, no photo */
+.dgs-nav-v2 .dgs-nav-item--about {
+  position: relative;
+}
+
+.dgs-nav-v2 .dgs-mega--about {
+  left: -1.25rem;
+  width: 26.5rem;
+  padding: 0.5rem;
+}
+
+.dgs-nav-v2 .dgs-mega__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+/* Solutions: three groups divided by hairlines */
+.dgs-nav-v2 .dgs-mega__groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dgs-nav-v2 .dgs-mega__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 1.25rem 0.75rem 1rem;
+}
+
+.dgs-nav-v2 .dgs-mega__group + .dgs-mega__group {
+  border-left: 1px solid #E6EBF0;
+}
+
+.dgs-nav-v2 .dgs-mega p.dgs-mega__label {
+  margin: 0 0 0.5rem;
+  padding: 0 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #556274;
+}
+
+/* Industries: twelve compact cells, four across */
+.dgs-nav-v2 .dgs-mega__cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.125rem 0.5rem;
+  padding: 1rem;
+}
+
+.dgs-nav-v2 .dgs-mega a.dgs-mega-item--compact {
+  gap: 0.75rem;
+  padding: 0.5rem 0.625rem;
+}
+
+.dgs-nav-v2 .dgs-mega-item--compact .dgs-mega-chip {
+  width: 36px;
+  height: 36px;
+}
+
+.dgs-nav-v2 .dgs-mega-item--compact .dgs-mega-title {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+/* Panel head: the overview page comes first, the secondary action
+   sits opposite it. Mist strip so it reads as the way in, not a row. */
+.dgs-nav-v2 .dgs-mega__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.625rem 1.5rem 0.625rem 0.75rem;
+  background: #F0F4F8;
+  border-bottom: 1px solid #E6EBF0;
+  border-radius: 7px 7px 0 0;
+}
+
+.dgs-nav-v2 .dgs-mega a.dgs-mega-item--overview {
+  padding-right: 1rem;
+}
+
+.dgs-nav-v2 .dgs-mega a.dgs-mega-item--overview .dgs-mega-chip {
+  background: #0A1F33;
+  color: #5FE3D1;
+}
+
+.dgs-nav-v2 .dgs-mega-item--overview .dgs-mega-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.dgs-nav-v2 .dgs-mega-item--overview .dgs-mega-go {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+  color: #00796B;
+  transition: transform 0.15s ease;
+}
+
+.dgs-nav-v2 .dgs-mega a.dgs-mega__alt {
+  flex-shrink: 0;
+  padding: 0.25rem 0;
+  border: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #3B4A5C;
+  text-decoration: underline;
+  text-decoration-color: rgba(59, 74, 92, 0.35);
+  text-underline-offset: 6px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dgs-nav-v2 .dgs-mega a.dgs-mega-item--overview:hover {
+    background: #E4EBF2;
+  }
+
+  .dgs-nav-v2 .dgs-mega a.dgs-mega-item--overview:hover .dgs-mega-go {
+    transform: translateX(3px);
+  }
+
+  .dgs-nav-v2 .dgs-mega a.dgs-mega__alt:hover {
+    color: #0A1F33;
+    text-decoration-color: #00796B;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .dgs-nav-v2 .dgs-mega__cells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── Mobile drawer ── */
+/* The drawer opens BELOW the navbar instead of covering it: the bar
+   (logo + the toggle, which turns into an X) stays on top, and the
+   drawer fills from its bottom edge to the bottom of the screen.
+   --dgs-drawer-top is the bar's bottom edge, measured by main.js when
+   the menu opens; 72px is the fallback. The drawer's own logo/close
+   row is no longer needed. Background stays the original navy
+   gradient (#0d1630 to #080e21) from the base rules. */
+@media (max-width: 1023px) {
+  .dgs-header.dgs-nav-v2 .dgs-mobile-menu {
+    /* Explicit height, not bottom:0: the header's will-change:transform
+       makes it the drawer's containing block, so bottom:0 would mean the
+       bottom of the 70px bar. */
+    top: var(--dgs-drawer-top, 72px) !important;
+    bottom: auto !important;
+    height: calc(100vh - var(--dgs-drawer-top, 72px)) !important;
+    height: calc(100dvh - var(--dgs-drawer-top, 72px)) !important;
+    border-top: 0 !important;
+  }
+
+  /* The blur backdrop sat over the bar; the drawer already covers
+     everything below it, so it isn't needed */
+  .dgs-header.dgs-nav-v2 .dgs-mobile-backdrop {
+    display: none !important;
+  }
+
+  .dgs-header.dgs-nav-v2 .dgs-mobile-menu-head {
+    display: none !important;
+  }
+
+  .dgs-header.dgs-nav-v2 .dgs-mobile-links {
+    padding-top: 0.75rem;
+  }
+
+  /* Bar and drawer read as one surface: same navy, no line between */
+  html.dgs-menu-open .dgs-header.dgs-nav-v2,
+  html.dgs-menu-open .dgs-header.dgs-nav-v2 .dgs-nav {
+    background: #0d1630 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+  }
+}
+
+.dgs-nav-v2 .dgs-mobile-links {
+  padding: 0.5rem 1.5rem 1.5rem;
+}
+
+.dgs-nav-v2 .dgs-mobile-links > a,
+.dgs-nav-v2 .dgs-mobile-links > button.dgs-mobile-link-toggle {
+  min-height: 3.75rem;
+  padding: 1rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(238, 242, 246, 0.12);
+  font-family: var(--font-heading) !important;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #EEF2F6;
+}
+
+.dgs-nav-v2 .dgs-mobile-links > a:last-of-type {
+  border-bottom: 1px solid rgba(238, 242, 246, 0.12);
+}
+
+.dgs-nav-v2 .dgs-mobile-links > a .dgs-mobile-link-arrow {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+  color: #00B39F;
+}
+
+.dgs-nav-v2 .dgs-mobile-links > button.dgs-mobile-link-toggle .dgs-dropdown-arrow {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  color: #AAB7C6;
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), color 0.2s ease;
+}
+
+.dgs-nav-v2 .dgs-mobile-links > button.dgs-mobile-link-toggle[aria-expanded="true"] {
+  color: #FFFFFF;
+  border-bottom-color: transparent;
+}
+
+.dgs-nav-v2 .dgs-mobile-links > button.dgs-mobile-link-toggle[aria-expanded="true"] .dgs-dropdown-arrow {
+  color: #00B39F;
+}
+
+/* Rows don't slide on hover/active in the drawer: the colour says it. */
+.dgs-nav-v2 .dgs-mobile-links > a:focus-visible,
+.dgs-nav-v2 .dgs-mobile-links > a.is-active,
+.dgs-nav-v2 .dgs-mobile-links > button.dgs-mobile-link-toggle:focus-visible,
+.dgs-nav-v2 .dgs-mobile-links > button.dgs-mobile-link-toggle.is-active {
+  padding-left: 0;
+  color: #5FE3D1;
+}
+
+@media (hover: hover) {
+  .dgs-nav-v2 .dgs-mobile-links > a:hover,
+  .dgs-nav-v2 .dgs-mobile-links > button.dgs-mobile-link-toggle:hover {
+    padding-left: 0;
+    color: #5FE3D1;
+  }
+}
+
+.dgs-nav-v2 .dgs-mobile-links a:focus-visible,
+.dgs-nav-v2 .dgs-mobile-links button:focus-visible {
+  outline: 2px solid #00B39F;
+  outline-offset: 2px;
+}
+
+.dgs-nav-v2 .dgs-mobile-submenu.is-open {
+  border-bottom: 1px solid rgba(238, 242, 246, 0.12);
+}
+
+.dgs-nav-v2 .dgs-mobile-submenu-inner {
+  padding: 0;
+}
+
+/* Bottom space as content, not padding: padding would keep a closed
+   (0fr) submenu a few pixels tall and let its first row peek out. */
+.dgs-nav-v2 .dgs-mobile-submenu-inner::after {
+  content: '';
+  display: block;
+  height: 1rem;
+}
+
+.dgs-nav-v2 .dgs-mobile-submenu .dgs-mobile-submenu-label {
+  margin: 0.75rem 0 0.25rem;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #AAB7C6;
+  opacity: 1;
+}
+
+.dgs-nav-v2 .dgs-mobile-submenu-inner > .dgs-mobile-submenu-label:first-child {
+  margin-top: 0;
+}
+
+.dgs-nav-v2 .dgs-mobile-submenu a.dgs-msub-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.375rem 0;
+  border: 0;
+  font-family: var(--font-body) !important;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #EEF2F6;
+}
+
+.dgs-nav-v2 .dgs-msub-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: rgba(238, 242, 246, 0.07);
+  color: #5FE3D1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dgs-nav-v2 .dgs-msub-chip .dgs-ni {
+  width: 20px;
+  height: 20px;
+}
+
+.dgs-nav-v2 .dgs-mobile-submenu a.dgs-msub-item.is-active {
+  color: #5FE3D1;
+}
+
+.dgs-nav-v2 .dgs-mobile-submenu a.dgs-msub-item.is-active .dgs-msub-chip {
+  background: #00B39F;
+  color: #06121F;
+}
+
+@media (hover: hover) {
+  .dgs-nav-v2 .dgs-mobile-submenu a.dgs-msub-item:hover {
+    color: #FFFFFF;
+  }
+
+  .dgs-nav-v2 .dgs-mobile-submenu a.dgs-msub-item:hover .dgs-msub-chip {
+    background: rgba(238, 242, 246, 0.14);
+  }
+}
+
+.dgs-nav-v2 .dgs-msub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.75rem;
+}
+
+.dgs-nav-v2 .dgs-mobile-nav-buttons {
+  margin-top: 1.75rem;
+  gap: 0.25rem;
+  align-items: stretch;
+}
+
+.dgs-nav-v2 .dgs-mobile-nav-buttons a.dgs-msub-alt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-body) !important;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #EEF2F6;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 179, 159, 0.6);
+  text-underline-offset: 6px;
+}
+
+/* Staggered entrance by each row's --i (the old rule counted DOM
+   positions, which moved when Growth Hub lost its submenu). */
+.dgs-header.dgs-nav-v2 .dgs-mobile-menu.is-open .dgs-mobile-links > * {
+  transition-delay: calc(0.08s + var(--i, 0) * 0.05s);
+}
+
+/* ── Footer ──
+   Operating Map footer. A statement heading and the newsletter open it;
+   the site map reads as routes (each column label is a teal node with a
+   hairline running out of it); a full-width wordmark rises into view at
+   the very end and fades out at its base. Background, top hairline and
+   glow come from the base .dgs-footer. */
+.dgs-footer.dgs-footer--v2 {
+  color: #AAB7C6;
+  padding: clamp(4.5rem, 8vw, 7rem) 0 0;
+  font-family: var(--font-body);
+}
+
+/* Statement + newsletter */
+.dgs-footer--v2 .dgs-ft-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+  gap: 3rem clamp(3rem, 8vw, 8rem);
+  align-items: end;
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+.dgs-footer.dgs-footer--v2 h2.dgs-ft-title {
+  max-width: 16ch;
+  margin: 0 0 2rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.1rem + 2.6vw, 3.25rem) !important;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  text-wrap: balance;
+}
+
+/* Contact pills */
+.dgs-footer--v2 .dgs-ft-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.dgs-footer--v2 a.dgs-ft-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid rgba(238, 242, 246, 0.2);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #EEF2F6;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dgs-footer--v2 .dgs-ft-pill svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #5FE3D1;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Newsletter: its own framed panel, deeper navy, an icon chip like the
+   nav menus, then the form (styled in docs/ghl-forms/dgs-newsletter-footer.css) */
+.dgs-footer.dgs-footer--v2 .dgs-footer-newsletter {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: 1.75rem 1.75rem 0.25rem;
+  background: rgba(6, 18, 31, 0.45);
+  border: 1px solid rgba(238, 242, 246, 0.12);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.dgs-footer.dgs-footer--v2 .dgs-footer-newsletter::before {
+  display: none;
+}
+
+.dgs-footer.dgs-footer--v2 p.dgs-footer-newsletter-title {
+  max-width: none;
+  margin: 0 0 0.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.dgs-footer.dgs-footer--v2 p.dgs-footer-newsletter-sub {
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+  color: #AAB7C6;
+}
+
+/* Site map */
+.dgs-footer--v2 .dgs-ft-mid {
+  padding: clamp(3rem, 5vw, 4rem) 0;
+  border-top: 1px solid rgba(238, 242, 246, 0.1);
+}
+
+.dgs-footer.dgs-footer--v2 a.dgs-footer-brand {
+  display: block;
+  width: 11rem;
+  height: 2.875rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.dgs-footer--v2 .dgs-ft-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+}
+
+/* Column label */
+.dgs-footer--v2 p.dgs-ft-head {
+  margin: 0 0 1.375rem;
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.dgs-footer--v2 .dgs-ft-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dgs-footer--v2 .dgs-ft-col--wide ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8125rem 1.5rem;
+}
+
+.dgs-footer--v2 .dgs-ft-col--wide li:first-child {
+  grid-column: 1 / -1;
+}
+
+.dgs-footer--v2 .dgs-ft-col li {
+  margin: 0;
+  padding: 0;
+}
+
+.dgs-footer--v2 .dgs-ft-col a {
+  display: inline-block;
+  padding: 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: #AAB7C6;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+/* Socials: bare icons under the contact pills */
+.dgs-footer.dgs-footer--v2 .dgs-footer-social {
+  display: flex;
+  gap: 1.125rem;
+  margin: 1.5rem 0 0 0.25rem;
+}
+
+.dgs-footer.dgs-footer--v2 .dgs-footer-social a {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #AAB7C6;
+  transform: none;
+  transition: color 0.15s ease;
+}
+
+.dgs-footer.dgs-footer--v2 .dgs-footer-social svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Bottom bar */
+.dgs-footer.dgs-footer--v2 .dgs-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(238, 242, 246, 0.1);
+}
+
+.dgs-footer.dgs-footer--v2 p.dgs-footer-legal-copy {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #8D9CAE;
+}
+
+.dgs-footer--v2 .dgs-ft-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dgs-footer--v2 .dgs-ft-legal a {
+  font-size: 0.8125rem;
+  color: #8D9CAE;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* Wordmark. Edge to edge, sitting on the page's last pixel; the mask
+   feathers its lower half into the navy so it reads as rising out of
+   the footer rather than cut off by it. */
+.dgs-footer--v2 .dgs-ft-mark {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(0.5rem, 2vw, 1.5rem);
+  padding: 0 clamp(0.75rem, 2vw, 2rem);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 38%, rgba(0, 0, 0, 0.35) 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 38%, rgba(0, 0, 0, 0.35) 72%, transparent 100%);
+}
+
+.dgs-footer--v2 .dgs-ft-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dgs-footer--v2 .dgs-ft-mark text {
+  font-family: var(--font-heading);
+  font-size: 160px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  /* The final CTA's giant "SCALE" look, stronger: amber at 30% fading
+     to 4% (the SVG's linearGradient). No outline: Sora's overlapping
+     contours show through a stroke as boxes inside the letters. */
+}
+
+/* Phones: two stacked lines, so the mark stays big */
+.dgs-footer--v2 .dgs-ft-mark__stack {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .dgs-footer--v2 .dgs-ft-mark__line {
+    display: none !important;
+  }
+
+  .dgs-footer--v2 .dgs-ft-mark__stack {
+    display: block !important;
+  }
+}
+
+/* The reveal: only once main.js is running (html.dgs-js), so the mark
+   is never stuck hidden. It rises, sharpens and brightens as the very
+   bottom of the page comes into view. */
+html.dgs-js .dgs-footer--v2 .dgs-ft-mark svg {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(38%);
+  transition:
+    transform 1.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s ease-out;
+}
+
+html.dgs-js .dgs-footer--v2 .dgs-ft-mark.is-in svg {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dgs-footer--v2 a.dgs-ft-pill:hover {
+    border-color: rgba(95, 227, 209, 0.6);
+    background: rgba(95, 227, 209, 0.06);
+  }
+
+  .dgs-footer--v2 .dgs-ft-col a:hover {
+    color: #FFFFFF;
+    text-decoration-color: #00B39F;
+  }
+
+  .dgs-footer--v2 .dgs-ft-legal a:hover,
+  .dgs-footer.dgs-footer--v2 .dgs-footer-social a:hover {
+    color: #FFFFFF;
+  }
+}
+
+@media (max-width: 1100px) {
+  .dgs-footer--v2 .dgs-ft-top {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .dgs-footer.dgs-footer--v2 .dgs-footer-newsletter {
+    max-width: 40rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .dgs-footer--v2 .dgs-ft-top {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .dgs-footer--v2 .dgs-ft-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dgs-footer--v2 .dgs-ft-col--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .dgs-footer.dgs-footer--v2 .dgs-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dgs-js .dgs-footer--v2 .dgs-ft-mark svg {
+    filter: none;
+    transform: none;
+    transition: opacity 0.6s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dgs-nav-v2 .dgs-mega {
+    transition: none;
+  }
+}
+
+/* ---- end C33 ---- */
 
 /* ============================================================
    C99. SOCIAL-HUB (LEGACY BASE)  (scope: .dgs-css-social-hub)

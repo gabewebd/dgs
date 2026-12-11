@@ -238,6 +238,17 @@
 
 
 
+  function setDrawerTop() {
+    var bar = document.querySelector('.dgs-nav-v2 .dgs-nav') || document.querySelector('.dgs-nav-v2');
+    if (!bar) return;
+    var bottom = Math.max(0, Math.round(bar.getBoundingClientRect().bottom));
+    if (bottom) document.documentElement.style.setProperty('--dgs-drawer-top', bottom + 'px');
+  }
+
+  window.addEventListener('resize', function () {
+    if (document.documentElement.classList.contains('dgs-menu-open')) setDrawerTop();
+  });
+
   function openMobileMenu() {
     if (!mobileMenu) return;
     mobileMenu.classList.add('is-open');
@@ -256,6 +267,10 @@
     var headerEl = document.querySelector('.dgs-header');
     if (headerEl) headerEl.classList.remove('dgs-header--hidden');
     document.body.classList.remove('dgs-header-hidden');
+    // v2 nav: the drawer opens below the bar, so it needs the bar's
+    // bottom edge (see C33 "opens BELOW the navbar").
+    setDrawerTop();
+    if (navToggle) navToggle.setAttribute('aria-label', 'Close menu');
     // Explicitly stop Lenis rather than relying on its `autoToggle` option —
     // autoToggle only works on very recent Safari/Chrome/Firefox and needs
     // Lenis's own recommended CSS, which this site doesn't have. Without
@@ -272,6 +287,7 @@
     mobileMenu.setAttribute('aria-hidden', 'true');
     if (mobileBackdrop) mobileBackdrop.classList.remove('is-open');
     if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    if (navToggle) navToggle.setAttribute('aria-label', 'Open menu');
     document.documentElement.classList.remove('dgs-menu-open');
     document.body.classList.remove('dgs-menu-open');
     if (window.dgsLenis && typeof window.dgsLenis.start === 'function') {
@@ -316,6 +332,16 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('is-open')) {
       closeMobileMenu();
+    }
+    // Desktop menus open on hover and on keyboard focus (:focus-within);
+    // Escape closes one by returning focus to its top link and leaving it.
+    if (e.key === 'Escape' && document.activeElement && document.activeElement.closest) {
+      var openItem = document.activeElement.closest('.dgs-nav-v2 .dgs-nav-item');
+      if (openItem) {
+        var top = openItem.querySelector('.dgs-dropdown-toggle');
+        if (top && document.activeElement !== top) top.focus();
+        if (top) top.blur();
+      }
     }
   });
 
@@ -434,8 +460,14 @@
         }
       });
 
+      // v2 menus (.dgs-mega-item): mark the row for the page you're on.
+      desktopNav.querySelectorAll('.dgs-mega-item').forEach(function (item) {
+        var clean = getNormalizedHref(item);
+        item.classList.toggle('is-current', !!clean && clean !== '/' && normPath === clean);
+      });
+
       if (!matched) {
-        var dropdownItems = desktopNav.querySelectorAll('.dgs-dropdown-item');
+        var dropdownItems = desktopNav.querySelectorAll('.dgs-dropdown-item, .dgs-mega-item');
         dropdownItems.forEach(function (item) {
           var clean = getNormalizedHref(item);
           if (matchesPath(clean) && !matched) {
@@ -477,7 +509,11 @@
         // ALL match at once, since matchesPath ignores the hash entirely.
         // Only light up the one whose hash matches the current URL (or the
         // bare, hash-less entry when there's no hash in the URL).
-        if (link.closest('.dgs-mobile-submenu')) {
+        // v2 drawer rows each point at their own page: only the exact
+        // page lights up (not "About overview" on /about/album, say).
+        if (link.classList.contains('dgs-msub-item') || link.classList.contains('dgs-msub-more')) {
+          if (normPath !== clean) return;
+        } else if (link.closest('.dgs-mobile-submenu')) {
           var href = link.getAttribute('href') || '';
           var hashIdx = href.indexOf('#');
           var linkHash = hashIdx === -1 ? '' : href.slice(hashIdx).toLowerCase();
@@ -5957,4 +5993,56 @@ if (!window.__dgsLaunchingSoonRan && document.querySelector('[data-dgs-js~="laun
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runSweep); else runSweep();
+})();
+
+/* ============================================================
+   Footer newsletter: load early, but after the page
+   The footer's GHL form iframe is loading="lazy" (it pulls Cloudflare
+   Turnstile, about 1 s of CPU), so it only started fetching when the
+   visitor scrolled near the footer and arrived visibly late. Once the
+   page has loaded and the main thread is idle, switch it to eager: the
+   form is ready long before anyone reaches the footer, and the first
+   paint still doesn't pay for it.
+   ============================================================ */
+(function () {
+  function warm() {
+    document.querySelectorAll('iframe.dgs-footer-newsletter-iframe[loading="lazy"]').forEach(function (f) {
+      f.loading = 'eager';
+      f.setAttribute('loading', 'eager');
+    });
+  }
+  function schedule() {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warm, { timeout: 3000 });
+    else setTimeout(warm, 1200);
+  }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule, { once: true });
+})();
+
+/* ============================================================
+   Footer wordmark: rises into view at the very end of the page.
+   CSS keeps it hidden only under html.dgs-js; this marks it .is-in
+   once most of it is on screen (i.e. the visitor has reached the
+   bottom). It stays shown afterwards.
+   ============================================================ */
+(function () {
+  function init() {
+    var marks = document.querySelectorAll('.dgs-ft-mark');
+    if (!marks.length) return;
+    if (!('IntersectionObserver' in window)) {
+      marks.forEach(function (m) { m.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.45 });
+    marks.forEach(function (m) { io.observe(m); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
