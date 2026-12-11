@@ -29925,6 +29925,45 @@ html.dgs-pl-lock body {
 
 /* ---- end C30 ---- */
 
+
+/* ============================================================
+   C32. FULL-VIEWPORT HEROES  (sitewide, desktop)
+   Every page hero is at least one full screen tall on desktop, like
+   the DGS Album hero, with its content centred in that height. The
+   nav overlays the hero, so the hero's own top padding still clears
+   it. Background layers are absolutely positioned, so only the
+   content wrappers take part in the column; they get full width so
+   their max-width + auto margins keep centring them.
+   ============================================================ */
+@media (min-width: 1024px) {
+  section.dgs-hero,
+  section.dgs-ga-hero,
+  section.dgs-legal-hero,
+  section.dgs-career-hero,
+  section.dgs-launch-hero,
+  section.dgs-hub-hero {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    box-sizing: border-box;
+  }
+
+  section.dgs-hero > .dgs-container,
+  section.dgs-ga-hero > .dgs-container,
+  section.dgs-ga-hero > .dgs-ga-hero-inner,
+  section.dgs-legal-hero > .dgs-container,
+  section.dgs-career-hero > .dgs-container,
+  section.dgs-launch-hero > .dgs-container,
+  section.dgs-hub-hero > .dgs-container,
+  section.dgs-hero > .dgs-hero-bottom-row-centered {
+    width: 100%;
+  }
+}
+
+/* ---- end C32 ---- */
+
 /* ============================================================
    C99. SOCIAL-HUB (LEGACY BASE)  (scope: .dgs-css-social-hub)
    The hub page (hub.html) is styled exactly like the live legacy
