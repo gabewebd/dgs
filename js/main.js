@@ -6252,24 +6252,43 @@ if (!window.__dgsLaunchingSoonRan && document.querySelector('[data-dgs-js~="laun
    CSS keeps it hidden only under html.dgs-js; this marks it .is-in
    once most of it is on screen (i.e. the visitor has reached the
    bottom). It stays shown afterwards.
+   GHL (Nuxt hydration) can swap the footer's code block for a fresh
+   copy after load, which would leave the observer watching a detached
+   node and the new mark hidden for good. So any mark not yet watched
+   is picked up on DOM changes as well, for the first 30s.
    ============================================================ */
 (function () {
+  var io = null;
+  var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
+  function scan() {
+    var marks = document.querySelectorAll('.dgs-ft-mark:not(.is-in)');
+    marks.forEach(function (m) {
+      if (!io) { m.classList.add('is-in'); return; }
+      if (seen) { if (seen.has(m)) return; seen.add(m); }
+      io.observe(m);
+    });
+  }
   function init() {
-    var marks = document.querySelectorAll('.dgs-ft-mark');
-    if (!marks.length) return;
-    if (!('IntersectionObserver' in window)) {
-      marks.forEach(function (m) { m.classList.add('is-in'); });
-      return;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.45 });
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.45 });
-    marks.forEach(function (m) { io.observe(m); });
+    scan();
+    if (!('MutationObserver' in window) || !document.body) return;
+    var queued = false;
+    var mo = new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; scan(); });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); scan(); }, 30000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
