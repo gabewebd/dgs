@@ -1882,7 +1882,7 @@
      data/growth-hub.json as data-dgs-gh="hub"; each card has data-pillar and
      data-text), with:
        [data-hubf-search]   the search box (inside the form [data-dgs-hubf])
-       [data-hubf-type]     the All / Articles / Resources tabs (all | learn | implement),
+       [data-hubf-type]     the All / Learn / Implement tabs (all | learn | implement),
                             each with a count [data-hubf-n] of what the search matches
        [data-hubf-status]   "Showing 1–4 of 18"
        [data-hubf-empty]    the nothing-matches note
@@ -2032,6 +2032,54 @@
         all('[data-hubf-search]').forEach(function (i) { if (i.value !== state.q) i.value = state.q; });
         update();
       });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 30000);
+  });
+
+  /* ─── MODULE: growth-hub-proof ───
+     Growth Hub "Proof" cards ([data-dgs-proof]): each panel replays its case's
+     before → after as a CSS keyframe loop (styles.css "Growth Hub: Proof
+     (#inspire), motion panels"). This only decides WHEN it plays: .is-live
+     starts the loop a little before the card scrolls in, .is-paused holds it
+     while the card is off screen or the tab is hidden. With no JS the panel
+     simply rests on the after state. GHL re-renders code blocks after load,
+     so fresh copies are picked up for 30s. */
+  dgsModule('growth-hub-proof', {}, function () {
+    if (!document.querySelector('[data-dgs-proof]')) return;
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var card = e.target;
+        if (e.isIntersecting) {
+          card.classList.add('is-live');
+          card.classList.toggle('is-paused', document.hidden);
+        } else if (card.classList.contains('is-live')) {
+          card.classList.add('is-paused');
+        }
+      });
+    }, { rootMargin: '15% 0px 15% 0px' }) : null;
+
+    function arm() {
+      document.querySelectorAll('[data-dgs-proof]:not([data-dgs-proof-ready])').forEach(function (card) {
+        card.setAttribute('data-dgs-proof-ready', '');
+        if (io) io.observe(card); else card.classList.add('is-live');
+      });
+    }
+    arm();
+
+    document.addEventListener('visibilitychange', function () {
+      document.querySelectorAll('[data-dgs-proof].is-live').forEach(function (card) {
+        if (document.hidden) card.classList.add('is-paused');
+        else if (card.getBoundingClientRect().bottom > 0 && card.getBoundingClientRect().top < window.innerHeight) card.classList.remove('is-paused');
+      });
+    });
+
+    if (!('MutationObserver' in window) || !document.body) return;
+    var queued = false;
+    var mo = new MutationObserver(function () {
+      if (queued || !document.querySelector('[data-dgs-proof]:not([data-dgs-proof-ready])')) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; arm(); });
     });
     mo.observe(document.body, { childList: true, subtree: true });
     setTimeout(function () { mo.disconnect(); }, 30000);

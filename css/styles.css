@@ -33486,7 +33486,7 @@ html.dgs-js .dgs-footer--v2 .dgs-ft-mark.is-in svg {
 }
 
 .dgs-ghx-search input:where(.dgs-ga--hub *, .dgs-hub-section *)::placeholder {
-  color: #7A8A9A;
+  color: #64748B;
 }
 
 .dgs-ghx-search input:where(.dgs-ga--hub *, .dgs-hub-section *):focus {
@@ -38592,4 +38592,477 @@ html:has(.dgs-hub-hero) body {
 }
 .dgs-hub-hero > .dgs-container:where(.dgs-css-social-hub,.dgs-css-social-hub *) {
   width: 100%;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Growth Hub: Proof (#inspire), motion panels
+   Each story carries a small product panel drawn in the language of the
+   resource covers (navy → indigo → teal field, white panel bleeding off the
+   bottom, status tags, segmented bars). One 10s keyframe loop per card plays
+   the case's own before → after: amber "leak" states resolve to teal, row by
+   row, then the bar and the headline number follow.
+     resting state = AFTER (no JS, or reduced motion: the outcome shows)
+     .is-live      = main.js "growth-hub-proof" started the loop (in view)
+     .is-paused    = scrolled away; the loop holds where it is
+   Timeline: see "The loop" below.
+   ═══════════════════════════════════════════════════════════════════════ */
+.dgs-proof {
+  --pp-loop: 14s;
+  --pp-shift: 6px;
+  --pp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pp-navy: #0A1F33;
+  --pp-ink: #334155;
+  --pp-mute: #64748B;
+  --pp-line: #EEF2F5;
+  --pp-empty: #E6EBEF;
+  --pp-slate: #C3CDD6;
+  --pp-teal: #00B39F;
+  --pp-teal-ink: #00796B;
+  --pp-teal-soft: #DDF5F1;
+  --pp-amber: #F5A623;
+  --pp-amber-ink: #8A5200;
+  --pp-amber-soft: #FFE9C7;
+  --pp-amber-wash: #FFF7EA;
+}
+
+/* Layout: featured story across the top (panel left, story right), then two */
+.dgs-proof-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(3rem, 5vw, 4.5rem) 4rem;
+  max-width: none; /* full container width: lines up with the navbar's logo and CTA */
+  margin: clamp(2.5rem, 4vw, 3.5rem) 0 0;
+}
+.dgs-proof-card { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
+@media (min-width: 768px) {
+  .dgs-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The two smaller stories share rows, so their panels and headlines line up */
+  .dgs-proof-card:not(.dgs-proof-card--featured) {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 1.6rem;
+  }
+  .dgs-proof-card--featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+}
+
+/* Story copy */
+.dgs-proof .dgs-proof-headline {
+  margin: 0 0 .75rem !important;
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(1.3rem, 1.55vw, 1.55rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--pp-navy) !important;
+  text-wrap: balance;
+}
+.dgs-proof .dgs-proof-card--featured .dgs-proof-headline {
+  font-size: clamp(1.6rem, 2.5vw, 2.3rem) !important;
+  line-height: 1.15 !important;
+}
+.dgs-proof .dgs-proof-val {
+  margin: 0;
+  max-width: 52ch;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #475569;
+}
+.dgs-proof-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem clamp(1.75rem, 4vw, 3rem);
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid #E2E8F0;
+}
+.dgs-proof-metric { display: flex; flex-direction: column; min-width: 8rem; }
+.dgs-proof .dgs-proof-figure {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(2.4rem, 3.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--pp-navy);
+  font-variant-numeric: tabular-nums;
+}
+.dgs-proof .dgs-proof-unit {
+  margin-left: .2em;
+  font-size: .42em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--pp-teal); /* the bright brand teal, same as the cards' category labels */
+}
+.dgs-proof .dgs-proof-caption {
+  margin-top: .55rem;
+  max-width: 24ch;
+  font-family: 'Inter', sans-serif;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--pp-mute);
+}
+.dgs-proof .dgs-proof-who {
+  margin: 1.25rem 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--pp-mute);
+}
+
+/* The field: same diagonal as the resource covers */
+.dgs-proof-art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: clamp(17rem, 25vw, 20.5rem);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.75rem) 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 6px);
+  background: var(--pp-field);
+  isolation: isolate;
+}
+/* Same family as the covers, a different lean per story */
+.dgs-proof-card:nth-child(1) { --pp-field: linear-gradient(120deg, #0B1B33 0%, #1F2F85 48%, #12B39E 100%); }
+.dgs-proof-card:nth-child(2) { --pp-field: linear-gradient(135deg, #0B1B33 0%, #1C3A9E 52%, #2D7FF9 100%); }
+.dgs-proof-card:nth-child(3) { --pp-field: linear-gradient(110deg, #0B1B33 0%, #0D4C5E 50%, #19C2A7 100%); }
+.dgs-proof-card--featured .dgs-proof-art { min-height: 0; padding-top: clamp(2.25rem, 4vw, 3.25rem); }
+
+/* The panel */
+.dgs-pp-window {
+  position: relative;
+  z-index: 2; /* above the tiles, so they fold away behind it */
+  width: min(100%, 30.5rem);
+  padding: 0 .5rem;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  box-shadow: 0 28px 56px -20px rgba(6, 18, 31, .55);
+}
+.dgs-pp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.75rem;
+  padding: 0 .4rem 0 .5rem;
+}
+.dgs-pp-lights { display: flex; gap: .4rem; }
+.dgs-pp-lights i { display: block; width: .55rem; height: .55rem; border-radius: 50%; background: rgba(255, 255, 255, .38); }
+.dgs-pp-apps { display: flex; gap: .4rem; }
+.dgs-pp-app {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(6, 18, 31, .25);
+}
+.dgs-pp-app svg { width: .9rem; height: .9rem; display: block; }
+.dgs-pp {
+  width: 100%;
+  padding: 1.15rem 1.15rem .9rem;
+  border-radius: 8px 8px 0 0;
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+  color: var(--pp-ink);
+  text-align: left;
+}
+.dgs-pp-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding: 0 .25rem .9rem;
+  border-bottom: 1px solid var(--pp-line);
+}
+.dgs-pp-chip {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 8px;
+  background: var(--pp-teal-soft);
+  color: var(--pp-teal-ink);
+}
+.dgs-pp-chip svg { width: 1.1rem; height: 1.1rem; display: block; }
+.dgs-pp-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-family: 'Sora', sans-serif;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--pp-navy);
+}
+.dgs-pp-title small {
+  font-family: 'Inter', sans-serif;
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--pp-mute);
+}
+
+/* Status: two states stacked in one cell, crossfading */
+.dgs-pp-swap { display: grid; justify-items: end; align-items: center; }
+.dgs-pp-swap > * { grid-area: 1 / 1; white-space: nowrap; }
+.dgs-pp-pill, .dgs-pp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .36rem .55rem;
+  border-radius: 6px;
+  font-size: .71875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.dgs-pp-pill::before {
+  content: "";
+  flex: none;
+  width: .78rem;
+  height: .78rem;
+  background: currentColor;
+  -webkit-mask: var(--pp-icon) center / contain no-repeat;
+          mask: var(--pp-icon) center / contain no-repeat;
+}
+.dgs-pp-pill--ok, .dgs-pp-tag--ok { background: var(--pp-teal-soft); color: var(--pp-teal-ink); }
+.dgs-pp-pill--leak, .dgs-pp-tag--leak { background: var(--pp-amber-soft); color: var(--pp-amber-ink); }
+.dgs-pp-pill--ok { --pp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M8 12.5l2.7 2.7L16 9.5'/%3E%3C/svg%3E"); }
+.dgs-pp-pill--leak { --pp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E"); }
+
+/* Rows */
+.dgs-pp-rows { display: flex; flex-direction: column; gap: .3rem; padding-top: .55rem; }
+.dgs-pp-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.35rem;
+  padding: .3rem .55rem;
+  border-radius: 6px;
+}
+.dgs-pp-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--pp-teal); }
+.dgs-pp-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8125rem; color: var(--pp-ink); }
+
+/* Foot: a segmented bar + its value */
+.dgs-pp-foot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .85rem;
+  margin-top: .55rem;
+  padding: .85rem .25rem 0;
+  border-top: 1px solid var(--pp-line);
+}
+.dgs-pp-foot-label { font-size: .75rem; font-weight: 500; color: var(--pp-mute); }
+.dgs-pp-meter { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.dgs-pp-s { display: block; height: .6rem; border-radius: 2px; background: var(--pp-to); --pp-from: var(--pp-empty); --pp-to: var(--pp-empty); }
+.dgs-pp-s.is-keep { --pp-from: var(--pp-amber); --pp-to: var(--pp-teal); }
+.dgs-pp-s.is-drop { --pp-from: var(--pp-amber); --pp-to: var(--pp-empty); }
+.dgs-pp-meter:has(.is-add) .dgs-pp-s.is-keep { --pp-from: var(--pp-slate); }
+.dgs-pp-s.is-add { --pp-from: var(--pp-empty); --pp-to: var(--pp-teal); }
+.dgs-pp-v { font-family: 'Sora', sans-serif; font-size: .9375rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.dgs-pp-v--ok { color: var(--pp-teal-ink); }
+.dgs-pp-v--leak { color: var(--pp-amber-ink); }
+.dgs-pp-swap--value { min-width: 4.25rem; }
+
+/* Card 3: the 21-day cycle as a calendar strip */
+.dgs-pp-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: .9rem .25rem .35rem;
+}
+.dgs-pp-days > span {
+  display: block;
+  height: .85rem;
+  border-radius: 3px;
+  --pp-from: var(--pp-amber);
+  --pp-to: var(--pp-empty);
+  --pp-to-scale: .5;
+  background: var(--pp-to);
+  transform: scaleY(var(--pp-to-scale));
+}
+.dgs-pp-days > span.is-kept { --pp-to: var(--pp-teal); --pp-to-scale: 1; }
+
+/* Resting (after) state for the crossfades */
+.dgs-pp-swap > :first-child { opacity: 0; }
+
+/* ---- The loop (only once main.js marks the card live) ----
+   Scene 1 (0–15%): the tools, as tiles linked by a signal line.
+   Handoff (15–22%): the tiles fold into the centre and fade while the window
+   rises in; the window's own icon stack picks them up.
+   Story (30–56%): rows, tags, bars, value. Hold to 84%.
+   Exit (84–90%): the window sinks; everything flips back to "before" at 91%
+   while it is hidden, and the tiles return (90–97%). */
+.dgs-pp-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  opacity: 0;
+  pointer-events: none;
+}
+.dgs-pp-tile {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(3.25rem, 5.5vw, 4.25rem);
+  height: clamp(3.25rem, 5.5vw, 4.25rem);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 36px -12px rgba(6, 18, 31, .55);
+}
+.dgs-pp-tile svg { width: 50%; height: 50%; display: block; }
+.dgs-pp-link {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(9rem, 20vw, 13.5rem);
+  height: 2px;
+  margin: -1px 0 0;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .4) 0 6px, transparent 6px 12px);
+  overflow: hidden;
+}
+.dgs-pp-link::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  background: linear-gradient(90deg, transparent 0%, #8CF5E4 50%, transparent 100%) no-repeat;
+  background-size: 35% 100%;
+  background-position: -60% 0;
+}
+
+@keyframes dgs-pp-tile {
+  0%       { opacity: 0; transform: scale(.6); }
+  5%, 15%  { opacity: 1; transform: none; }
+  21%, 89% { opacity: 0; transform: translate(calc((1 - var(--t)) * 170%), -20%) scale(.4); }
+  90%      { opacity: 0; transform: scale(.6); }
+  97%, 100% { opacity: 1; transform: none; }
+}
+@keyframes dgs-pp-tile-fade {
+  0%       { opacity: 0; }
+  5%, 15%  { opacity: 1; }
+  20%, 90% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+@keyframes dgs-pp-link {
+  0%, 3%   { opacity: 0; }
+  6%, 14%  { opacity: 1; }
+  18%, 92% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+@keyframes dgs-pp-signal {
+  0%, 5%   { background-position: -60% 0; }
+  14%, 100% { background-position: 160% 0; }
+}
+@keyframes dgs-pp-win {
+  0%, 15%  { opacity: 0; transform: translateY(2.5rem) scale(.97); filter: blur(4px); }
+  22%, 84% { opacity: 1; transform: none; filter: none; }
+  90%, 100% { opacity: 0; transform: translateY(2.5rem) scale(.97); filter: blur(4px); }
+}
+@keyframes dgs-pp-apps {
+  0%, 19%  { opacity: 0; transform: scale(.6); }
+  24%, 84% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; transform: scale(.6); }
+}
+@keyframes dgs-pp-out {
+  0%, 30%  { opacity: 1; transform: none; filter: none; }
+  34%, 90% { opacity: 0; transform: translateY(calc(var(--pp-shift) * -1)); filter: blur(2px); }
+  91%, 100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes dgs-pp-in {
+  0%, 30%  { opacity: 0; transform: translateY(var(--pp-shift)); filter: blur(2px); }
+  34%, 90% { opacity: 1; transform: none; filter: none; }
+  91%, 100% { opacity: 0; transform: translateY(var(--pp-shift)); filter: blur(2px); }
+}
+@keyframes dgs-pp-out-tag {
+  0%, 40%  { opacity: 1; transform: none; filter: none; }
+  44%, 90% { opacity: 0; transform: translateY(calc(var(--pp-shift) * -1)); filter: blur(2px); }
+  91%, 100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes dgs-pp-in-tag {
+  0%, 40%  { opacity: 0; transform: translateY(var(--pp-shift)); filter: blur(2px); }
+  44%, 90% { opacity: 1; transform: none; filter: none; }
+  91%, 100% { opacity: 0; transform: translateY(var(--pp-shift)); filter: blur(2px); }
+}
+@keyframes dgs-pp-out-value {
+  0%, 52%  { opacity: 1; transform: none; filter: none; }
+  56%, 90% { opacity: 0; transform: translateY(calc(var(--pp-shift) * -1)); filter: blur(2px); }
+  91%, 100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes dgs-pp-in-value {
+  0%, 52%  { opacity: 0; transform: translateY(var(--pp-shift)); filter: blur(2px); }
+  56%, 90% { opacity: 1; transform: none; filter: none; }
+  91%, 100% { opacity: 0; transform: translateY(var(--pp-shift)); filter: blur(2px); }
+}
+@keyframes dgs-pp-row {
+  0%, 30%  { background-color: var(--pp-amber-wash); }
+  35%, 90% { background-color: rgba(255, 247, 234, 0); }
+  91%, 100% { background-color: var(--pp-amber-wash); }
+}
+@keyframes dgs-pp-dot {
+  0%, 30%  { background-color: var(--pp-amber); transform: scale(1); }
+  32%      { transform: scale(1.6); }
+  35%, 90% { background-color: var(--pp-teal); transform: scale(1); }
+  91%, 100% { background-color: var(--pp-amber); transform: scale(1); }
+}
+@keyframes dgs-pp-seg {
+  0%, 47%  { background-color: var(--pp-from); transform: scaleY(1); }
+  53%, 90% { background-color: var(--pp-to); transform: scaleY(var(--pp-to-scale, 1)); }
+  91%, 100% { background-color: var(--pp-from); transform: scaleY(1); }
+}
+.dgs-proof-card.is-live .dgs-pp-scene { opacity: 1; }
+.dgs-proof-card.is-live .dgs-pp-tile { animation: dgs-pp-tile var(--pp-loop) var(--pp-ease) calc(var(--t) * .12s) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-link { animation: dgs-pp-link var(--pp-loop) var(--pp-ease) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-link::after { animation: dgs-pp-signal var(--pp-loop) cubic-bezier(.45, 0, .55, 1) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-window { animation: dgs-pp-win var(--pp-loop) var(--pp-ease) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-apps { animation: dgs-pp-apps var(--pp-loop) var(--pp-ease) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-swap > * { animation: var(--pp-loop) var(--pp-ease) var(--pp-delay, 0s) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-swap > :first-child { animation-name: dgs-pp-out; }
+.dgs-proof-card.is-live .dgs-pp-swap > :last-child { animation-name: dgs-pp-in; }
+.dgs-proof-card.is-live .dgs-pp-row { animation: dgs-pp-row var(--pp-loop) var(--pp-ease) calc(var(--i) * .3s) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-row .dgs-pp-swap > * { --pp-delay: calc(var(--i) * .3s); }
+.dgs-proof-card.is-live .dgs-pp-dot { animation: dgs-pp-dot var(--pp-loop) var(--pp-ease) calc(var(--i) * .3s) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-swap--tag > :first-child { animation-name: dgs-pp-out-tag; }
+.dgs-proof-card.is-live .dgs-pp-swap--tag > :last-child { animation-name: dgs-pp-in-tag; }
+.dgs-proof-card.is-live .dgs-pp-swap--value > :first-child { animation-name: dgs-pp-out-value; }
+.dgs-proof-card.is-live .dgs-pp-swap--value > :last-child { animation-name: dgs-pp-in-value; }
+.dgs-proof-card.is-live .dgs-pp-s { animation: dgs-pp-seg var(--pp-loop) var(--pp-ease) calc(var(--s) * 45ms) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-meter .dgs-pp-s.is-drop { animation-delay: calc((11 - var(--s)) * 45ms); }
+.dgs-proof-card.is-live .dgs-pp-days > span { animation: dgs-pp-seg var(--pp-loop) var(--pp-ease) calc((20 - var(--d)) * 35ms - .5s) infinite both; }
+.dgs-proof-card.is-live .dgs-pp-days > span.is-kept { animation-delay: calc(var(--d) * 50ms + .2s); }
+.dgs-proof-card.is-paused *, .dgs-proof-card.is-paused *::after { animation-play-state: paused !important; }
+
+/* Reduced motion: no travel; the loop runs once and stops on the after state */
+@media (prefers-reduced-motion: reduce) {
+  .dgs-proof { --pp-shift: 0px; }
+  .dgs-proof-card.is-live *, .dgs-proof-card.is-live *::after { animation-iteration-count: .8 !important; animation-fill-mode: both !important; }
+  .dgs-proof-card.is-live .dgs-pp-tile { animation-name: dgs-pp-tile-fade; }
+  .dgs-proof-card.is-live .dgs-pp-dot { animation-name: none; }
+}
+
+@media (max-width: 480px) {
+  .dgs-proof-art { min-height: 0; padding-top: 1.75rem; }
+  .dgs-pp { padding: 1rem .85rem .8rem; }
+  .dgs-pp-window { padding: 0 .35rem; }
+  .dgs-pp-label { font-size: .78rem; }
 }
