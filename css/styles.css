@@ -39250,3 +39250,46 @@ html:has(.dgs-hub-hero) body {
   margin-bottom: .9rem;
 }
 .dgs-ga--hub .dgs-ga-related-media img { border-radius: 0 !important; }
+
+/* Keep reading on article pages: cover, category and title only */
+.dgs-ga--hub .dgs-ga-related-grid[data-dgs-gh^="keep-reading"] .dgs-ga-related-desc { display: none; }
+
+/* More room between the share row and the grey Keep reading band */
+.dgs-ga--hub .dgs-ga-layout { padding-bottom: clamp(4rem, 7vw, 6rem); }
+
+/* On this page: each heading in its own box (no rail line); the section in
+   view is the navy box. !important where the base list rules use it. */
+.dgs-ga--hub .dgs-ga-toc-label { margin-bottom: .75rem; }
+.dgs-ga--hub .dgs-ga-toc-list {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: .375rem !important;
+}
+.dgs-ga--hub .dgs-ga-toc-list a {
+  padding: .6rem .8rem;
+  border-radius: var(--radius-lg, 6px);
+  background: #F4F7FA;
+  border: 1px solid #E6ECF2;
+  color: #475569;
+  font-size: .84375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.dgs-ga--hub .dgs-ga-toc-list a:hover {
+  background: #EAF0F5;
+  border-color: #D7E0E8;
+  color: #0A1F33;
+  font-weight: 500;
+}
+.dgs-ga--hub .dgs-ga-toc-list a.is-active {
+  background: #0A1F33;
+  border-color: #0A1F33;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.dgs-ga--hub .dgs-ga-toc-list a:focus-visible {
+  outline: 2px solid #00B39F;
+  outline-offset: 2px;
+}
