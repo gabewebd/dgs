@@ -1762,10 +1762,8 @@
      same markup. Keep it self-contained (ES5, no DOM, no outside names). */
   /* dgs-gh-render:start */
   var DGS_GH = (function () {
-    var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
     var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
-    var CTA = { learn: 'Read More', implement: 'Get Resource', connect: 'View Event' };
     function href(a) { return a.href || ('/growth-hub/' + a.slug); }
     function dateOf(a) { return a.date || (a.page && a.page.date) || ''; }
     function listed(data) {
@@ -1773,7 +1771,7 @@
         return a && a.slug && a.title && a.status === 'published';
       });
     }
-    // Hub list and Keep reading: the .dgs-ga-related-card
+    // Hub list and Keep reading: the .dgs-ga-related-card (the whole card is the link; no Read more / Get resource line)
     function card(a, attrs) {
       return '<a href="' + esc(href(a)) + '" class="dgs-ga-related-card"' + (attrs || '') + '>' +
         '<div class="dgs-ga-related-media"><img src="' + esc(a.image) + '" alt="" loading="lazy" decoding="async"></div>' +
@@ -1781,7 +1779,6 @@
           (a.category ? '<span class="dgs-ga-related-cat">' + esc(a.category) + '</span>' : '') +
           '<h3 class="dgs-ga-related-card-title">' + esc(a.title) + '</h3>' +
           (a.excerpt ? '<p class="dgs-ga-related-desc">' + esc(a.excerpt) + '</p>' : '') +
-          '<div class="dgs-ga-related-foot dgs-il-5b71234e2c"><span class="dgs-ga-related-read">' + (CTA[a.pillar] || 'Read More') + ARROW + '</span></div>' +
         '</div>' +
       '</a>';
     }
@@ -1824,7 +1821,7 @@
       var fn = LISTS[parts[0]];
       return fn ? fn(data, parts[1]) : null;
     }
-    return { render: render, hash: hash, esc: esc, href: href, listed: listed, CTA: CTA };
+    return { render: render, hash: hash, esc: esc, href: href, listed: listed };
   })();
   /* dgs-gh-render:end */
 

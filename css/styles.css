@@ -30605,12 +30605,23 @@ html.dgs-pl-lock body {
 /* ── Growth Hub: stronger featured insight ── */
 @media (min-width: 860px) {
   .dgs-ghi-featured.dgs-pe-feature:where(.dgs-css-photo,.dgs-css-photo *) {
-    grid-template-columns: 1.55fr 1fr;
+    /* minmax(0, …): the columns keep their share; content can't widen one into the other */
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   }
 
+  /* The picture fills its column at whatever height the text needs (cropped,
+     never wider). It used to take 16:10 of the stretched height, which on
+     860–1200px screens made it wider than its column and it covered the text. */
   .dgs-ghi-featured.dgs-pe-feature .dgs-ghi-featured-media:where(.dgs-css-photo,.dgs-css-photo *) {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: auto;
     align-self: stretch;
+    min-width: 0;
+    min-height: clamp(20rem, 30vw, 28rem);
+  }
+
+  .dgs-ghi-featured.dgs-pe-feature .dgs-ghi-featured-media img:where(.dgs-css-photo,.dgs-css-photo *) {
+    position: absolute;
+    inset: 0;
   }
 
   .dgs-ghi-featured.dgs-pe-feature .dgs-ghi-featured-body:where(.dgs-css-photo,.dgs-css-photo *) {
@@ -31135,11 +31146,13 @@ html.dgs-pl-lock body {
 
 /* ── Full-bleed photo sets ──
    Photo grids and photo strips run edge to edge with no page margin
-   and no gap between photos (a 2px gap showed the white section
-   through as a line). Square corners: the photos read as one surface. Card strips on the
+   and a 2px line between photos, like the Collections grid. Square corners: the photos read as one surface. Card strips on the
    Growth Hub (--cards, --events) keep their spacing. */
 .dgs-mosaic:where(.dgs-css-photo,.dgs-css-photo *) {
-  gap: 0;
+  /* The same 2px line as the album's Collections grid (.dgs-album-index),
+     on the About album and the Growth Hub alike. With gap 0 the tiles met on
+     fractional pixels and a hairline came and went. */
+  gap: 2px;
 }
 
 .dgs-mosaic .dgs-ph__btn:where(.dgs-css-photo,.dgs-css-photo *),
@@ -31166,7 +31179,7 @@ html.dgs-pl-lock body {
 
 .dgs-rail--film .dgs-rail__track:where(.dgs-css-photo,.dgs-css-photo *),
 .dgs-rail--frames .dgs-rail__track:where(.dgs-css-photo,.dgs-css-photo *) {
-  gap: 0;
+  gap: 2px; /* same line as the mosaics and the Collections grid */
   padding: 0;
   scroll-padding: 0;
 }
@@ -31188,7 +31201,7 @@ html.dgs-pl-lock body {
 
 @media (max-width: 760px) {
   .dgs-mosaic:where(.dgs-css-photo,.dgs-css-photo *) {
-    gap: 0;
+    gap: 2px;
   }
 
   .dgs-rail--film .dgs-rail__viewport:where(.dgs-css-photo,.dgs-css-photo *),
@@ -38635,7 +38648,7 @@ html:has(.dgs-hub-hero) body {
   margin: clamp(2.5rem, 4vw, 3.5rem) 0 0;
 }
 .dgs-proof-card { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .dgs-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* The two smaller stories share rows, so their panels and headlines line up */
   .dgs-proof-card:not(.dgs-proof-card--featured) {
@@ -39060,9 +39073,61 @@ html:has(.dgs-hub-hero) body {
   .dgs-proof-card.is-live .dgs-pp-dot { animation-name: none; }
 }
 
-@media (max-width: 480px) {
-  .dgs-proof-art { min-height: 0; padding-top: 1.75rem; }
-  .dgs-pp { padding: 1rem .85rem .8rem; }
-  .dgs-pp-window { padding: 0 .35rem; }
-  .dgs-pp-label { font-size: .78rem; }
+/* Phones: tighter field and window, smaller panel type so every row label
+   fits on one line; the featured numbers sit side by side */
+@media (max-width: 560px) {
+  .dgs-proof-grid { gap: 3rem; margin-top: 2rem; }
+  .dgs-proof-card { gap: 1.25rem; }
+  /* The window sits smaller inside the field, so the gradient shows all round:
+     wider side padding narrows it, and zoom scales its contents down like a
+     picture (same layout, so no label re-wraps or gets cut) */
+  .dgs-proof-art { min-height: 0; padding: 2.25rem 1.75rem 0; }
+  .dgs-pp-window { zoom: .9; }
 }
+/* Compact panel: phones, and the 1024–1279px range where two cards share a row */
+@media (max-width: 560px), (min-width: 1024px) and (max-width: 1279px) {
+  .dgs-pp-window { padding: 0 .3rem; border-radius: 12px 12px 0 0; }
+  .dgs-pp-bar { height: 2.25rem; padding: 0 .25rem 0 .4rem; }
+  .dgs-pp-lights { gap: .3rem; }
+  .dgs-pp-lights i { width: .45rem; height: .45rem; }
+  .dgs-pp-apps { gap: .3rem; }
+  .dgs-pp-app { width: 1.35rem; height: 1.35rem; border-radius: 5px; }
+  .dgs-pp-app svg { width: .78rem; height: .78rem; }
+  .dgs-pp { padding: .8rem .65rem .7rem; border-radius: 7px 7px 0 0; }
+  .dgs-pp-head { gap: .55rem; padding: 0 .15rem .7rem; }
+  .dgs-pp-chip { width: 1.75rem; height: 1.75rem; border-radius: 6px; }
+  .dgs-pp-chip svg { width: .95rem; height: .95rem; }
+  .dgs-pp-title { font-size: .8125rem; white-space: nowrap; }
+  .dgs-pp-title small { font-size: .6875rem; overflow: hidden; text-overflow: ellipsis; }
+  .dgs-pp-rows { gap: .25rem; padding-top: .45rem; }
+  .dgs-pp-row { gap: .45rem; min-height: 2rem; padding: .2rem .4rem; }
+  .dgs-pp-dot { width: .4rem; height: .4rem; }
+  .dgs-pp-label { font-size: .71875rem; }
+  .dgs-pp-pill, .dgs-pp-tag { gap: .25rem; padding: .3rem .4rem; font-size: .625rem; border-radius: 5px; }
+  .dgs-pp-pill::before { width: .62rem; height: .62rem; }
+  .dgs-pp-foot { gap: .55rem; margin-top: .4rem; padding: .7rem .15rem 0; }
+  .dgs-pp-foot-label { font-size: .6875rem; }
+  .dgs-pp-meter { gap: 2px; }
+  .dgs-pp-s { height: .5rem; }
+  .dgs-pp-v { font-size: .8125rem; }
+  .dgs-pp-swap--value { min-width: 3.4rem; }
+  .dgs-pp-days { gap: 3px; margin: .7rem .15rem .25rem; }
+  .dgs-pp-days > span { height: .7rem; }
+  .dgs-pp-tile { width: 3rem; height: 3rem; border-radius: 13px; }
+}
+@media (max-width: 560px) {
+  .dgs-proof .dgs-proof-headline { font-size: 1.25rem !important; }
+  .dgs-proof .dgs-proof-card--featured .dgs-proof-headline { font-size: 1.5rem !important; }
+  .dgs-proof .dgs-proof-val { font-size: .9375rem; line-height: 1.6; }
+  .dgs-proof-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; margin-top: 1.25rem; padding-top: 1.1rem; }
+  .dgs-proof-metric { min-width: 0; }
+  .dgs-proof .dgs-proof-figure { font-size: 2.25rem; }
+  .dgs-proof .dgs-proof-caption { margin-top: .4rem; font-size: .8125rem; }
+  .dgs-proof .dgs-proof-who { margin-top: 1rem; font-size: .75rem; }
+}
+/* Very narrow phones: the status icons give their room to the labels */
+@media (max-width: 374px) {
+  .dgs-pp-pill::before { display: none; }
+  .dgs-pp-label { font-size: .6875rem; }
+}
+
