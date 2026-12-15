@@ -1,6 +1,7 @@
 {
   "scripts": {
     "build:includes": "node scripts/build-includes.js",
-    "build": "node scripts/build-includes.js"
+    "build": "node scripts/build-includes.js",
+    "build:growth-hub": "node scripts/build-growth-hub.js"
   }
 }

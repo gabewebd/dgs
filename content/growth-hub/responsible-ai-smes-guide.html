@@ -1,0 +1,227 @@
+<style>
+    .dgs-blog-render {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      color: #334155 !important;
+      line-height: 1.7 !important;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    .dgs-blog-lead {
+      font-size: 19px !important;
+      color: #475569 !important;
+      line-height: 1.6 !important;
+      margin: 0 0 20px 0 !important;
+      font-weight: 500 !important;
+    }
+
+    .dgs-blog-render h1, 
+    .dgs-blog-render h2 {
+      font-family: 'Sora', sans-serif !important;
+      color: #0b1f35 !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.025em !important;
+      margin-top: 52px !important;
+      margin-bottom: 24px !important;
+    }
+
+    .dgs-blog-render h1 {
+      font-size: clamp(34px, 4.5vw, 48px) !important;
+      margin-top: 8px !important;
+    }
+
+    .dgs-blog-render h2 {
+      font-size: clamp(28px, 3.5vw, 38px) !important;
+    }
+
+    .dgs-blog-render h3 {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 18px !important;
+      font-weight: 700 !important;
+      color: #0b1f35 !important;
+      letter-spacing: -0.01em !important;
+      margin-top: 28px !important;
+      margin-bottom: 10px !important;
+      line-height: 1.35 !important;
+    }
+
+    .dgs-blog-render p {
+      font-size: 17px !important;
+      color: #475569 !important;
+      margin-bottom: 24px !important;
+      line-height: 1.7 !important;
+    }
+
+    /* Inline List Item Stacks (Guardrails) */
+    .dgs-inline-list {
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 16px 0 32px 0 !important;
+    }
+
+    .dgs-inline-list li {
+      font-size: 16.5px !important;
+      color: #475569 !important;
+      line-height: 1.65 !important;
+      margin-bottom: 14px !important;
+      padding-left: 0 !important;
+    }
+
+    .dgs-inline-list li strong {
+      color: #0b1f35 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Plain Unstyled List (Common Mistakes) */
+    .dgs-plain-list {
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 16px 0 32px 0 !important;
+    }
+
+    .dgs-plain-list li {
+      font-size: 16.5px !important;
+      color: #475569 !important;
+      line-height: 1.65 !important;
+      margin-bottom: 14px !important;
+      padding-left: 12px !important;
+    }
+
+    /* Dark Callout (DGS Perspective) */
+    .dgs-card-dark {
+      background-color: #071f33 !important;
+      border-radius: 8px !important;
+      padding: 36px 40px !important;
+      margin: 32px 0 40px !important;
+      position: relative !important;
+      overflow: hidden !important;
+      border-left: 4px solid #00c49f !important;
+    }
+
+    .dgs-card-eyebrow {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.14em !important;
+      text-transform: uppercase !important;
+      color: #00c49f !important;
+      margin-bottom: 14px !important;
+      display: block !important;
+    }
+
+    .dgs-card-dark p {
+      color: #ffffff !important;
+      font-size: 19px !important;
+      font-weight: 600 !important;
+      line-height: 1.55 !important;
+      margin: 0 !important;
+    }
+
+    /* Left-bordered Pull Quote */
+    .dgs-pullquote {
+      border-left: 4px solid #cbd5e1 !important;
+      padding: 6px 0 6px 20px !important;
+      margin: 36px 0 !important;
+    }
+
+    .dgs-pullquote p {
+      font-family: 'Sora', sans-serif !important;
+      font-size: 22px !important;
+      font-weight: 700 !important;
+      color: #0b1f35 !important;
+      letter-spacing: -0.015em !important;
+      margin: 0 !important;
+      line-height: 1.3 !important;
+    }
+
+    /* Light Takeaway Card */
+    .dgs-card-light {
+      background-color: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 8px !important;
+      padding: 32px 36px !important;
+      margin: 36px 0 !important;
+    }
+
+    .dgs-card-light p {
+      font-size: 16px !important;
+      color: #334155 !important;
+      line-height: 1.65 !important;
+      margin: 0 !important;
+    }
+  </style><div class="dgs-blog-render">
+  
+
+  <p>"Responsible AI" sounds like a phrase invented for companies with a legal department and a chief ethics officer. It isn't. Every business using AI tools today, regardless of size, is already making decisions about data, judgment, and accountability. The only question is whether those decisions are deliberate or accidental.</p>
+
+  <p>This guide is written for the businesses that don't have a compliance team, because most of our clients don't. What follows is not a legal framework, it's a practical starting point you can put in place this month.</p>
+
+  <h2>Not just an enterprise problem</h2>
+
+  <p>Smaller businesses often assume responsible AI is something they'll "get to" once they're bigger, the way a large company handles it. That thinking has it backwards. Smaller teams move faster and have fewer checks built in by default, which means a bad AI decision, a hallucinated fact in a client-facing document, a biased screening result, a leaked piece of sensitive data, spreads with less friction, not more.</p>
+
+  <p>The businesses that build lightweight guardrails early don't slow down. They avoid the expensive cleanup that comes from finding out the hard way, in front of a client, that nobody was checking the AI's output.</p>
+
+  <h2>The four practical guardrails</h2>
+
+  <p>You don't need fifty pages of policy. You need four things, clearly assigned:</p>
+
+  <ul class="dgs-inline-list">
+    <li><strong>Ownership.</strong> One named person accountable for how AI tools are used across the business, not a committee.</li>
+    <li><strong>Data boundaries.</strong> A short, explicit list of what information can and cannot be entered into external AI tools.</li>
+    <li><strong>Review points.</strong> A defined moment where a human checks AI output before it reaches a client, a candidate, or a financial decision.</li>
+    <li><strong>An incident path.</strong> A simple, known process for what happens when the AI gets something wrong.</li>
+  </ul>
+
+  <!-- DGS Perspective Callout -->
+  <div class="dgs-card-dark">
+    <span class="dgs-card-eyebrow">DGS Perspective</span>
+    <p>Responsible AI isn't a document you file away. It's a small number of habits that make sure a human is still accountable for the outcome.</p>
+  </div>
+
+  <h2>Where human judgment still matters</h2>
+
+  <p>AI is good at drafting, summarizing, and pattern-matching at scale. It's a poor final decision-maker anywhere the outcome affects a real person's opportunity, money, or reputation. That includes hiring decisions, performance reviews, client-facing legal or financial language, and anything involving sensitive personal data.</p>
+
+  <div class="dgs-pullquote">
+    <p>The rule of thumb is simple: AI can draft, a human decides.</p>
+  </div>
+
+  <p>Treat AI output in these areas as a first draft that still needs a named reviewer, every time, not just when something feels off.</p>
+
+  <h2>A simple policy structure</h2>
+
+  <p>Most SMEs over-engineer this the moment they try to write it down. A working policy fits on one page:</p>
+
+  <h3>1. Purpose</h3>
+  <p>One sentence: why the business uses AI tools and what it commits to about how.</p>
+
+  <h3>2. What's off-limits</h3>
+  <p>A short, specific list: client financial data, unreleased contracts, personal health information, anything under an NDA.</p>
+
+  <h3>3. Who owns what</h3>
+  <p>Name the person accountable for tool selection, the person accountable for reviewing sensitive outputs, and how to raise a concern.</p>
+
+  <h3>4. Review checkpoints</h3>
+  <p>Name the two or three moments in your workflow where AI output gets a human check before it goes external.</p>
+
+  <h2>Common mistakes to avoid</h2>
+
+  <ul class="dgs-plain-list">
+    <li>Treating "our team is smart, they'll use good judgment" as a policy. It isn't one until it's written down.</li>
+    <li>Banning AI tools outright instead of setting boundaries, which just pushes usage underground and out of sight.</li>
+    <li>Writing a policy nobody reads because it's fifteen pages of legal language instead of one page of plain instructions.</li>
+  </ul>
+
+  <!-- Key Takeaway Box -->
+  <div class="dgs-card-light">
+    <span class="dgs-card-eyebrow">Key Takeaway</span>
+    <p>Responsible AI at an SME is four things: a named owner, clear data boundaries, defined human review points, and a known path for when something goes wrong. Everything else is optional until you're much bigger.</p>
+  </div>
+
+  <h2>Getting started this week</h2>
+
+  <p>Pick the person who will own this, draft the one-page policy above in a single sitting, and share it in your next team meeting rather than burying it in a handbook nobody opens. The goal isn't a perfect document. It's a business that can say, clearly, who's accountable when AI is involved in a decision.</p>
+</div>

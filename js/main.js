@@ -1745,6 +1745,298 @@
     return src ? src.replace(/js\/main\.js.*$/, '') : 'https://dgs-omega.vercel.app/';
   })();
 
+  /* ─── GROWTH HUB CARDS FROM data/growth-hub.json ───
+     The Growth Hub's Insights & Resources list and every article's
+     "Keep reading" cards come from one file, data/growth-hub.json, served
+     from dgs-omega next to this script. Publishing an article = add it to the
+     JSON and push: no GHL page needs editing to list it.
+
+     Each list is an element marked data-dgs-gh="hub" |
+     "keep-reading:<slug>", with data-dgs-gh-hash = a hash of its cards. The
+     pages arrive with the cards as they were when built (search engines and
+     no-JS visitors see those); this module loads the JSON, renders each list
+     and swaps it in only when the hash differs.
+
+     The renderer between the dgs-gh-render markers is also run by
+     scripts/build-growth-hub.js in Node, so built and live cards are the
+     same markup. Keep it self-contained (ES5, no DOM, no outside names). */
+  /* dgs-gh-render:start */
+  var DGS_GH = (function () {
+    var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
+    var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
+    var CTA = { learn: 'Read More', implement: 'Get Resource', connect: 'View Event' };
+    function href(a) { return a.href || ('/growth-hub/' + a.slug); }
+    function dateOf(a) { return a.date || (a.page && a.page.date) || ''; }
+    function listed(data) {
+      return ((data && data.articles) || []).filter(function (a) {
+        return a && a.slug && a.title && a.status === 'published';
+      });
+    }
+    // Hub list and Keep reading: the .dgs-ga-related-card
+    function card(a, attrs) {
+      return '<a href="' + esc(href(a)) + '" class="dgs-ga-related-card"' + (attrs || '') + '>' +
+        '<div class="dgs-ga-related-media"><img src="' + esc(a.image) + '" alt="" loading="lazy" decoding="async"></div>' +
+        '<div class="dgs-ga-related-body">' +
+          (a.category ? '<span class="dgs-ga-related-cat">' + esc(a.category) + '</span>' : '') +
+          '<h3 class="dgs-ga-related-card-title">' + esc(a.title) + '</h3>' +
+          (a.excerpt ? '<p class="dgs-ga-related-desc">' + esc(a.excerpt) + '</p>' : '') +
+          '<div class="dgs-ga-related-foot dgs-il-5b71234e2c"><span class="dgs-ga-related-read">' + (CTA[a.pillar] || 'Read More') + ARROW + '</span></div>' +
+        '</div>' +
+      '</a>';
+    }
+    // Hub card: the same card, plus what the search and the type tabs read
+    function indexCard(a) {
+      var text = [a.title, a.excerpt, a.category, a.pillar].join(' ').toLowerCase();
+      return card(a, ' data-pillar="' + esc(a.pillar) + '" data-text="' + esc(text) + '"');
+    }
+    // Newest first by date; items with the same date keep their JSON order
+    function newestFirst(items) {
+      return items.map(function (a, i) { return { a: a, i: i }; })
+        .sort(function (x, y) { return dateOf(y.a) < dateOf(x.a) ? -1 : dateOf(y.a) > dateOf(x.a) ? 1 : x.i - y.i; })
+        .map(function (x) { return x.a; });
+    }
+    var LISTS = {
+      // The hub's Insights & Resources: every article and resource, newest first;
+      // main.js (growth-hub-finder) searches, filters by type and pages them
+      hub: function (data) {
+        return newestFirst(listed(data).filter(function (a) { return a.pillar === 'learn' || a.pillar === 'implement'; }))
+          .map(indexCard).join('');
+      },
+      // Three cards: the article's own pillar first, then the newest of the rest
+      'keep-reading': function (data, slug) {
+        var self = null;
+        ((data && data.articles) || []).forEach(function (a) { if (a && a.slug === slug) self = a; });
+        var others = listed(data).filter(function (a) { return a.slug !== slug && a.pillar !== 'connect'; });
+        var same = others.filter(function (a) { return self && a.pillar === self.pillar; });
+        var rest = others.filter(function (a) { return !self || a.pillar !== self.pillar; });
+        return same.concat(rest).slice(0, 3).map(function (a) { return card(a); }).join('');
+      }
+    };
+    // FNV-1a, 32 bits: a fingerprint of a list's HTML, not a security measure
+    function hash(s) {
+      var h = 0x811c9dc5;
+      for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+      return (h >>> 0).toString(36);
+    }
+    function render(name, data) {
+      var parts = String(name).split(':');
+      var fn = LISTS[parts[0]];
+      return fn ? fn(data, parts[1]) : null;
+    }
+    return { render: render, hash: hash, esc: esc, href: href, listed: listed, CTA: CTA };
+  })();
+  /* dgs-gh-render:end */
+
+  dgsModule('growth-hub-live', {}, function () {
+    if (!document.querySelector('[data-dgs-gh]') || !window.fetch) return;
+    var source = DGS_ASSET_BASE + 'data/growth-hub.json';
+    var data = null;
+
+    function apply() {
+      if (!data) return;
+      document.querySelectorAll('[data-dgs-gh]').forEach(function (el) {
+        var html = DGS_GH.render(el.getAttribute('data-dgs-gh'), data);
+        if (!html) return; // unknown list or nothing to show: keep what was built
+        var h = DGS_GH.hash(html);
+        if (el.getAttribute('data-dgs-gh-hash') === h) return; // as built
+        el.innerHTML = html;
+        el.setAttribute('data-dgs-gh-hash', h);
+        el.querySelectorAll('img, a').forEach(function (n) { n.setAttribute('draggable', 'false'); });
+        var rail = el.closest('[data-dgs-rail]');
+        if (rail && window.dgsBindRail) window.dgsBindRail(rail);
+        window.dispatchEvent(new Event('resize')); // rails re-measure
+        el.dispatchEvent(new CustomEvent('dgs-gh:updated', { bubbles: true })); // the hub search re-filters
+      });
+      document.documentElement.setAttribute('data-dgs-gh-live', 'current');
+    }
+
+    fetch(source, { headers: { accept: 'application/json' }, cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error(source + ' answered HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        data = json;
+        apply();
+        /* GHL re-renders its custom-code blocks after load (Nuxt hydration),
+           which puts the built cards back. Re-apply on DOM changes for 30s. */
+        if (!('MutationObserver' in window) || !document.body) return;
+        var queued = false;
+        var mo = new MutationObserver(function () {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(function () { queued = false; apply(); });
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+        setTimeout(function () { mo.disconnect(); apply(); }, 30000);
+      })
+      .catch(function (err) {
+        document.documentElement.setAttribute('data-dgs-gh-live', 'failed');
+        if (window.console) console.warn('[DGS] Growth Hub cards: showing them as built (' + (err && err.message) + ')');
+      });
+  });
+
+  /* ─── GROWTH HUB FINDER (/growth-hub): Insights & Resources ───
+     One list of every article and resource ([data-hubf-list], filled from
+     data/growth-hub.json as data-dgs-gh="hub"; each card has data-pillar and
+     data-text), with:
+       [data-hubf-search]   the search box (inside the form [data-dgs-hubf])
+       [data-hubf-type]     the All / Articles / Resources tabs (all | learn | implement),
+                            each with a count [data-hubf-n] of what the search matches
+       [data-hubf-status]   "Showing 1–4 of 18"
+       [data-hubf-empty]    the nothing-matches note
+       [data-hubf-pager]    1 2 3, previous / next (the .dgs-ghx-page buttons)
+     Everything is found again on each update and events are delegated from
+     the document, because GHL re-renders its code blocks after load and
+     growth-hub-live swaps the cards when the JSON changes. */
+  dgsModule('growth-hub-finder', {}, function () {
+    if (!document.querySelector('[data-dgs-hubf]')) return;
+    var state = { q: '', type: 'all', page: 1 };
+    var ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+    var ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+
+    function norm(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    function setText(el, t) { if (el && el.textContent !== t) el.textContent = t; }
+    function setHTML(el, h) { if (el && el.__dgsHtml !== h) { el.innerHTML = h; el.__dgsHtml = h; } }
+    function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+    function pageList(cur, total) {
+      if (total <= 7) return Array.from({ length: total }, function (_, i) { return i + 1; });
+      var out = [1];
+      var from = Math.max(2, cur - 1), to = Math.min(total - 1, cur + 1);
+      if (from > 2) out.push('…');
+      for (var i = from; i <= to; i++) out.push(i);
+      if (to < total - 1) out.push('…');
+      out.push(total);
+      return out;
+    }
+    function pagerHTML(cur, pages) {
+      if (pages <= 1) return '';
+      return '<button type="button" class="dgs-ghx-page dgs-ghx-page--step" data-hubf-go="' + (cur - 1) + '"' + (cur === 1 ? ' disabled' : '') + ' aria-label="Previous page">' + ARROW_L + '<span>Previous</span></button>' +
+        pageList(cur, pages).map(function (p) {
+          return p === '…'
+            ? '<span class="dgs-ghx-gap" aria-hidden="true">…</span>'
+            : '<button type="button" class="dgs-ghx-page" data-hubf-go="' + p + '"' + (p === cur ? ' aria-current="page"' : '') + ' aria-label="Page ' + p + '">' + p + '</button>';
+        }).join('') +
+        '<button type="button" class="dgs-ghx-page dgs-ghx-page--step" data-hubf-go="' + (cur + 1) + '"' + (cur === pages ? ' disabled' : '') + ' aria-label="Next page"><span>Next</span>' + ARROW_R + '</button>';
+    }
+
+    function update() {
+      var words = norm(state.q).split(' ').filter(Boolean);
+      var counts = { all: 0 };
+      var matches = [];
+      all('[data-hubf-list]').forEach(function (list) {
+        var per = parseInt(list.getAttribute('data-hubf-per'), 10) || 4;
+        var cards = Array.prototype.slice.call(list.querySelectorAll('.dgs-ga-related-card'));
+        matches = cards.filter(function (c) {
+          var text = norm(c.getAttribute('data-text') || c.textContent);
+          if (!words.every(function (w) { return text.indexOf(w) > -1; })) return false;
+          var p = c.getAttribute('data-pillar');
+          counts.all++;
+          counts[p] = (counts[p] || 0) + 1;
+          return state.type === 'all' || p === state.type;
+        });
+        var pages = Math.max(1, Math.ceil(matches.length / per));
+        state.page = Math.min(Math.max(1, state.page), pages);
+        var start = (state.page - 1) * per;
+        var shown = matches.slice(start, start + per);
+        cards.forEach(function (c) {
+          var hide = shown.indexOf(c) < 0;
+          if (c.hidden !== hide) c.hidden = hide;
+        });
+        list.hidden = !matches.length;
+        list.setAttribute('data-hubf-ready', '');
+        all('[data-hubf-pager]').forEach(function (pager) {
+          pager.hidden = pages <= 1;
+          setHTML(pager, pagerHTML(state.page, pages));
+        });
+        all('[data-hubf-status]').forEach(function (s) {
+          setText(s, matches.length
+            ? 'Showing ' + (start + 1) + '–' + Math.min(start + per, matches.length) + ' of ' + matches.length
+            : '');
+        });
+      });
+      all('[data-hubf-type]').forEach(function (t) {
+        var k = t.getAttribute('data-hubf-type');
+        var pressed = k === state.type ? 'true' : 'false';
+        if (t.getAttribute('aria-pressed') !== pressed) t.setAttribute('aria-pressed', pressed);
+        setText(t.querySelector('[data-hubf-n]'), String(counts[k] || 0));
+      });
+      all('[data-hubf-empty]').forEach(function (e) { e.hidden = matches.length > 0; });
+      all('[data-hubf-clear]').forEach(function (b) { b.hidden = !words.length && state.type === 'all'; });
+      window.dispatchEvent(new Event('resize')); // ScrollTrigger / Lenis re-measure the new height
+    }
+
+    function scrollToList() {
+      var form = document.querySelector('[data-dgs-hubf]');
+      if (!form) return;
+      var top = form.getBoundingClientRect().top + window.scrollY - 96;
+      if (window.dgsLenis && window.dgsLenis.scrollTo) window.dgsLenis.scrollTo(top);
+      else window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+
+    var timer = 0;
+    document.addEventListener('input', function (e) {
+      if (!e.target.matches || !e.target.matches('[data-hubf-search]')) return;
+      var v = e.target.value;
+      clearTimeout(timer);
+      timer = setTimeout(function () { state.q = v; state.page = 1; update(); }, 120);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !e.target.matches || !e.target.matches('[data-hubf-search]') || !e.target.value) return;
+      e.target.value = '';
+      state.q = '';
+      state.page = 1;
+      update();
+    });
+    document.addEventListener('submit', function (e) {
+      if (e.target.matches && e.target.matches('[data-dgs-hubf]')) e.preventDefault();
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-hubf-type]');
+      if (t) {
+        state.type = t.getAttribute('data-hubf-type');
+        state.page = 1;
+        update();
+        return;
+      }
+      var go = e.target.closest && e.target.closest('[data-hubf-go]');
+      if (go) {
+        if (go.disabled) return;
+        state.page = parseInt(go.getAttribute('data-hubf-go'), 10) || 1;
+        update();
+        scrollToList();
+        return;
+      }
+      if (e.target.closest && e.target.closest('[data-hubf-reset]')) {
+        all('[data-hubf-search]').forEach(function (i) { i.value = ''; });
+        state = { q: '', type: 'all', page: 1 };
+        update();
+      }
+    });
+    document.addEventListener('dgs-gh:updated', update); // growth-hub-live drew new cards
+
+    update();
+
+    /* GHL re-renders its code blocks after load: the fresh copies arrive
+       unpaged and with an empty search box. Re-apply for 30s. */
+    if (!('MutationObserver' in window) || !document.body) return;
+    var queued = false;
+    var mo = new MutationObserver(function () {
+      if (queued || !document.querySelector('[data-hubf-list]:not([data-hubf-ready])')) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        all('[data-hubf-search]').forEach(function (i) { if (i.value !== state.q) i.value = state.q; });
+        update();
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 30000);
+  });
+
   window.DGS_PHOTO_LIBRARY = DGS_PHOTO_LIBRARY;
   window.DGS_ALBUM_COLLECTIONS = DGS_ALBUM_COLLECTIONS;
 
@@ -2656,6 +2948,7 @@
       target.focus({ preventScroll: true });
     });
     document.querySelectorAll('[data-dgs-rail]').forEach(bindRail);
+    window.dgsBindRail = bindRail; // growth-hub-live: rails whose cards came from the JSON
 
     /* ── Photo viewer ── */
     var pl, plView, plTrack, plTitle, plMeta, plCount, plStrip, plPrev, plNext, plClose;

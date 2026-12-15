@@ -1,0 +1,742 @@
+<style>
+    .dgs-checklist-template-page {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      color: #334155 !important;
+      line-height: 1.65 !important;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 0 60px 0;
+    }
+
+    .dgs-checklist-template-page * {
+      box-sizing: border-box;
+    }
+
+    .dgs-checklist-template-page p {
+      font-size: 16px !important;
+      color: #4b5563 !important;
+      margin-bottom: 16px !important;
+      line-height: 1.65 !important;
+    }
+
+    .dgs-intro-lead {
+      font-size: 17px !important;
+      color: #374151 !important;
+      line-height: 1.7 !important;
+      margin-bottom: 36px !important;
+    }
+
+    .dgs-checklist-template-page h2 {
+      font-family: 'Sora', sans-serif !important;
+      color: #061e33 !important;
+      font-size: clamp(34px, 4.5vw, 44px) !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.03em !important;
+      margin: 48px 0 28px 0 !important;
+    }
+
+    /* Comparison Dual Block */
+    .dgs-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding: 24px 0 32px 0;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .dgs-compare-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    .dgs-compare-col {
+      padding: 4px 0 4px 20px;
+      border-left: 2px solid #e2e8f0;
+    }
+
+    .dgs-compare-col.is-highlight {
+      border-left-color: #00bfa5;
+    }
+
+    .dgs-compare-eyebrow {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: #94a3b8 !important;
+      margin-bottom: 10px !important;
+      display: block !important;
+    }
+
+    .dgs-compare-col.is-highlight .dgs-compare-eyebrow {
+      color: #00a48c !important;
+    }
+
+    .dgs-compare-text {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      color: #0f172a !important;
+      line-height: 1.5 !important;
+      margin: 0 !important;
+    }
+
+    /* List Rows: What's Inside */
+    .dgs-inside-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 48px;
+    }
+
+    .dgs-inside-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .dgs-inside-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 38px;
+      border: 1.5px solid #00c49f;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      color: #00a48c !important;
+      background-color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .dgs-inside-body {
+      flex: 1;
+    }
+
+    .dgs-inside-title {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #061e33 !important;
+      margin: 0 0 4px 0 !important;
+    }
+
+    .dgs-inside-desc {
+      font-size: 14.5px !important;
+      color: #64748b !important;
+      margin: 0 !important;
+      line-height: 1.5 !important;
+    }
+
+    /* List Rows: Who It's For */
+    .dgs-audience-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 48px;
+    }
+
+    .dgs-audience-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .dgs-audience-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      color: #00a48c;
+      margin-top: 2px;
+    }
+
+    .dgs-audience-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .dgs-audience-body {
+      flex: 1;
+    }
+
+    .dgs-audience-title {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #061e33 !important;
+      margin: 0 0 5px 0 !important;
+    }
+
+    .dgs-audience-desc {
+      font-size: 14.5px !important;
+      color: #64748b !important;
+      margin: 0 !important;
+      line-height: 1.5 !important;
+    }
+
+    /* The Details Rows */
+    .dgs-details-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+    }
+
+    .dgs-details-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #f1f5f9;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .dgs-details-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+
+    .dgs-details-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: #00a48c !important;
+    }
+
+    .dgs-details-left svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+    }
+
+    .dgs-details-right {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      color: #061e33 !important;
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .dgs-details-right {
+        text-align: left;
+      }
+    }
+
+    .dgs-disclaimer-box {
+      border-left: 2px solid #cbd5e1;
+      padding: 6px 0 6px 18px;
+      margin: 28px 0 48px 0;
+    }
+
+    .dgs-disclaimer-box p {
+      font-size: 13.5px !important;
+      color: #94a3b8 !important;
+      margin: 0 !important;
+      line-height: 1.55 !important;
+    }
+
+    /* Timeline Stepper: How It Works */
+    .dgs-subhead {
+      font-size: 15px !important;
+      color: #64748b !important;
+      margin-bottom: 32px !important;
+    }
+
+    .dgs-stepper {
+      position: relative;
+      margin-left: 4px;
+    }
+
+    .dgs-stepper-item {
+      position: relative;
+      padding-left: 56px;
+      padding-bottom: 36px;
+    }
+
+    .dgs-stepper-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .dgs-stepper-line {
+      position: absolute;
+      left: 19px;
+      top: 38px;
+      bottom: -6px;
+      width: 1px;
+      background-color: #e2e8f0;
+    }
+
+    .dgs-stepper-item:last-child .dgs-stepper-line {
+      display: none;
+    }
+
+    .dgs-stepper-circle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid #00c49f;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      color: #00a48c !important;
+      z-index: 1;
+    }
+
+    .dgs-stepper-title {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #061e33 !important;
+      margin: 0 0 6px 0 !important;
+      padding-top: 8px;
+    }
+
+    .dgs-stepper-desc {
+      font-size: 14.5px !important;
+      color: #64748b !important;
+      margin: 0 !important;
+      line-height: 1.55 !important;
+    }
+
+    /* GET THE CHECKLIST — same CTA card as the static reference page
+       (css/dgs-playbook-detail.css .dgs-pb-cta-*), with the identical
+       live GHL form widget embedded (same data-form-id, same
+       requested_resource query param), so a submission from here
+       creates the exact same lead record and triggers the exact same
+       automation as the static page's form. Values hardcoded rather
+       than var(--token) to match this whole style block's own
+       convention (no CSS custom properties anywhere in it) — this
+       snippet is pasted standalone into GHL's editor and shouldn't
+       assume dgs-common.css's tokens are the ones actually loaded on
+       every post. !important on every property the .dgs-checklist-
+       template-page p/h2 rules above also set (color/font-size/
+       font-weight/line-height/margin) — those are !important
+       themselves, so without matching !important here they'd win over
+       this block regardless of its higher selector specificity. */
+    .dgs-pb-cta-card {
+      position: relative;
+      overflow: hidden;
+      max-width: 100%;
+      margin: 56px auto 0;
+      background: #0A1F33;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 50px rgba(10, 31, 51, 0.35);
+      padding: clamp(28px, 4vw, 44px);
+    }
+
+    .dgs-pb-cta-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 450px;
+      max-width: 70%;
+      height: 28rem;
+      max-height: 70%;
+      background: radial-gradient(circle at 100% 0%, rgba(0, 179, 159, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Stacked (form below text), not side-by-side, matching every
+       other GHL post CTA in this pillar. flex-direction: column at
+       every width, not just on narrow screens. */
+    .dgs-pb-cta-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 28px;
+    }
+
+    .dgs-pb-cta-text {
+      min-width: 0;
+    }
+
+    /* No max-width — fills the full width of the (full-width) card,
+       so the form isn't left stranded in a narrow column with empty
+       navy space beside it. The iframe itself already has its own
+       width: 100% !important further below, so it naturally stretches
+       to match. */
+    .dgs-pb-cta-formcol {
+      min-width: 0;
+    }
+
+    .dgs-pb-cta-card .dgs-pb-cta-eyebrow {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Sora', sans-serif !important;
+      font-weight: 700 !important;
+      font-size: 12px !important;
+      letter-spacing: 0.14em !important;
+      text-transform: uppercase !important;
+      color: #00B39F !important;
+      margin-bottom: 14px !important;
+    }
+
+    .dgs-pb-cta-card .dgs-pb-cta-text h2 {
+      font-family: 'Sora', sans-serif !important;
+      font-size: clamp(26px, 3vw, 34px) !important;
+      font-weight: 800 !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.02em !important;
+      color: #ffffff !important;
+      margin: 0 0 14px 0 !important;
+    }
+
+    .dgs-pb-cta-card .dgs-pb-cta-sub {
+      font-size: 16px !important;
+      line-height: 1.7 !important;
+      color: rgba(255, 255, 255, 0.82) !important;
+      margin: 0 0 24px 0 !important;
+    }
+
+    .dgs-pb-cta-card .dgs-pb-cta-meta {
+      font-size: 14.5px !important;
+      color: rgba(255, 255, 255, 0.65) !important;
+      line-height: 1.6 !important;
+      margin: 0 !important;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .dgs-pb-cta-form {
+      width: 100%;
+    }
+
+    .dgs-pb-cta-form iframe {
+      width: 100% !important;
+      border: none !important;
+      border-radius: 8px !important;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .dgs-pb-cta-card {
+        padding: 28px 22px;
+      }
+    }
+  </style><div class="dgs-checklist-template-page">
+  
+
+  <!-- Lead Intro -->
+  <p class="dgs-intro-lead">
+    Remote onboarding does not have to feel disconnected or improvised. This checklist walks a new hire from the moment their offer is signed through their first 30 days, covering system access, role clarity, team integration, remote work setup, and security along the way, plus a manager checklist and an ownership matrix so nothing falls on one person by default.
+  </p>
+
+  <!-- Dual Comparison Card -->
+  <div class="dgs-compare-grid">
+    <div class="dgs-compare-col">
+      <span class="dgs-compare-eyebrow">This Is Not</span>
+      <p class="dgs-compare-text">A generic HR policy PDF nobody actually follows.</p>
+    </div>
+    <div class="dgs-compare-col is-highlight">
+      <span class="dgs-compare-eyebrow">This Is</span>
+      <p class="dgs-compare-text">An 11-section operational checklist you run for every new hire, remote or in-office.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: WHAT'S INSIDE -->
+  <h2>What's Inside</h2>
+
+  <div class="dgs-inside-list">
+    <!-- 01 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">01</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Before Day One</div>
+        <p class="dgs-inside-desc">People &amp; admin, system access, role preparation, and welcome materials, all ready before the new hire's first login.</p>
+      </div>
+    </div>
+    <!-- 02 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">02</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Day One</div>
+        <p class="dgs-inside-desc">Welcome &amp; orientation, tools &amp; systems, role clarity, and a same-day check-in.</p>
+      </div>
+    </div>
+    <!-- 03 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">03</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">First Week</div>
+        <p class="dgs-inside-desc">Role &amp; process, team integration, a defined first deliverable, and an end-of-week check-in.</p>
+      </div>
+    </div>
+    <!-- 04 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">04</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">First 30 Days</div>
+        <p class="dgs-inside-desc">Knowledge, execution, and connection, tracked against a simple independence checklist.</p>
+      </div>
+    </div>
+    <!-- 05 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">05</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Remote Work Setup</div>
+        <p class="dgs-inside-desc">Communication, information, and collaboration norms made explicit instead of assumed.</p>
+      </div>
+    </div>
+    <!-- 06 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">06</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Access &amp; Security Check</div>
+        <p class="dgs-inside-desc">The right access, and only the right access, provisioned and reviewed appropriately.</p>
+      </div>
+    </div>
+    <!-- 07 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">07</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Manager Checklist</div>
+        <p class="dgs-inside-desc">What the manager personally owns before Day One, during week one, and through the first 30 days.</p>
+      </div>
+    </div>
+    <!-- 08 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">08</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Onboarding Ownership Matrix</div>
+        <p class="dgs-inside-desc">A simple grid assigning every task to HR, the manager, IT, or the new hire, so nothing falls through the cracks.</p>
+      </div>
+    </div>
+    <!-- 09 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">09</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Onboarding Health Check</div>
+        <p class="dgs-inside-desc">A 7-question self-assessment that scores how strong your current onboarding system actually is.</p>
+      </div>
+    </div>
+    <!-- 10 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">10</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Turn Onboarding Into a System</div>
+        <p class="dgs-inside-desc">Checklists, SOPs, a knowledge hub, automation, role-based learning, and feedback loops.</p>
+      </div>
+    </div>
+    <!-- 11 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">11</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Your Action Plan</div>
+        <p class="dgs-inside-desc">Choose the three most important improvements to make next, with an owner and a target date attached.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WHO IT'S FOR -->
+  <h2>Who It's For</h2>
+
+  <div class="dgs-audience-list">
+    <!-- Row 1: HR & People Teams -->
+    <div class="dgs-audience-row">
+      <div class="dgs-audience-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      </div>
+      <div class="dgs-audience-body">
+        <div class="dgs-audience-title">HR &amp; People Teams</div>
+        <p class="dgs-audience-desc">Standardizing onboarding across every new hire instead of improvising per role.</p>
+      </div>
+    </div>
+    <!-- Row 2: Hiring Managers -->
+    <div class="dgs-audience-row">
+      <div class="dgs-audience-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+      </div>
+      <div class="dgs-audience-body">
+        <div class="dgs-audience-title">Hiring Managers</div>
+        <p class="dgs-audience-desc">Who own the first 30 days and need a concrete plan, not just a welcome email.</p>
+      </div>
+    </div>
+    <!-- Row 3: Founders & Operators -->
+    <div class="dgs-audience-row">
+      <div class="dgs-audience-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="7" r="4"></circle>
+          <path d="M5.5 21a8.38 8.38 0 0 1 13 0"></path>
+        </svg>
+      </div>
+      <div class="dgs-audience-body">
+        <div class="dgs-audience-title">Founders &amp; Operators</div>
+        <p class="dgs-audience-desc">Managing remote or hybrid teams directly, without a dedicated HR function yet.</p>
+      </div>
+    </div>
+    <!-- Row 4: IT & Systems Owners -->
+    <div class="dgs-audience-row">
+      <div class="dgs-audience-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div class="dgs-audience-body">
+        <div class="dgs-audience-title">IT &amp; Systems Owners</div>
+        <p class="dgs-audience-desc">Provisioning access correctly on the way in, and revoking it just as cleanly on the way out.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: THE DETAILS -->
+  <h2>The Details</h2>
+
+  <div class="dgs-details-list">
+    <!-- Contains -->
+    <div class="dgs-details-row">
+      <div class="dgs-details-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Contains</span>
+      </div>
+      <div class="dgs-details-right">11 Checklists, Worksheets &amp; a Health Check</div>
+    </div>
+    <!-- Format -->
+    <div class="dgs-details-row">
+      <div class="dgs-details-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <span>Format</span>
+      </div>
+      <div class="dgs-details-right">Digital &amp; Print-Ready</div>
+    </div>
+    <!-- Best For -->
+    <div class="dgs-details-row">
+      <div class="dgs-details-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Best For</span>
+      </div>
+      <div class="dgs-details-right">Remote &amp; hybrid teams</div>
+    </div>
+    <!-- Covers -->
+    <div class="dgs-details-row">
+      <div class="dgs-details-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Covers</span>
+      </div>
+      <div class="dgs-details-right">Signed offer through the first 30 days</div>
+    </div>
+  </div>
+
+  <div class="dgs-disclaimer-box">
+    <p>This checklist is a practical operational aid, not a substitute for legal, cybersecurity, compliance, or information-security advice.</p>
+  </div>
+
+  <!-- SECTION 4: HOW IT WORKS -->
+  <h2>How It Works</h2>
+  <p class="dgs-subhead">Not just 11 checklists to read once. Here's how to actually run this as a system.</p>
+
+  <div class="dgs-stepper">
+    <!-- Step 1 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-line"></div>
+      <div class="dgs-stepper-circle">01</div>
+      <div class="dgs-stepper-title">Work the phase checklists</div>
+      <p class="dgs-stepper-desc">Run sections 1 through 4 in order for every new hire, from before Day One through the first 30 days.</p>
+    </div>
+    <!-- Step 2 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-line"></div>
+      <div class="dgs-stepper-circle">02</div>
+      <div class="dgs-stepper-title">Assign ownership</div>
+      <p class="dgs-stepper-desc">Use the Manager Checklist and Ownership Matrix to mark HR, the manager, IT, or the new hire against every task, so nothing defaults to whoever remembers first.</p>
+    </div>
+    <!-- Step 3 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-line"></div>
+      <div class="dgs-stepper-circle">03</div>
+      <div class="dgs-stepper-title">Score your current system</div>
+      <p class="dgs-stepper-desc">Run the 7-question Health Check to see where your onboarding actually stands today, not where you assume it does.</p>
+    </div>
+    <!-- Step 4 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-line"></div>
+      <div class="dgs-stepper-circle">04</div>
+      <div class="dgs-stepper-title">Fix the biggest gap first</div>
+      <p class="dgs-stepper-desc">Use the Action Plan to commit to your top three improvements, each with an owner and a target date.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5: GET THE CHECKLIST -->
+  <!-- Same live GHL form widget as the static reference page
+       (growth-hub/implement/remote-onboarding-checklist.html) —
+       identical src / data-form-id / requested_resource param, so a
+       submission here creates the same lead record and fires the same
+       automation as the static page's form. -->
+  <div class="dgs-pb-cta-card">
+    <div class="dgs-pb-cta-inner">
+      <div class="dgs-pb-cta-text">
+        <span class="dgs-pb-cta-eyebrow">Free Operational Checklist</span>
+        <h2>Get the Remote Onboarding Checklist</h2>
+        <p class="dgs-pb-cta-sub">Enter your details and we'll send the checklist straight to your inbox.</p>
+        <p class="dgs-pb-cta-meta">11 Checklists, Worksheets &amp; a Health Check<br>Digital &amp; Print-Ready</p>
+      </div>
+      <div class="dgs-pb-cta-formcol">
+        <div class="dgs-pb-cta-form">
+          <iframe src="https://api.faithph.ai/widget/form/Qiz26QRdUccuRKhh1gft?requested_resource=Remote%20Onboarding%20Checklist" id="inline-dgsRemoteOnboardingChecklist" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Resource Request - Remote Onboarding Checklist" data-height="400" data-layout-iframe-id="inline-dgsRemoteOnboardingChecklist" data-form-id="Qiz26QRdUccuRKhh1gft" title="Resource Request - Remote Onboarding Checklist"></iframe>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div><script src="https://api.faithph.ai/js/form_embed.js"></script>

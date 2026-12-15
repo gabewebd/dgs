@@ -1,0 +1,775 @@
+<style>
+    .dgs-compliance-template-page {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      color: #334155 !important;
+      line-height: 1.65 !important;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 0 60px 0;
+    }
+
+    .dgs-compliance-template-page * {
+      box-sizing: border-box;
+    }
+
+    .dgs-compliance-template-page p {
+      font-size: 16px !important;
+      color: #4b5563 !important;
+      margin-bottom: 16px !important;
+      line-height: 1.65 !important;
+    }
+
+    .dgs-intro-lead {
+      font-size: 17px !important;
+      color: #374151 !important;
+      line-height: 1.7 !important;
+      margin-bottom: 36px !important;
+    }
+
+    .dgs-compliance-template-page h2 {
+      font-family: 'Sora', sans-serif !important;
+      color: #061e33 !important;
+      font-size: clamp(34px, 4.5vw, 44px) !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.03em !important;
+      margin: 48px 0 28px 0 !important;
+    }
+
+    /* Comparison Dual Block */
+    .dgs-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding: 24px 0 32px 0;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .dgs-compare-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    .dgs-compare-col {
+      padding: 4px 0 4px 20px;
+      border-left: 2px solid #e2e8f0;
+    }
+
+    .dgs-compare-col.is-highlight {
+      border-left-color: #00bfa5;
+    }
+
+    .dgs-compare-eyebrow {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: #94a3b8 !important;
+      margin-bottom: 10px !important;
+      display: block !important;
+    }
+
+    .dgs-compare-col.is-highlight .dgs-compare-eyebrow {
+      color: #00a48c !important;
+    }
+
+    .dgs-compare-text {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      color: #0f172a !important;
+      line-height: 1.5 !important;
+      margin: 0 !important;
+    }
+
+    /* List Rows: What's Inside */
+    .dgs-inside-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 48px;
+    }
+
+    .dgs-inside-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .dgs-inside-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 38px;
+      border: 1.5px solid #00c49f;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      color: #00a48c !important;
+      background-color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .dgs-inside-body {
+      flex: 1;
+    }
+
+    .dgs-inside-title {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #061e33 !important;
+      margin: 0 0 4px 0 !important;
+    }
+
+    .dgs-inside-desc {
+      font-size: 14.5px !important;
+      color: #64748b !important;
+      margin: 0 !important;
+      line-height: 1.5 !important;
+    }
+
+    /* List Rows: Who It's For */
+    .dgs-audience-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 48px;
+    }
+
+    .dgs-audience-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .dgs-audience-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      color: #00a48c;
+      margin-top: 2px;
+    }
+
+    .dgs-audience-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .dgs-audience-body {
+      flex: 1;
+    }
+
+    .dgs-audience-title {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #061e33 !important;
+      margin: 0 0 5px 0 !important;
+    }
+
+    .dgs-audience-desc {
+      font-size: 14.5px !important;
+      color: #64748b !important;
+      margin: 0 !important;
+      line-height: 1.5 !important;
+    }
+
+    /* The Details Rows */
+    .dgs-details-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+    }
+
+    .dgs-details-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #f1f5f9;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .dgs-details-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+
+    .dgs-details-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: #00a48c !important;
+    }
+
+    .dgs-details-left svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+    }
+
+    .dgs-details-right {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      color: #061e33 !important;
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .dgs-details-right {
+        text-align: left;
+      }
+    }
+
+    .dgs-disclaimer-box {
+      border-left: 2px solid #cbd5e1;
+      padding: 6px 0 6px 18px;
+      margin: 28px 0 48px 0;
+    }
+
+    .dgs-disclaimer-box p {
+      font-size: 13.5px !important;
+      color: #94a3b8 !important;
+      margin: 0 !important;
+      line-height: 1.55 !important;
+    }
+
+    /* Timeline Stepper: How It Works */
+    .dgs-subhead {
+      font-size: 15px !important;
+      color: #64748b !important;
+      margin-bottom: 32px !important;
+    }
+
+    .dgs-stepper {
+      position: relative;
+      margin-left: 4px;
+    }
+
+    .dgs-stepper-item {
+      position: relative;
+      padding-left: 56px;
+      padding-bottom: 36px;
+    }
+
+    .dgs-stepper-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .dgs-stepper-line {
+      position: absolute;
+      left: 19px;
+      top: 38px;
+      bottom: -6px;
+      width: 1px;
+      background-color: #e2e8f0;
+    }
+
+    .dgs-stepper-item:last-child .dgs-stepper-line {
+      display: none;
+    }
+
+    .dgs-stepper-circle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid #00c49f;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      color: #00a48c !important;
+      z-index: 1;
+    }
+
+    .dgs-stepper-title {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #061e33 !important;
+      margin: 0 0 6px 0 !important;
+      padding-top: 8px;
+    }
+
+    .dgs-stepper-desc {
+      font-size: 14.5px !important;
+      color: #64748b !important;
+      margin: 0 !important;
+      line-height: 1.55 !important;
+    }
+
+    /* GET THE TEMPLATE — same CTA card as the static reference page
+       (css/dgs-playbook-detail.css .dgs-pb-cta-*), with the identical
+       live GHL form widget embedded (same data-form-id, same
+       requested_resource query param), so a submission from here
+       creates the exact same lead record and triggers the exact same
+       automation as the static page's form. Values hardcoded rather
+       than var(--token) to match this whole style block's own
+       convention (no CSS custom properties anywhere in it) — this
+       snippet is pasted standalone into GHL's editor and shouldn't
+       assume dgs-common.css's tokens are the ones actually loaded on
+       every post. !important on every property the .dgs-compliance-
+       template-page p/h2 rules above also set (color/font-size/
+       font-weight/line-height/margin) — those are !important
+       themselves, so without matching !important here they'd win over
+       this block regardless of its higher selector specificity. */
+    .dgs-pb-cta-card {
+      position: relative;
+      overflow: hidden;
+      max-width: 100%;
+      margin: 56px auto 0;
+      background: #0A1F33;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 50px rgba(10, 31, 51, 0.35);
+      padding: clamp(28px, 4vw, 44px);
+    }
+
+    .dgs-pb-cta-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 450px;
+      max-width: 70%;
+      height: 28rem;
+      max-height: 70%;
+      background: radial-gradient(circle at 100% 0%, rgba(0, 179, 159, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Stacked (form below text), not side-by-side, matching every
+       other GHL post CTA in this pillar. flex-direction: column at
+       every width, not just on narrow screens. */
+    .dgs-pb-cta-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 28px;
+    }
+
+    .dgs-pb-cta-text {
+      min-width: 0;
+    }
+
+    /* No max-width — fills the full width of the (full-width) card,
+       so the form isn't left stranded in a narrow column with empty
+       navy space beside it. The iframe itself already has its own
+       width: 100% !important further below, so it naturally stretches
+       to match. */
+    .dgs-pb-cta-formcol {
+      min-width: 0;
+    }
+
+    .dgs-pb-cta-card .dgs-pb-cta-eyebrow {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Sora', sans-serif !important;
+      font-weight: 700 !important;
+      font-size: 12px !important;
+      letter-spacing: 0.14em !important;
+      text-transform: uppercase !important;
+      color: #00B39F !important;
+      margin-bottom: 14px !important;
+    }
+
+    .dgs-pb-cta-card .dgs-pb-cta-text h2 {
+      font-family: 'Sora', sans-serif !important;
+      font-size: clamp(26px, 3vw, 34px) !important;
+      font-weight: 800 !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.02em !important;
+      color: #ffffff !important;
+      margin: 0 0 14px 0 !important;
+    }
+
+    .dgs-pb-cta-card .dgs-pb-cta-sub {
+      font-size: 16px !important;
+      line-height: 1.7 !important;
+      color: rgba(255, 255, 255, 0.82) !important;
+      margin: 0 0 24px 0 !important;
+    }
+
+    .dgs-pb-cta-card .dgs-pb-cta-meta {
+      font-size: 14.5px !important;
+      color: rgba(255, 255, 255, 0.65) !important;
+      line-height: 1.6 !important;
+      margin: 0 !important;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .dgs-pb-cta-form {
+      width: 100%;
+    }
+
+    .dgs-pb-cta-form iframe {
+      width: 100% !important;
+      border: none !important;
+      border-radius: 8px !important;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .dgs-pb-cta-card {
+        padding: 28px 22px;
+      }
+    }
+  </style><!-- ============================================================
+     DO NOT open this file directly to check how it looks — it's a
+     raw content snippet meant to be pasted into GHL's Custom Code
+     editor, so it has no <link>/<script> tags of its own on purpose
+     (GHL already loads dgs-common.css / dgs-growth-article.css /
+     dgs-growth-article.js + Google Fonts site-wide once this is
+     pasted in). Opened standalone, the TOC and Back to Top will NOT
+     appear, the navy site header won't show, and headings render in
+     a fallback font instead of Sora — none of that means anything
+     here is broken.
+     TO PREVIEW: open compliancecalendar-preview.html (same folder)
+     instead. That one loads everything this needs and shows exactly
+     how it will look once pasted into GHL, TOC included.
+     ============================================================ -->
+<div class="dgs-compliance-template-page">
+  
+
+  <!-- Lead Intro -->
+  <p class="dgs-intro-lead">
+    Important compliance tasks are easy to lose track of when deadlines live across emails, spreadsheets, calendars, documents, and individual employees. This template centralizes recurring obligations, plans preparation time, and turns "someone should probably track this" into a repeatable rhythm.
+  </p>
+
+  <!-- Dual Comparison Card -->
+  <div class="dgs-compare-grid">
+    <div class="dgs-compare-col">
+      <span class="dgs-compare-eyebrow">This Is Not</span>
+      <p class="dgs-compare-text">One spreadsheet a single person quietly maintains.</p>
+    </div>
+    <div class="dgs-compare-col is-highlight">
+      <span class="dgs-compare-eyebrow">This Is</span>
+      <p class="dgs-compare-text">A 12-section system: inventory, calendar, ownership, evidence, and a recurring review rhythm.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: WHAT'S INSIDE -->
+  <h2>What's Inside</h2>
+
+  <div class="dgs-inside-list">
+    <!-- 01 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">01</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Compliance Inventory</div>
+        <p class="dgs-inside-desc">Identify the recurring obligations and internal requirements that apply to your organization.</p>
+      </div>
+    </div>
+    <!-- 02 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">02</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Master Calendar</div>
+        <p class="dgs-inside-desc">The central tracking sheet for every recurring obligation, status, and priority.</p>
+      </div>
+    </div>
+    <!-- 03 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">03</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Compliance Item Detail</div>
+        <p class="dgs-inside-desc">One full record per requirement: deadlines, ownership, inputs, and recordkeeping.</p>
+      </div>
+    </div>
+    <!-- 04 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">04</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Monthly Compliance Review</div>
+        <p class="dgs-inside-desc">A recurring review of what's due in the next 30, 60, and 90 days.</p>
+      </div>
+    </div>
+    <!-- 05 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">05</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Deadline Preparation Tracker</div>
+        <p class="dgs-inside-desc">Work backward from the due date at T-30, T-14, T-7, and T-3 days.</p>
+      </div>
+    </div>
+    <!-- 06 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">06</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Document &amp; Evidence Tracker</div>
+        <p class="dgs-inside-desc">Know where the proof lives for every completed requirement.</p>
+      </div>
+    </div>
+    <!-- 07 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">07</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Renewal &amp; Expiration Tracker</div>
+        <p class="dgs-inside-desc">Track certifications, contracts, licenses, and policies before they lapse.</p>
+      </div>
+    </div>
+    <!-- 08 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">08</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Ownership Matrix</div>
+        <p class="dgs-inside-desc">Make accountability visible: owner, reviewer, approver, and backup for every requirement.</p>
+      </div>
+    </div>
+    <!-- 09 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">09</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Missed Deadline / Exception Log</div>
+        <p class="dgs-inside-desc">Document what happened, why, and what should change when something slips.</p>
+      </div>
+    </div>
+    <!-- 10 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">10</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Compliance Calendar Health Check</div>
+        <p class="dgs-inside-desc">A 7-question self-assessment scoring how strong your tracking system is today.</p>
+      </div>
+    </div>
+    <!-- 11 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">11</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">90-Day Action Plan</div>
+        <p class="dgs-inside-desc">Choose the three most important improvements to make next.</p>
+      </div>
+    </div>
+    <!-- 12 -->
+    <div class="dgs-inside-row">
+      <div class="dgs-inside-num">12</div>
+      <div class="dgs-inside-body">
+        <div class="dgs-inside-title">Turn Compliance Into a System</div>
+        <p class="dgs-inside-desc">Centralize, assign, standardize, document, remind, review, and automate.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WHO IT'S FOR -->
+  <h2>Who It's For</h2>
+
+  <div class="dgs-audience-list">
+    <!-- Row 1 -->
+    <div class="dgs-audience-row">
+      <div class="dgs-audience-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
+      <div class="dgs-audience-body">
+        <div class="dgs-audience-title">Operations &amp; Compliance Owners</div>
+        <p class="dgs-audience-desc">Tracking recurring obligations scattered across emails, spreadsheets, and memory.</p>
+      </div>
+    </div>
+    <!-- Row 2 -->
+    <div class="dgs-audience-row">
+      <div class="dgs-audience-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div class="dgs-audience-body">
+        <div class="dgs-audience-title">Finance, HR &amp; Legal Teams</div>
+        <p class="dgs-audience-desc">Managing filings, renewals, and statutory deadlines with real consequences for missing them.</p>
+      </div>
+    </div>
+    <!-- Row 3 -->
+    <div class="dgs-audience-row">
+      <div class="dgs-audience-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      </div>
+      <div class="dgs-audience-body">
+        <div class="dgs-audience-title">Founders &amp; Ops Leads at Growing SMEs</div>
+        <p class="dgs-audience-desc">Building a compliance rhythm before it becomes someone's full-time job.</p>
+      </div>
+    </div>
+    <!-- Row 4 -->
+    <div class="dgs-audience-row">
+      <div class="dgs-audience-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <div class="dgs-audience-body">
+        <div class="dgs-audience-title">Anyone Who Inherited "Someone Should Track This"</div>
+        <p class="dgs-audience-desc">And wants it centralized instead of living in their head.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: THE DETAILS -->
+  <h2>The Details</h2>
+
+  <div class="dgs-details-list">
+    <!-- Contains -->
+    <div class="dgs-details-row">
+      <div class="dgs-details-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Contains</span>
+      </div>
+      <div class="dgs-details-right">12 Sections: Trackers, Templates &amp; a Health Check</div>
+    </div>
+    <!-- Format -->
+    <div class="dgs-details-row">
+      <div class="dgs-details-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <span>Format</span>
+      </div>
+      <div class="dgs-details-right">Digital &amp; Print-Ready</div>
+    </div>
+    <!-- Best For -->
+    <div class="dgs-details-row">
+      <div class="dgs-details-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Best For</span>
+      </div>
+      <div class="dgs-details-right">Any recurring compliance, licensing, or renewal obligation</div>
+    </div>
+    <!-- Covers -->
+    <div class="dgs-details-row">
+      <div class="dgs-details-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Covers</span>
+      </div>
+      <div class="dgs-details-right">Inventory through a 90-day action plan</div>
+    </div>
+  </div>
+
+  <div class="dgs-disclaimer-box">
+    <p>This template is a practical operational aid, not a measure of legal or regulatory compliance, and does not determine whether an organization meets any specific requirement.</p>
+  </div>
+
+  <!-- SECTION 4: HOW IT WORKS -->
+  <h2>How It Works</h2>
+  <p class="dgs-subhead">Not 12 sections to fill in at once. Here's the rhythm the whole system runs on.</p>
+
+  <div class="dgs-stepper">
+    <!-- Step 1 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-line"></div>
+      <div class="dgs-stepper-circle">01</div>
+      <div class="dgs-stepper-title">Know It</div>
+      <p class="dgs-stepper-desc">Build your compliance inventory so nothing depends on memory.</p>
+    </div>
+    <!-- Step 2 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-line"></div>
+      <div class="dgs-stepper-circle">02</div>
+      <div class="dgs-stepper-title">Assign It</div>
+      <p class="dgs-stepper-desc">Give every requirement a primary owner and a backup.</p>
+    </div>
+    <!-- Step 3 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-line"></div>
+      <div class="dgs-stepper-circle">03</div>
+      <div class="dgs-stepper-title">Schedule It</div>
+      <p class="dgs-stepper-desc">Set due dates, prep-start dates, and review deadlines on the master calendar.</p>
+    </div>
+    <!-- Step 4 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-line"></div>
+      <div class="dgs-stepper-circle">04</div>
+      <div class="dgs-stepper-title">Complete It</div>
+      <p class="dgs-stepper-desc">Work backward from the deadline using the T-30/T-14/T-7/T-3 tracker.</p>
+    </div>
+    <!-- Step 5 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-line"></div>
+      <div class="dgs-stepper-circle">05</div>
+      <div class="dgs-stepper-title">Record It</div>
+      <p class="dgs-stepper-desc">Log completion evidence and where supporting documents are stored.</p>
+    </div>
+    <!-- Step 6 -->
+    <div class="dgs-stepper-item">
+      <div class="dgs-stepper-circle">06</div>
+      <div class="dgs-stepper-title">Review It</div>
+      <p class="dgs-stepper-desc">Run the monthly review and the health check to catch gaps before they become missed deadlines.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5: GET THE TEMPLATE -->
+  <!-- Same live GHL form widget as the static reference page
+       (growth-hub/implement/compliance-calendar-template.html) —
+       identical src / data-form-id / requested_resource param, so a
+       submission here creates the same lead record and fires the same
+       automation as the static page's form. -->
+  <div class="dgs-pb-cta-card">
+    <div class="dgs-pb-cta-inner">
+      <div class="dgs-pb-cta-text">
+        <span class="dgs-pb-cta-eyebrow">Free Operations Template</span>
+        <h2>Get the Compliance Calendar Template</h2>
+        <p class="dgs-pb-cta-sub">Enter your details and we'll send the template straight to your inbox.</p>
+        <p class="dgs-pb-cta-meta">12 Sections: Trackers, Templates &amp; a Health Check<br>Digital &amp; Print-Ready</p>
+      </div>
+      <div class="dgs-pb-cta-formcol">
+        <div class="dgs-pb-cta-form">
+          <iframe src="https://api.faithph.ai/widget/form/Qiz26QRdUccuRKhh1gft?requested_resource=Compliance%20Calendar%20Template" id="inline-dgsComplianceCalendarTemplate" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Resource Request - Compliance Calendar Template" data-height="400" data-layout-iframe-id="inline-dgsComplianceCalendarTemplate" data-form-id="Qiz26QRdUccuRKhh1gft" title="Resource Request - Compliance Calendar Template"></iframe>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div><script src="https://api.faithph.ai/js/form_embed.js"></script>

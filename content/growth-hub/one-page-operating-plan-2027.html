@@ -1,0 +1,1270 @@
+<style>
+  .dgs-blog-render {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: #0b1f35 !important;
+    line-height: 1.7 !important;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
+
+  .dgs-blog-lead {
+    font-size: 19px !important;
+    color: #0b1f35 !important;
+    line-height: 1.6 !important;
+    margin: 0 0 20px 0 !important;
+    font-weight: 500 !important;
+  }
+
+  .dgs-blog-render h1,
+  .dgs-blog-render h2 {
+    font-family: 'Sora', sans-serif !important;
+    color: #0b1f35 !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.025em !important;
+    margin-top: 52px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .dgs-blog-render h1 {
+    font-size: clamp(34px, 4.5vw, 48px) !important;
+    margin-top: 8px !important;
+  }
+
+  .dgs-blog-render h2 {
+    font-size: clamp(28px, 3.5vw, 38px) !important;
+  }
+
+  .dgs-blog-render h3 {
+    font-family: 'Sora', sans-serif !important;
+    color: #0b1f35 !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.015em !important;
+    margin-top: 36px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .dgs-blog-render p {
+    font-size: 17px !important;
+    color: #0b1f35 !important;
+    margin-bottom: 24px !important;
+    line-height: 1.7 !important;
+  }
+
+  .dgs-blog-render a {
+    color: #0b1f35 !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+    text-decoration-color: #00c49f !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 3px !important;
+  }
+
+  .dgs-blog-render a:hover {
+    color: #00a385 !important;
+  }
+
+  /* Inline List Item Stacks */
+  .dgs-signs-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 16px 0 36px 0 !important;
+  }
+
+  .dgs-signs-list li {
+    font-size: 16.5px !important;
+    color: #0b1f35 !important;
+    line-height: 1.65 !important;
+    margin-bottom: 16px !important;
+    padding-left: 0 !important;
+  }
+
+  .dgs-signs-list li strong {
+    color: #0b1f35 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Plain Unstyled List */
+  .dgs-plain-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 16px 0 32px 0 !important;
+  }
+
+  .dgs-plain-list li {
+    font-size: 16.5px !important;
+    color: #0b1f35 !important;
+    line-height: 1.65 !important;
+    margin-bottom: 14px !important;
+    padding-left: 12px !important;
+  }
+
+  .dgs-plain-list li strong {
+    color: #0b1f35 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Dark Callout (DGS Perspective) */
+  .dgs-card-dark {
+    background-color: #071f33 !important;
+    border-radius: 8px !important;
+    padding: 36px 40px !important;
+    margin: 36px 0 44px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border-left: 4px solid #00c49f !important;
+  }
+
+  .dgs-card-eyebrow {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: #00c49f !important;
+    margin-bottom: 14px !important;
+    display: block !important;
+  }
+
+  .dgs-card-dark p {
+    color: #ffffff !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
+  }
+
+  /* Left-bordered Pull Quote */
+  .dgs-pullquote {
+    border-left: 4px solid #cbd5e1 !important;
+    padding: 6px 0 6px 20px !important;
+    margin: 36px 0 !important;
+  }
+
+  .dgs-pullquote p {
+    font-family: 'Sora', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #0b1f35 !important;
+    letter-spacing: -0.015em !important;
+    margin: 0 !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Light Takeaway Card */
+  .dgs-card-light {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 32px 36px !important;
+    margin: 36px 0 !important;
+  }
+
+  .dgs-card-light p {
+    font-size: 16px !important;
+    color: #0b1f35 !important;
+    line-height: 1.65 !important;
+    margin: 0 !important;
+  }
+
+  .dgs-card-light p + p {
+    margin-top: 14px !important;
+  }
+
+  /* Comparison Table
+     GHL's blog theme styles every table in a post (table-layout: fixed,
+     a grey border on every cell, its own margins). These rules beat it. */
+  .dgs-blog-render .dgs-table-wrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    margin: 32px 0 40px 0 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    background-color: #ffffff !important;
+  }
+
+  .dgs-blog-render table.dgs-table {
+    width: 100% !important;
+    min-width: 640px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    table-layout: auto !important;
+    overflow: visible !important;
+    text-align: left !important;
+    font-size: 15px !important;
+  }
+
+  .dgs-blog-render .dgs-table th,
+  .dgs-blog-render .dgs-table td {
+    border: 0 !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    text-align: left !important;
+    vertical-align: top !important;
+  }
+
+  .dgs-blog-render .dgs-table th {
+    background-color: #0b1f35 !important;
+    color: #ffffff !important;
+    font-family: 'Sora', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    padding: 16px 18px !important;
+  }
+
+  .dgs-blog-render .dgs-table th:last-child {
+    box-shadow: inset 0 -3px 0 #00c49f !important;
+  }
+
+  .dgs-blog-render .dgs-table td {
+    padding: 16px 18px !important;
+    border-top: 1px solid #e2e8f0 !important;
+    background-color: #ffffff !important;
+    color: #0b1f35 !important;
+    line-height: 1.55 !important;
+  }
+
+  .dgs-blog-render .dgs-table tbody tr:nth-child(even) td {
+    background-color: #f8fafc !important;
+  }
+
+  .dgs-blog-render .dgs-table th:first-child,
+  .dgs-blog-render .dgs-table td:first-child {
+    width: 22% !important;
+  }
+
+  .dgs-blog-render .dgs-table td:last-child {
+    color: #0b1f35 !important;
+  }
+
+  .dgs-blog-render .dgs-table td strong {
+    color: #0b1f35 !important;
+    font-weight: 700 !important;
+  }
+
+  @media (max-width: 640px) {
+    .dgs-card-dark { padding: 28px 24px !important; }
+    .dgs-card-light { padding: 26px 22px !important; }
+
+    /* Phones: each row becomes its own card, labelled from data-label */
+    .dgs-blog-render .dgs-table-wrap {
+      overflow: visible !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background-color: transparent !important;
+    }
+
+    .dgs-blog-render table.dgs-table,
+    .dgs-blog-render .dgs-table tbody,
+    .dgs-blog-render .dgs-table tr,
+    .dgs-blog-render .dgs-table td {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+
+    .dgs-blog-render .dgs-table thead {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      clip: rect(0 0 0 0) !important;
+      white-space: nowrap !important;
+    }
+
+    .dgs-blog-render .dgs-table tr {
+      margin: 0 0 14px 0 !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+      background-color: #ffffff !important;
+    }
+
+    .dgs-blog-render .dgs-table td,
+    .dgs-blog-render .dgs-table tbody tr:nth-child(even) td {
+      padding: 12px 16px !important;
+      background-color: #ffffff !important;
+      font-size: 15px !important;
+    }
+
+    .dgs-blog-render .dgs-table td:first-child,
+    .dgs-blog-render .dgs-table tbody tr:nth-child(even) td:first-child {
+      width: 100% !important;
+      border-top: 0 !important;
+      background-color: #0b1f35 !important;
+      padding: 14px 16px !important;
+    }
+
+    .dgs-blog-render .dgs-table td:first-child strong {
+      color: #ffffff !important;
+      font-family: 'Sora', sans-serif !important;
+      font-size: 16px !important;
+    }
+
+    .dgs-blog-render .dgs-table td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .dgs-blog-render .dgs-table td:last-child[data-label]::before {
+      color: #00a385;
+    }
+  }
+
+  /* Checklist with empty tick boxes
+     GHL's BlogSingle ul rule beats class rules, so everything is !important. */
+  .dgs-blog-render .dgs-checklist {
+    list-style: none !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 16px 0 32px 0 !important;
+  }
+
+  .dgs-blog-render .dgs-checklist li {
+    position: relative !important;
+    list-style: none !important;
+    padding-left: 36px !important;
+    font-size: 16.5px !important;
+    color: #0b1f35 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .dgs-blog-render .dgs-checklist li::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 3px !important;
+    width: 19px !important;
+    height: 19px !important;
+    border: 2px solid #0b1f35 !important;
+    border-radius: 4px !important;
+    background-color: #ffffff !important;
+    box-sizing: border-box !important;
+  }
+
+  .dgs-blog-render .dgs-checklist li strong {
+    color: #0b1f35 !important;
+    font-weight: 700 !important;
+  }
+
+  .dgs-checklist-group {
+    font-family: 'Sora', sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: #0b1f35 !important;
+    margin: 28px 0 10px 0 !important;
+    display: block !important;
+  }
+
+  /* Fill-in template block */
+  .dgs-blog-render .dgs-template {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 4px solid #00c49f !important;
+    border-radius: 8px !important;
+    padding: 28px 32px 12px !important;
+    margin: 32px 0 40px 0 !important;
+  }
+
+  .dgs-template-title {
+    display: block !important;
+    font-family: 'Sora', sans-serif !important;
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    color: #0b1f35 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.3 !important;
+    margin: 0 0 6px 0 !important;
+  }
+
+  .dgs-template-note {
+    display: block !important;
+    font-size: 15px !important;
+    color: #64748b !important;
+    line-height: 1.55 !important;
+    margin: 0 0 18px 0 !important;
+  }
+
+  .dgs-template-field {
+    border-top: 1px solid #e2e8f0 !important;
+    padding: 14px 0 !important;
+  }
+
+  .dgs-field-label {
+    display: block !important;
+    font-family: 'Sora', sans-serif !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    color: #0b1f35 !important;
+    line-height: 1.4 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .dgs-field-hint {
+    display: block !important;
+    font-size: 15.5px !important;
+    color: #0b1f35 !important;
+    line-height: 1.6 !important;
+  }
+
+  @media (max-width: 640px) {
+    .dgs-blog-render .dgs-template { padding: 24px 20px 8px !important; }
+  }
+  /* More room between main.js's "On this page" sidebar (.dgs-ga-toc) and the
+     article. styles.css sets the grid gap to 3rem on every post; this post only. */
+  @media (min-width: 960px) {
+    :has(> .dgs-ga-toc + .dgs-blog-render) {
+      column-gap: 6rem !important;
+    }
+  }
+
+  /* Download card (PDF planning pack) */
+  .dgs-blog-render .dgs-download {
+    background-color: #f0f4f8 !important;
+    border: 1px solid #d5dee8 !important;
+    border-left: 4px solid #00c49f !important;
+    border-radius: 8px !important;
+    padding: 26px 30px 28px !important;
+    margin: 32px 0 40px 0 !important;
+  }
+
+  .dgs-download-title {
+    display: block !important;
+    font-family: 'Sora', sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: #0b1f35 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.3 !important;
+    margin: 0 0 8px 0 !important;
+  }
+
+  .dgs-download-note {
+    display: block !important;
+    font-size: 15.5px !important;
+    color: #334155 !important;
+    line-height: 1.6 !important;
+    margin: 0 0 20px 0 !important;
+  }
+
+  .dgs-blog-render a.dgs-download-btn {
+    display: inline-block !important;
+    background-color: #0b1f35 !important;
+    color: #ffffff !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    padding: 15px 24px !important;
+    border-radius: 6px !important;
+    transition: background-color 0.2s ease !important;
+  }
+
+  .dgs-blog-render a.dgs-download-btn:hover {
+    background-color: #00a385 !important;
+    color: #ffffff !important;
+  }
+
+  /* GET THE PLAN: same CTA card as the SOP Template Pack post
+     (.dgs-pb-cta-*), holding the same live GHL resource-request form.
+     !important where .dgs-blog-render p/h2 also set the property. */
+  .dgs-pb-cta-card {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    margin: 56px auto 0;
+    background: #0A1F33;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 50px rgba(10, 31, 51, 0.35);
+    padding: clamp(28px, 4vw, 44px);
+    scroll-margin-top: 110px;
+  }
+
+  .dgs-pb-cta-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 450px;
+    max-width: 70%;
+    height: 28rem;
+    max-height: 70%;
+    background: radial-gradient(circle at 100% 0%, rgba(0, 179, 159, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .dgs-pb-cta-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .dgs-pb-cta-text,
+  .dgs-pb-cta-formcol {
+    min-width: 0;
+  }
+
+  .dgs-pb-cta-card .dgs-pb-cta-eyebrow {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Sora', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: #00B39F !important;
+    margin-bottom: 14px !important;
+  }
+
+  .dgs-pb-cta-card .dgs-pb-cta-text h2 {
+    font-family: 'Sora', sans-serif !important;
+    font-size: clamp(26px, 3vw, 34px) !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    color: #ffffff !important;
+    margin: 0 0 14px 0 !important;
+  }
+
+  .dgs-pb-cta-card .dgs-pb-cta-sub {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    margin: 0 0 24px 0 !important;
+  }
+
+  .dgs-pb-cta-card .dgs-pb-cta-meta {
+    font-size: 14.5px !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .dgs-pb-cta-form {
+    width: 100%;
+  }
+
+  .dgs-pb-cta-form iframe {
+    width: 100% !important;
+    border: none !important;
+    border-radius: 8px !important;
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    .dgs-pb-cta-card { padding: 28px 22px; }
+    .dgs-blog-render .dgs-download { padding: 22px 20px 24px !important; }
+    .dgs-blog-render a.dgs-download-btn { display: block !important; text-align: center !important; }
+  }
+</style>
+
+<div class="dgs-blog-render">
+  <p>A one-page operating plan fixes that. It forces you to choose a small number of priorities, put names and dates against them, and track a handful of numbers every week. If it does not fit on one page, your team will not carry it in their heads.</p>
+
+  <p>This guide gives you everything you need to plan 2027 properly: a five-question review of 2026, the eight boxes of the plan with guidance on how to fill in each one, two worked examples, a half-day agenda to build the plan with your leadership team, and the weekly rhythm that keeps it alive until December.</p>
+
+  <div class="dgs-download">
+    <span class="dgs-download-title">Get the free 2027 planning pack (PDF)</span>
+    <span class="dgs-download-note">Eight printable A4 pages you can also type into: the 2026 review, the one-page plan, a priority worksheet, an AI bets worksheet, a 13-week scorecard, a filled-in example, and the planning session agenda.</span>
+    <a class="dgs-download-btn" href="#get-the-plan">Get the free PDF</a>
+  </div>
+
+  <h2>What is a one-page operating plan?</h2>
+
+  <p>A <strong>one-page operating plan</strong> is a single-page summary of what a business will achieve in the year ahead and how it will get there. It covers the year's headline goal, a few target numbers, no more than three priorities with quarterly milestones, a weekly scorecard with owners, the experiments you will run, and what you will stop doing. Unlike a long business plan, it is built to be reviewed every week, not filed away.</p>
+
+  <p>It is not a pitch document for investors or a bank. A traditional business plan explains why the business should exist. An operating plan assumes it already does and answers a narrower, more useful question: what are we changing this year, who owns each change, and how will we know every week whether it is working?</p>
+
+  <h2>Why most annual plans are dead by February</h2>
+
+  <p>Before you build a new plan, it helps to know how the old ones failed. In growing businesses with 10 to 100 people, we see the same five patterns again and again.</p>
+
+  <ul class="dgs-signs-list">
+    <li><strong>Too many priorities.</strong> Ten goals means every team is working on a different one, and the founder becomes the only person who knows how they connect.</li>
+    <li><strong>No single owner.</strong> "Marketing and sales will improve lead quality" means nobody will. Shared ownership is no ownership.</li>
+    <li><strong>Numbers reviewed once a quarter, if at all.</strong> By the time a lagging number like revenue looks wrong, the quarter is already lost.</li>
+    <li><strong>The plan ignores capacity.</strong> New initiatives are stacked on top of a team that is already full, and nothing is removed to make room.</li>
+    <li><strong>The founder is still the bottleneck.</strong> The plan assumes growth, but every proposal, hire, and exception still goes through one person.</li>
+  </ul>
+
+  <p>Every box in the one-page plan exists to stop one of these failures. Three priorities stop the first. One named owner per line stops the second. A weekly scorecard stops the third. The stop-doing list stops the fourth. The founder's shift stops the fifth.</p>
+
+  <h2>Start with a 2026 review</h2>
+
+  <p>Before you plan 2027, spend an hour on what actually happened this year. Answer these five questions honestly with your leadership team:</p>
+
+  <ul class="dgs-signs-list">
+    <li><strong>What worked better than expected,</strong> and why?</li>
+    <li><strong>Where did revenue or time leak?</strong> Think lost leads, slow handoffs, rework, and missed renewals.</li>
+    <li><strong>What did the founder still own</strong> that someone else should have owned?</li>
+    <li><strong>Which numbers did we wish we had tracked</strong> earlier?</li>
+    <li><strong>What did we try with AI and automation,</strong> and what did it actually change?</li>
+  </ul>
+
+  <p>Your answers to the second and third questions usually point straight at next year's priorities. If the third question made you wince, take the <a href="https://digitalgrowthscale.com/post/founder-dependency-test">Founder Dependency Test</a> before you plan.</p>
+
+  <h3>How to run the review so it is honest</h3>
+
+  <p>Ask each leader to write their answers alone first, for ten minutes, before anyone speaks. Founders tend to talk first and everyone else then agrees. Silent writing gets you the real answers, including the uncomfortable ones.</p>
+
+  <p>Bring evidence, not memory. Pull a few reports before the session: monthly revenue and margin, lead volume and win rate, average time from signed deal to delivery start, client churn, and overdue invoices. If you cannot pull a number easily, write it down. That gap is itself an answer to the fourth question.</p>
+
+  <p>For the leak question, follow the work rather than the org chart. Revenue usually leaks in the space between teams: a lead that sat for two days before anyone replied, a signed client whose details were re-typed three times, a renewal nobody owned. Our guide to <a href="https://digitalgrowthscale.com/post/handoff-gap-ai-revenue-leaks">the handoff gap</a> shows how to trace those leaks step by step.</p>
+
+  <h2>The 8 boxes of a one-page operating plan</h2>
+
+  <ul class="dgs-signs-list">
+    <li><strong>1. The 2027 headline.</strong> One sentence describing what a winning year looks like.</li>
+    <li><strong>2. Three target numbers.</strong> Usually revenue, profit or margin, and one number that measures capacity, such as clients served or hours returned to the team.</li>
+    <li><strong>3. Three priorities, no more.</strong> The few big changes that will make the headline true.</li>
+    <li><strong>4. Quarterly milestones.</strong> What "done" looks like for each priority in Q1, Q2, Q3, and Q4, with one owner per priority.</li>
+    <li><strong>5. Weekly scorecard.</strong> Eight to ten numbers reviewed every week, each with an owner and a target.</li>
+    <li><strong>6. AI and automation bets.</strong> One to three experiments, each with a pilot owner, a success measure, and a date to decide whether to scale or stop.</li>
+    <li><strong>7. The founder's shift.</strong> What the founder will hand off this year, and to whom.</li>
+    <li><strong>8. Stop doing.</strong> Products, clients, meetings, or habits you will drop to make room for the priorities.</li>
+  </ul>
+
+  <div class="dgs-card-dark">
+    <span class="dgs-card-eyebrow">DGS Perspective</span>
+    <p>A plan with ten priorities has none. The hardest and most valuable part of planning is deciding what you will not do this year.</p>
+  </div>
+
+  <h2>How to fill in each box</h2>
+
+  <p>The template looks simple, which is the point. The work is in the choices behind each line. Here is what good looks like for every box, and the mistakes that make a plan useless.</p>
+
+  <h3>Box 1: The 2027 headline</h3>
+
+  <p>Write one sentence that describes the business at the end of 2027. A good headline names a result, the people it is for, and the constraint you are removing. The test: could a new hire repeat it after hearing it once?</p>
+
+  <ul class="dgs-plain-list">
+    <li><strong>Weak:</strong> "Grow the business and improve efficiency."</li>
+    <li><strong>Strong:</strong> "By December 2027, we serve 60 retained clients with a 48-hour proposal turnaround, and the founder no longer approves every proposal."</li>
+  </ul>
+
+  <p>The weak version could belong to any company in any year. The strong version tells every team what to optimise for and what will change for them.</p>
+
+  <h3>Box 2: Three target numbers</h3>
+
+  <p>Pick revenue, profit or margin, and one capacity number. The capacity number is the one most plans miss. It measures whether the business can deliver more without the team or the founder breaking, so it might be clients served per account manager, projects delivered per month, or hours of manual admin removed.</p>
+
+  <p>Set targets from the bottom up, not from a growth percentage you like the sound of. Work backwards from the headline:</p>
+
+  <ul class="dgs-plain-list">
+    <li><strong>Goal:</strong> 60 retained clients by December. You have 42 today and expect to lose about 5, so you need 23 new clients.</li>
+    <li><strong>Win rate:</strong> you win 30% of proposals, so you need about 77 proposals, or 1.5 per week.</li>
+    <li><strong>Proposal rate:</strong> half of qualified leads get a proposal, so you need about 154 qualified leads, or 3 per week.</li>
+  </ul>
+
+  <p>Now the target is no longer a hope. It is three weekly numbers that go straight onto the scorecard, and you can see in week six whether you are on pace.</p>
+
+  <h3>Box 3: Three priorities, no more</h3>
+
+  <p>Start by listing every idea in the room. There will be 15 to 30 of them. Then run each candidate through three questions:</p>
+
+  <ul class="dgs-signs-list">
+    <li><strong>Does it make the headline true?</strong> If the headline would still be reached without it, it is not a priority.</li>
+    <li><strong>Does it remove a constraint?</strong> The best priorities fix what is holding everything else back, such as a broken handoff, a missing manager, or a founder bottleneck.</li>
+    <li><strong>Do we have the capacity?</strong> If nobody can give it real hours in Q1, it belongs on next year's list.</li>
+  </ul>
+
+  <p>Write each priority as an outcome, not an activity. "Implement a CRM" is an activity. "Every lead and client handoff runs through one CRM process, with no re-typing between sales and delivery" is an outcome you can check. Anything that did not make the cut goes on a parking list you revisit at the Q2 review.</p>
+
+  <p>Keep business-as-usual work off this box. Running payroll, serving clients, and closing the books matter, but they are the job, not the change. Priorities are the few things that will make next December look different from this one.</p>
+
+  <h3>Box 4: Quarterly milestones and owners</h3>
+
+  <p>A milestone is an observable fact on a date, not a percentage complete. "CRM 60% done" cannot be checked. "All new leads enter the CRM through the website form, and no lead goes more than 24 hours without a reply" can.</p>
+
+  <p>Make Q1 the most specific and accept that Q3 and Q4 will be rougher. You will rewrite them at each quarterly review anyway. Here is one priority broken into a year of milestones:</p>
+
+  <div class="dgs-table-wrap">
+    <table class="dgs-table">
+      <thead>
+        <tr>
+          <th>Quarter</th>
+          <th>Priority A: one sales-to-delivery process in the CRM (owner: Operations Lead)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Q1</strong></td>
+          <td data-label="Milestone">Current process mapped from enquiry to first delivery meeting. Every new lead enters the CRM and gets a reply within 24 hours.</td>
+        </tr>
+        <tr>
+          <td><strong>Q2</strong></td>
+          <td data-label="Milestone">Signed deals create the client record, onboarding tasks, and kickoff booking automatically. Nothing is re-typed between sales and delivery.</td>
+        </tr>
+        <tr>
+          <td><strong>Q3</strong></td>
+          <td data-label="Milestone">Onboarding time down from 10 working days to 5. Service leads use one dashboard for pipeline and delivery status.</td>
+        </tr>
+        <tr>
+          <td><strong>Q4</strong></td>
+          <td data-label="Milestone">Renewal reminders and health checks run from the CRM. Process documented and owned by the team, not the founder.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Every priority gets exactly one owner. Others can help, but one person reports on it every month and answers for it at the quarterly review. If the obvious owner is the founder for all three, read box 7 before you finalise.</p>
+
+  <h3>Box 5: The weekly scorecard</h3>
+
+  <p>The scorecard is the part of the plan you will actually look at every week. Choose eight to ten numbers that tell you, in under 15 minutes, whether the business is on track. Good scorecard numbers follow four rules:</p>
+
+  <ul class="dgs-signs-list">
+    <li><strong>Mostly leading, not lagging.</strong> Revenue tells you what already happened. Proposals sent and first-response time tell you what is about to happen.</li>
+    <li><strong>Movable this week.</strong> Each number should be something its owner can influence in the next five working days.</li>
+    <li><strong>One owner each.</strong> The owner reports the number and explains it when it is off target.</li>
+    <li><strong>A clear target.</strong> Decide in advance what counts as on track, so the meeting discusses only the numbers that are not.</li>
+  </ul>
+
+  <p>Cover the whole business, from the first enquiry to cash in the bank. A typical scorecard for a service business looks like this:</p>
+
+  <div class="dgs-table-wrap">
+    <table class="dgs-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Number</th>
+          <th>Typical owner</th>
+          <th>Example target</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Leads</strong></td>
+          <td data-label="Number">New qualified leads</td>
+          <td data-label="Typical owner">Marketing lead</td>
+          <td data-label="Example target">3 or more per week</td>
+        </tr>
+        <tr>
+          <td><strong>Leads</strong></td>
+          <td data-label="Number">Median first-response time</td>
+          <td data-label="Typical owner">Sales lead</td>
+          <td data-label="Example target">Under 1 working hour</td>
+        </tr>
+        <tr>
+          <td><strong>Sales</strong></td>
+          <td data-label="Number">Proposals sent</td>
+          <td data-label="Typical owner">Sales lead</td>
+          <td data-label="Example target">2 per week</td>
+        </tr>
+        <tr>
+          <td><strong>Sales</strong></td>
+          <td data-label="Number">Win rate (rolling 90 days)</td>
+          <td data-label="Typical owner">Sales lead</td>
+          <td data-label="Example target">30% or higher</td>
+        </tr>
+        <tr>
+          <td><strong>Delivery</strong></td>
+          <td data-label="Number">Days from signed deal to kickoff</td>
+          <td data-label="Typical owner">Operations lead</td>
+          <td data-label="Example target">5 working days or fewer</td>
+        </tr>
+        <tr>
+          <td><strong>Delivery</strong></td>
+          <td data-label="Number">Projects or tickets overdue</td>
+          <td data-label="Typical owner">Service leads</td>
+          <td data-label="Example target">Zero older than 7 days</td>
+        </tr>
+        <tr>
+          <td><strong>Clients</strong></td>
+          <td data-label="Number">Client satisfaction score</td>
+          <td data-label="Typical owner">Account managers</td>
+          <td data-label="Example target">9 out of 10 average</td>
+        </tr>
+        <tr>
+          <td><strong>Cash</strong></td>
+          <td data-label="Number">Cash collected this week</td>
+          <td data-label="Typical owner">Finance</td>
+          <td data-label="Example target">Weekly share of monthly target</td>
+        </tr>
+        <tr>
+          <td><strong>Cash</strong></td>
+          <td data-label="Number">Invoices more than 30 days overdue</td>
+          <td data-label="Typical owner">Finance</td>
+          <td data-label="Example target">Under 5% of receivables</td>
+        </tr>
+        <tr>
+          <td><strong>Team</strong></td>
+          <td data-label="Number">Team utilisation</td>
+          <td data-label="Typical owner">Operations lead</td>
+          <td data-label="Example target">70% to 85%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>If a number takes more than a few minutes to pull each week, that is a systems problem worth fixing early in the year. A scorecard that has to be assembled by hand every Friday is usually abandoned by March. Speed of response is often the cheapest number to improve, and our <a href="https://digitalgrowthscale.com/post/speed-to-lead-playbook">speed-to-lead playbook</a> shows how.</p>
+
+  <h3>Box 6: AI and automation bets</h3>
+
+  <p>"Use more AI" is a wish, not a plan. Write every AI initiative as a bet with four parts: the specific workflow, a pilot owner, the number that proves it worked, and a decision date. Keep it to three bets at most.</p>
+
+  <p>The best first bets are workflows that are high-volume, repetitive, and already documented: drafting proposals from call notes, qualifying inbound leads, summarising meetings into CRM updates, chasing overdue invoices, or answering common client questions. A workflow nobody can describe on paper is not ready for AI yet. Write the SOP first.</p>
+
+  <div class="dgs-table-wrap">
+    <table class="dgs-table">
+      <thead>
+        <tr>
+          <th>Workflow</th>
+          <th>Pilot owner</th>
+          <th>Success looks like</th>
+          <th>Decide by</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Proposal drafts from discovery call notes</strong></td>
+          <td data-label="Pilot owner">Sales lead</td>
+          <td data-label="Success looks like">Proposal time down from 3 days to under 48 hours, win rate holds</td>
+          <td data-label="Decide by">31 March</td>
+        </tr>
+        <tr>
+          <td><strong>AI agent that qualifies inbound leads</strong></td>
+          <td data-label="Pilot owner">Marketing lead</td>
+          <td data-label="Success looks like">80% of leads answered in 5 minutes, sales calls only with qualified leads</td>
+          <td data-label="Decide by">30 June</td>
+        </tr>
+        <tr>
+          <td><strong>Automated invoice reminders</strong></td>
+          <td data-label="Pilot owner">Finance</td>
+          <td data-label="Success looks like">Invoices over 30 days overdue cut by half</td>
+          <td data-label="Decide by">30 June</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>On the decision date, make an actual decision: scale it, change it and run it for one more quarter, or stop it. A bet that quietly continues without a decision becomes another tool nobody owns. If you are unsure where to start, our guide on <a href="https://digitalgrowthscale.com/post/why-ai-why-now">why AI matters now for business leaders</a>, the <a href="https://digitalgrowthscale.com/growth-hub/ai-readiness-test">AI Readiness Test</a>, and our explainer on <a href="https://digitalgrowthscale.com/post/ai-agents-for-business">AI agents for business</a> will help you choose.</p>
+
+  <h3>Box 7: The founder's shift</h3>
+
+  <p>Most growing businesses hit a ceiling at the founder's calendar. This box makes the founder's own role part of the plan. Here is a simple way to fill it in:</p>
+
+  <ul class="dgs-plain-list">
+    <li><strong>List it.</strong> Write down everything the founder did in a typical fortnight: decisions, approvals, client calls, reviews, hiring, firefighting.</li>
+    <li><strong>Sort it.</strong> Mark each item keep, hand off, automate, or drop. Keep only the work that genuinely needs the founder, such as vision, key relationships, and senior hires.</li>
+    <li><strong>Name it.</strong> For the top two or three hand-offs, write who will own each one and by which quarter.</li>
+  </ul>
+
+  <p>A hand-off only sticks when two things are true: the process is written down, and the new owner has the authority to decide without checking back. If proposals still need the founder's sign-off "just to be safe", nothing has been handed off. Our <a href="https://digitalgrowthscale.com/post/sop-template-pack">SOP template pack</a> will help you document the process before you hand it over.</p>
+
+  <h3>Box 8: Stop doing</h3>
+
+  <p>Every new priority needs time, and that time has to come from somewhere. If you add three priorities and remove nothing, the team will quietly decide for you what gets dropped, and it is usually the priorities. Look for stop-doing items in five places:</p>
+
+  <ul class="dgs-signs-list">
+    <li><strong>Clients:</strong> accounts that cost more to serve than they earn, or that pull the team away from your best work.</li>
+    <li><strong>Offers:</strong> one-off services or custom projects below a sensible minimum fee.</li>
+    <li><strong>Meetings:</strong> recurring meetings that only share status a dashboard could show.</li>
+    <li><strong>Reports:</strong> documents produced every month that nobody reads or acts on.</li>
+    <li><strong>Tools:</strong> overlapping software subscriptions that each hold part of the same data.</li>
+  </ul>
+
+  <p>Aim for three items, and make at least one of them uncomfortable. If the list is easy, you have not cut deep enough.</p>
+
+  <h2>The 2027 one-page operating plan template</h2>
+
+  <p>Copy this into a document or a single sheet, fill in the brackets, and print it. It should fit on one page. If you would rather type straight into a formatted version, get the free PDF below.</p>
+
+  <div class="dgs-template">
+    <span class="dgs-template-title">[Company Name] 2027 Operating Plan</span>
+    <span class="dgs-template-note">Owner: [CEO or founder]. Reviewed weekly (scorecard), monthly (priorities), and quarterly (full reset).</span>
+    <div class="dgs-template-field"><span class="dgs-field-label">1. The 2027 headline</span><span class="dgs-field-hint">By December 2027, we will [result] for [who], without [the old constraint, such as the founder in every decision].</span></div>
+    <div class="dgs-template-field"><span class="dgs-field-label">2. Three target numbers</span><span class="dgs-field-hint">Revenue: [amount]. Profit or margin: [amount or %]. Capacity: [clients served, projects delivered, or hours returned].</span></div>
+    <div class="dgs-template-field"><span class="dgs-field-label">3. Three priorities</span><span class="dgs-field-hint">Priority A: [name], owner [name]. Priority B: [name], owner [name]. Priority C: [name], owner [name].</span></div>
+    <div class="dgs-template-field"><span class="dgs-field-label">4. Quarterly milestones</span><span class="dgs-field-hint">For each priority: Q1 [milestone]. Q2 [milestone]. Q3 [milestone]. Q4 [milestone].</span></div>
+    <div class="dgs-template-field"><span class="dgs-field-label">5. Weekly scorecard</span><span class="dgs-field-hint">[Number], owner [name], target [value]. Repeat for eight to ten numbers covering leads, sales, delivery, cash, and team.</span></div>
+    <div class="dgs-template-field"><span class="dgs-field-label">6. AI and automation bets</span><span class="dgs-field-hint">Bet 1: [workflow], pilot owner [name], success looks like [measure], decide by [date]. Repeat for up to three bets.</span></div>
+    <div class="dgs-template-field"><span class="dgs-field-label">7. The founder's shift</span><span class="dgs-field-hint">This year I will hand off [responsibility] to [person] by [quarter], and [responsibility] to [person] by [quarter].</span></div>
+    <div class="dgs-template-field"><span class="dgs-field-label">8. Stop doing</span><span class="dgs-field-hint">In 2027 we will stop: [item], [item], [item].</span></div>
+  </div>
+
+  <div class="dgs-download">
+    <span class="dgs-download-title">Prefer to fill it in properly?</span>
+    <span class="dgs-download-note">The PDF version has fillable fields you can type into on screen, or print on A4 for your planning session. It adds a priority worksheet and a 13-week scorecard for Q1.</span>
+    <a class="dgs-download-btn" href="#get-the-plan">Get the free PDF</a>
+  </div>
+
+  <h2>Example 1: a 25-person professional services firm</h2>
+
+  <p>This firm sells consulting and managed services to mid-sized companies. In its 2026 review, the team found that proposals took up to a week because the founder wrote or approved every one, and that new clients waited ten working days to start because sales notes were re-typed into three different tools.</p>
+
+  <div class="dgs-table-wrap">
+    <table class="dgs-table">
+      <thead>
+        <tr>
+          <th>Box</th>
+          <th>Filled in</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Headline</strong></td>
+          <td data-label="Filled in">Grow to 60 retained clients without the founder approving every proposal.</td>
+        </tr>
+        <tr>
+          <td><strong>Target numbers</strong></td>
+          <td data-label="Filled in">Revenue up 30%. Net margin at 18%. Proposal turnaround under 48 hours.</td>
+        </tr>
+        <tr>
+          <td><strong>Priorities</strong></td>
+          <td data-label="Filled in">A: one sales-to-delivery handoff process in the CRM. B: a team lead for each service line. C: launch a retainer tier.</td>
+        </tr>
+        <tr>
+          <td><strong>Scorecard</strong></td>
+          <td data-label="Filled in">New leads, first-response time, proposals sent, win rate, onboarding time, client satisfaction, cash collected, overdue invoices, team utilisation.</td>
+        </tr>
+        <tr>
+          <td><strong>AI bets</strong></td>
+          <td data-label="Filled in">1: AI-drafted proposals from discovery call notes, decide by end of Q1. 2: an AI agent that qualifies inbound leads, decide by end of Q2.</td>
+        </tr>
+        <tr>
+          <td><strong>Founder's shift</strong></td>
+          <td data-label="Filled in">Hand proposal sign-off to service leads by Q2, and hiring decisions below manager level by Q3.</td>
+        </tr>
+        <tr>
+          <td><strong>Stop doing</strong></td>
+          <td data-label="Filled in">One-off projects under a set minimum fee, the Friday all-hands status meeting, custom reports nobody reads.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Notice how the boxes connect. The founder's shift (proposal sign-off) is what makes the 48-hour turnaround target possible. The AI proposal bet supports the same target. Priority B creates the service leads who can take over sign-off. A good plan reads like one argument, not eight separate wish lists.</p>
+
+  <h2>Example 2: a 12-person e-commerce brand</h2>
+
+  <p>The same eight boxes work for a product business. This brand sells home goods online and through two marketplaces. Its 2026 review showed strong sales but thin margins, a customer service inbox that took two days to answer, and a founder who still handled every supplier order.</p>
+
+  <div class="dgs-table-wrap">
+    <table class="dgs-table">
+      <thead>
+        <tr>
+          <th>Box</th>
+          <th>Filled in</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Headline</strong></td>
+          <td data-label="Filled in">Become profitable on every channel, with customer replies in under four hours and stock that never runs out on our top 20 products.</td>
+        </tr>
+        <tr>
+          <td><strong>Target numbers</strong></td>
+          <td data-label="Filled in">Revenue up 20%. Contribution margin from 22% to 30%. Repeat customers at 35% of orders.</td>
+        </tr>
+        <tr>
+          <td><strong>Priorities</strong></td>
+          <td data-label="Filled in">A: margin by product and channel, with unprofitable lines cut. B: a customer service process with templates and one owner. C: a reorder system for the top 20 products.</td>
+        </tr>
+        <tr>
+          <td><strong>Scorecard</strong></td>
+          <td data-label="Filled in">Orders, average order value, ad spend as a share of revenue, contribution margin, repeat order rate, reply time, refund rate, stock days on top 20, cash on hand.</td>
+        </tr>
+        <tr>
+          <td><strong>AI bets</strong></td>
+          <td data-label="Filled in">1: AI-drafted replies to the 15 most common customer questions, decide by end of Q1. 2: an automated reorder alert from sales data, decide by end of Q2.</td>
+        </tr>
+        <tr>
+          <td><strong>Founder's shift</strong></td>
+          <td data-label="Filled in">Hand supplier ordering to the operations coordinator by Q2, and marketplace listings to the marketing assistant by Q3.</td>
+        </tr>
+        <tr>
+          <td><strong>Stop doing</strong></td>
+          <td data-label="Filled in">Products under 15% margin, free shipping on orders below the minimum basket, the third marketplace that sells less than 3% of orders.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Run a half-day planning session</h2>
+
+  <p>The plan is best built together, in one focused session, with the people who will own the priorities. For most businesses that is the founder plus three to six leaders. Bigger groups slow the decisions without improving them.</p>
+
+  <h3>Before the session</h3>
+
+  <span class="dgs-checklist-group">Prepare one week ahead</span>
+  <ul class="dgs-checklist">
+    <li>Send the five review questions to every attendee and ask for written answers before the day.</li>
+    <li>Pull the key numbers for 2026: revenue and margin by month, leads and win rate, onboarding time, churn, and overdue invoices.</li>
+    <li>Ask each leader to bring their top three candidate priorities, written as outcomes.</li>
+    <li>Book four uninterrupted hours away from the usual desks, with phones away.</li>
+    <li>Choose one person to facilitate and keep time. Ideally not the founder.</li>
+  </ul>
+
+  <h3>The four-hour agenda</h3>
+
+  <ul class="dgs-plain-list">
+    <li><strong>0:00 to 0:45, Review 2026.</strong> Work through the five review questions. Write the answers where everyone can see them.</li>
+    <li><strong>0:45 to 1:30, Headline and numbers.</strong> Agree on the one-sentence headline and the three target numbers.</li>
+    <li><strong>1:30 to 2:30, Priorities.</strong> List every candidate, then cut to three. Assign one owner to each.</li>
+    <li><strong>2:30 to 3:15, Milestones and scorecard.</strong> Set quarterly milestones and choose the eight to ten weekly numbers.</li>
+    <li><strong>3:15 to 3:45, AI bets and the founder's shift.</strong> Pick up to three experiments and the first responsibilities to hand off.</li>
+    <li><strong>3:45 to 4:00, Stop doing.</strong> End by agreeing what you will drop. Then share the page with the whole team within a week.</li>
+  </ul>
+
+  <h3>Three rules for the room</h3>
+
+  <ul class="dgs-signs-list">
+    <li><strong>Debate the idea, then commit.</strong> Disagreement is welcome until a decision is made. After that, everyone backs it in front of the team.</li>
+    <li><strong>The founder speaks last.</strong> On every major decision, let the leaders give their view first. Otherwise the session becomes a presentation of the founder's plan.</li>
+    <li><strong>No new priority without a cut.</strong> If someone adds a priority late in the day, something already on the page has to come off.</li>
+  </ul>
+
+  <h2>Roll the plan out to your team</h2>
+
+  <p>A plan the leadership team keeps to itself changes very little. Within a week of the session, share it with everyone.</p>
+
+  <ul class="dgs-plain-list">
+    <li><strong>Present it in person.</strong> Walk the whole team through the page in 30 minutes. Explain why each priority was chosen and what was cut.</li>
+    <li><strong>Translate it for each team.</strong> Each priority owner explains to their team which part of the plan they will work on in Q1, and what will change in their week.</li>
+    <li><strong>Make it visible.</strong> Pin it in your team chat, print it for the office, and put it at the top of the leadership meeting agenda.</li>
+    <li><strong>Start the scorecard in week one.</strong> Hold the first weekly scorecard review in the first full week of January, even if some numbers are still rough.</li>
+  </ul>
+
+  <h2>Keep the plan alive all year</h2>
+
+  <ul class="dgs-plain-list">
+    <li><strong>Weekly, 15 minutes:</strong> review the scorecard. Discuss only the numbers that are off target.</li>
+    <li><strong>Monthly, 60 minutes:</strong> check progress on each priority's quarterly milestone and clear blockers.</li>
+    <li><strong>Quarterly, half a day:</strong> score the quarter, decide on each AI bet, and reset next quarter's milestones.</li>
+  </ul>
+
+  <h3>The 15-minute weekly scorecard meeting</h3>
+
+  <p>Keep it the same time, the same day, every week. Each owner reports their number as on track or off track, with no commentary on the ones that are on track. For each off-track number, the owner names the cause in one sentence and the action they will take before next week. Anything that needs a longer discussion gets its own meeting with only the people involved. Fifteen minutes is enough when the numbers are pulled before the meeting, not during it.</p>
+
+  <h3>The quarterly reset</h3>
+
+  <p>Every quarter, score each milestone as done or not done. No partial credit. Decide each AI bet that has reached its date. Then rewrite the next quarter's milestones based on what you learned, and check that the three priorities are still the right three. Changing a priority mid-year is allowed when the business has genuinely changed. Changing it because it got hard is not.</p>
+
+  <p>A plan only works if the business has a rhythm to run it. For what that rhythm looks like in practice, see how we set up a <a href="https://digitalgrowthscale.com/solutions/growth-os-setup">Growth OS</a> with clients.</p>
+
+  <h2>Your first 90 days: a Q1 checklist</h2>
+
+  <p>The first quarter decides whether the plan becomes a habit. Use this checklist to make sure the foundations are in place by the end of March.</p>
+
+  <span class="dgs-checklist-group">January</span>
+  <ul class="dgs-checklist">
+    <li>Plan shared with the whole team, and each team knows its part of Q1.</li>
+    <li>Weekly scorecard meeting booked as a recurring 15-minute slot.</li>
+    <li>Every scorecard number has an owner, a target, and a source it can be pulled from.</li>
+    <li>Each AI bet has a pilot owner, a baseline number, and a decision date in the calendar.</li>
+  </ul>
+
+  <span class="dgs-checklist-group">February</span>
+  <ul class="dgs-checklist">
+    <li>First monthly priority review held, with blockers named and assigned.</li>
+    <li>At least one stop-doing item has actually stopped.</li>
+    <li>The first founder hand-off has a written process and a named new owner.</li>
+  </ul>
+
+  <span class="dgs-checklist-group">March</span>
+  <ul class="dgs-checklist">
+    <li>Q1 milestones scored as done or not done.</li>
+    <li>Q1 AI bets decided: scale, change, or stop.</li>
+    <li>Q2 milestones rewritten, and the quarterly reset held.</li>
+  </ul>
+
+  <h2>Common planning mistakes to avoid</h2>
+
+  <ul class="dgs-signs-list">
+    <li><strong>Copying last year's plan with bigger numbers.</strong> If the priorities have not changed, ask why they were not finished, and fix that first.</li>
+    <li><strong>Choosing priorities nobody has time for.</strong> A priority without hours in Q1 is a wish. Check capacity before you commit.</li>
+    <li><strong>Making the scorecard all lagging numbers.</strong> Revenue and profit belong on it, but most numbers should warn you early.</li>
+    <li><strong>Treating AI as a priority on its own.</strong> AI is a way to reach a priority, such as faster proposals or quicker replies, not a goal in itself.</li>
+    <li><strong>Writing the plan alone.</strong> A plan the founder writes and presents is the founder's plan. A plan the leaders build together is the company's plan.</li>
+    <li><strong>Skipping the stop-doing list.</strong> Without it, the plan only adds work, and the team will stop following it to survive.</li>
+  </ul>
+
+  <div class="dgs-pullquote">
+    <p>If your plan does not fit on one page, it will not fit in your team's week.</p>
+  </div>
+
+  <div class="dgs-card-light">
+    <span class="dgs-card-eyebrow">Key Takeaway</span>
+    <p>Plan 2027 on a single page: one headline, three target numbers, three priorities with quarterly milestones and owners, a weekly scorecard, up to three AI bets with decision dates, a founder hand-off plan, and a stop-doing list. Then review it every week, not once a year.</p>
+  </div>
+
+  <h2>Where Digital GrowthScale fits in</h2>
+
+  <p>Most plans fail in execution, not in the planning session. We help growing businesses build the operating rhythm, systems, and automation that turn a one-page plan into weekly results. If you want an outside view before you commit to your 2027 priorities, book a free <a href="https://digitalgrowthscale.com/solutions/growth-systems-audit">Business Growth Systems Audit</a>. You will get a prioritised roadmap of where your operations are leaking and what to fix first.</p>
+
+  <h2>Frequently asked questions</h2>
+
+  <h3>What is a one-page business plan?</h3>
+
+  <p>A one-page business plan, or one-page operating plan, summarises a company's goals and how it will reach them on a single page. It typically includes a headline goal, a few target numbers, three priorities with milestones and owners, a weekly scorecard, and a list of things to stop doing.</p>
+
+  <h3>How many priorities should an annual plan have?</h3>
+
+  <p>Three at most. With more than three, focus and resources get spread too thin, and teams struggle to remember what matters. Each priority should have one owner and a clear milestone for every quarter.</p>
+
+  <h3>What should go on a company scorecard?</h3>
+
+  <p>Eight to ten numbers reviewed every week that show the health of the business, covering leads, sales, delivery, cash, and team. Each number needs an owner and a target, so off-track numbers can be discussed and fixed quickly.</p>
+
+  <h3>How should I include AI in my 2027 business plan?</h3>
+
+  <p>Write each AI initiative as a bet with a specific workflow, a pilot owner, a success measure, and a date to decide whether to scale or stop. Keep it to one to three bets, and choose workflows that are high-volume, repetitive, and already documented.</p>
+
+  <h3>Is a one-page plan the same as OKRs?</h3>
+
+  <p>They overlap. OKRs focus on objectives and measurable key results, usually set each quarter. A one-page operating plan includes similar goals and milestones but also adds a weekly scorecard, a founder hand-off plan, AI bets, and a stop-doing list, all on one page for the year.</p>
+
+  <h3>When should I start planning for next year?</h3>
+
+  <p>Start in November or December, once you have enough data to review the current year. Hold the planning session before the new year begins so the team starts January with clear priorities, owners, and a scorecard.</p>
+
+  <h3>Who should be in the planning session?</h3>
+
+  <p>The founder or CEO and the three to six leaders who will own the priorities and scorecard numbers. Keep the group small enough to make decisions in one afternoon, then share the finished plan with the whole team within a week.</p>
+
+  <h3>What happens if we miss a quarterly milestone?</h3>
+
+  <p>Score it as not done, name the reason in one sentence, and decide at the quarterly reset whether to carry it into the next quarter, change it, or drop it. Missing a milestone is useful information. Hiding it or giving partial credit is what weakens the plan.</p>
+
+  <h3>Does a one-page plan work for a very small business?</h3>
+
+  <p>Yes. A business with five people can use the same eight boxes with fewer numbers on the scorecard, often five or six. The founder's shift box matters even more in a small business, because the founder usually does most of the work that limits growth.</p>
+
+  <h3>Is the 2027 one-page operating plan template free?</h3>
+
+  <p>Yes. You can copy the template from this page, or request the free PDF planning pack with the form on this page, which includes the 2026 review, the one-page plan, a priority worksheet, an AI bets worksheet, a 13-week scorecard, a filled-in example, and the half-day planning agenda.</p>
+  <!-- GET THE PLAN: same live GHL form widget as the Growth Hub resources
+       (growth-hub/implement/*.html, SOP Template Pack). Identical src / data-form-id,
+       only requested_resource changes, so a submission creates the same lead record
+       and fires the same automation. The automation emails the PDF:
+       https://files.leadconnectorhq.com/file/6b0f92276afbbd33f3241d42/2027-one-page-operating-plan.pdf -->
+  <div class="dgs-pb-cta-card" id="get-the-plan">
+    <div class="dgs-pb-cta-inner">
+      <div class="dgs-pb-cta-text">
+        <span class="dgs-pb-cta-eyebrow">Free Planning Template</span>
+        <h2>Get the 2027 One-Page Operating Plan</h2>
+        <p class="dgs-pb-cta-sub">Enter your details and we'll send the planning pack straight to your inbox.</p>
+        <p class="dgs-pb-cta-meta">8 Pages + Filled-In Example<br>Fillable &amp; Print-Ready (A4)</p>
+      </div>
+      <div class="dgs-pb-cta-formcol">
+        <div class="dgs-pb-cta-form">
+          <iframe src="https://api.faithph.ai/widget/form/Qiz26QRdUccuRKhh1gft?requested_resource=2027%20One-Page%20Operating%20Plan" id="inline-dgsOnePagePlan2027" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Resource Request - 2027 One-Page Operating Plan" data-height="400" data-layout-iframe-id="inline-dgsOnePagePlan2027" data-form-id="Qiz26QRdUccuRKhh1gft" title="Resource Request - 2027 One-Page Operating Plan"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a one-page business plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A one-page business plan, or one-page operating plan, summarises a company's goals and how it will reach them on a single page. It typically includes a headline goal, a few target numbers, three priorities with milestones and owners, a weekly scorecard, and a list of things to stop doing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many priorities should an annual plan have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three at most. With more than three, focus and resources get spread too thin, and teams struggle to remember what matters. Each priority should have one owner and a clear milestone for every quarter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should go on a company scorecard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eight to ten numbers reviewed every week that show the health of the business, covering leads, sales, delivery, cash, and team. Each number needs an owner and a target, so off-track numbers can be discussed and fixed quickly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I include AI in my 2027 business plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write each AI initiative as a bet with a specific workflow, a pilot owner, a success measure, and a date to decide whether to scale or stop. Keep it to one to three bets, and choose workflows that are high-volume, repetitive, and already documented."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a one-page plan the same as OKRs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They overlap. OKRs focus on objectives and measurable key results, usually set each quarter. A one-page operating plan includes similar goals and milestones but also adds a weekly scorecard, a founder hand-off plan, AI bets, and a stop-doing list, all on one page for the year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I start planning for next year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start in November or December, once you have enough data to review the current year. Hold the planning session before the new year begins so the team starts January with clear priorities, owners, and a scorecard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who should be in the planning session?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The founder or CEO and the three to six leaders who will own the priorities and scorecard numbers. Keep the group small enough to make decisions in one afternoon, then share the finished plan with the whole team within a week."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if we miss a quarterly milestone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Score it as not done, name the reason in one sentence, and decide at the quarterly reset whether to carry it into the next quarter, change it, or drop it. Missing a milestone is useful information. Hiding it or giving partial credit is what weakens the plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a one-page plan work for a very small business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A business with five people can use the same eight boxes with fewer numbers on the scorecard, often five or six. The founder's shift box matters even more in a small business, because the founder usually does most of the work that limits growth."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the 2027 one-page operating plan template free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can copy the template from this page, or request the free PDF planning pack with the form on this page, which includes the 2026 review, the one-page plan, a priority worksheet, an AI bets worksheet, a 13-week scorecard, a filled-in example, and the half-day planning agenda."
+      }
+    }
+  ]
+}
+</script><script src="https://api.faithph.ai/js/form_embed.js"></script>

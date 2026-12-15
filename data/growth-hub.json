@@ -1,0 +1,394 @@
+{
+  "site": "https://digitalgrowthscale.com",
+  "articles": [
+    {
+      "slug": "ai-automation-roi",
+      "status": "published",
+      "pillar": "learn",
+      "category": "AI Strategy",
+      "title": "Saved Hours Aren't Saved Money: Does Your AI Automation Pay Off?",
+      "excerpt": "AI automation saves hours, but hours aren't profit until someone decides where they go. How to plan that, spot hidden costs, and pick what to automate first.",
+      "image": "https://files.leadconnectorhq.com/file/6b1685086a28403bebfa1ac8/copy-of-dgs-4.png",
+      "image_alt": "Saved Hours Aren't Saved Money: Does Your AI Automation Pay Off?",
+      "href": "/post/ai-automation-roi",
+      "page": {
+        "seo_title": "Saved Hours Aren't Saved Money: Does Your AI Automation Pay",
+        "description": "AI automation saves hours, but hours aren't profit until someone decides where they go. How to plan that, spot hidden costs, and pick what to automate first.",
+        "dek": "Your new automation saves the team ten hours a week. Three months later, profit has not moved, nobody feels less busy, and someone asks whether the project was worth it. Where did the ten hours go?",
+        "read_time": "8 min read",
+        "date": "2026-12-07"
+      }
+    },
+    {
+      "slug": "how-to-choose-an-ai-consultant",
+      "status": "published",
+      "pillar": "learn",
+      "category": "AI Strategy",
+      "title": "How to Choose an AI Consultant: 9 Questions to Ask",
+      "excerpt": "Hiring an AI consultant for your SME? Ask these 9 questions before you sign, spot the red flags, and compare options with a free scorecard.",
+      "image": "https://files.leadconnectorhq.com/file/6b0edbf68a390e466dad9341/copy-of-dgs-1.png",
+      "image_alt": "How to Choose an AI Consultant: 9 Questions to Ask",
+      "href": "/post/how-to-choose-an-ai-consultant",
+      "page": {
+        "seo_title": "How to Choose an AI Consultant: 9 Questions to Ask",
+        "description": "Hiring an AI consultant for your SME? Ask these 9 questions before you sign, spot the red flags, and compare options with a free scorecard.",
+        "dek": "There have never been more people selling AI consulting. Some are excellent. Many were social media agencies, software resellers, or course creators a year ago. For a growing business, picking the wrong one costs more than the fee. It costs months of momentum and your team's trust in AI.",
+        "read_time": "7 min read",
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "slug": "ai-agents-for-business",
+      "status": "published",
+      "pillar": "learn",
+      "category": "AI Strategy",
+      "title": "AI Agents for Business: A Practical Guide for SMEs",
+      "excerpt": "What AI agents are, how they differ from chatbots and automation, and 6 ways SMEs use them to answer calls, qualify leads, and cut admin work.",
+      "image": "https://files.leadconnectorhq.com/file/6b0d6bfcfe663b2816490636/14.png",
+      "image_alt": "AI Agents for Business: A Practical Guide for SMEs",
+      "href": "/post/ai-agents-for-business",
+      "page": {
+        "seo_title": "AI Agents for Business: A Practical Guide for SMEs",
+        "description": "What AI agents are, how they differ from chatbots and automation, and 6 ways SMEs use them to answer calls, qualify leads, and cut admin work.",
+        "dek": "AI agents are the biggest shift in business automation since the CRM. But for most growing companies, the real question isn't whether agents are impressive. It's which work they should take over first, and how to do it without breaking what already works.",
+        "read_time": "9 min read",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "slug": "ai-candidate-screening-faster-hiring-workflows",
+      "status": "published",
+      "pillar": "learn",
+      "category": "Hiring",
+      "title": "AI Candidate Screening: Faster Hiring Without Bottlenecks",
+      "excerpt": "Cut hiring bottlenecks with AI candidate screening. See how structured questions, scorecards, and CRM automation help growing teams spot fit faster.",
+      "image": "https://files.leadconnectorhq.com/file/6b0d6c6a3abd6588555683a7/13-1.png",
+      "image_alt": "AI Candidate Screening: Faster Hiring Without Bottlenecks",
+      "href": "/post/ai-candidate-screening-faster-hiring-workflows",
+      "page": {
+        "seo_title": "AI Candidate Screening: Faster Hiring Workflows",
+        "description": "Cut hiring bottlenecks with AI candidate screening. See how structured questions, scorecards, and CRM automation help growing teams spot fit faster.",
+        "dek": "Hiring shouldn't stall your business just because your team is buried in resumes and repetitive first-round calls.",
+        "read_time": "9 min read",
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "slug": "handoff-gap-ai-revenue-leaks",
+      "status": "published",
+      "pillar": "learn",
+      "category": "Operations",
+      "title": "The Handoff Gap: How AI Stops Revenue Leaks",
+      "excerpt": "Most revenue leaks at the handoffs between marketing, sales, and delivery. See the 8 signs, and how AI and CRM automation close the gap for growing businesses.",
+      "image": "https://files.leadconnectorhq.com/file/6b03abe1d50d9db7968c3ac8/cover.webp",
+      "image_alt": "The Handoff Gap: How AI Stops Revenue Leaks",
+      "href": "/post/handoff-gap-ai-revenue-leaks",
+      "page": {
+        "seo_title": "The Handoff Gap: How AI Stops Revenue Leaks",
+        "description": "Most revenue leaks at the handoffs between marketing, sales, and delivery. See the 8 signs, and how AI and CRM automation close the gap for growing businesses.",
+        "dek": "Most businesses don't lose revenue because they can't generate demand. They lose it in the gaps between the teams responsible for converting it.",
+        "read_time": "14 min read",
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "slug": "founder-dependency-test",
+      "status": "published",
+      "pillar": "learn",
+      "category": "Operations",
+      "title": "The Founder Dependency Test: 10 Signs Your Business Runs on You",
+      "excerpt": "If every approval, escalation, and important decision still routes through the founder, growth eventually becomes a bottleneck.",
+      "image": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6aa12b77bfc1456f8c7d0fcf.png",
+      "image_alt": "The Founder Dependency Test: 10 Signs Your Business Runs on You",
+      "href": "/post/founder-dependency-test",
+      "page": {
+        "seo_title": "The Founder Dependency Test: 10 Signs Your Business Runs on You",
+        "description": "If every approval, escalation, and important decision still routes through the founder, growth eventually becomes a bottleneck.",
+        "dek": "If every approval, escalation, and important decision still routes through the founder, growth eventually becomes a bottleneck.",
+        "read_time": "3 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "5-questions-ceo-ai-tools",
+      "status": "published",
+      "pillar": "learn",
+      "category": "AI Strategy",
+      "title": "The 5 Questions Every CEO Should Ask Before Buying AI Tools",
+      "excerpt": "Most AI tools get purchased and quietly abandoned within six months. Learn the five hard questions leaders must ask before signing any software contract to ensure real workflow adoption and measurable ROI.",
+      "image": "https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6aa12b5e8d82674005ef3143.png",
+      "image_alt": "The 5 Questions Every CEO Should Ask Before Buying AI Tools",
+      "href": "/post/5-questions-ceo-ai-tools",
+      "page": {
+        "seo_title": "The 5 Questions Every CEO Should Ask Before Buying AI Tools",
+        "description": "Most AI tools get purchased and quietly abandoned within six months. Learn the five hard questions leaders must ask before signing any software contract to ensure real workflow adoption and measurable ROI.",
+        "dek": "Most AI tools get purchased and quietly abandoned within six months. Learn the five hard questions leaders must ask before signing any software contract to ensure real workflow adoption and measurable ROI.",
+        "read_time": "5 min read",
+        "date": "2026-08-31"
+      }
+    },
+    {
+      "slug": "why-ai-why-now",
+      "status": "published",
+      "pillar": "learn",
+      "category": "AI Strategy",
+      "title": "Why AI, Why Now?",
+      "excerpt": "AI myths debunked, real opportunities explained, and responsible adoption made practical, for executives deciding what to do about AI this year.",
+      "image": "https://dgs-omega.vercel.app/images/opt/6a9808d2fac7854efe25a8ce.webp",
+      "image_alt": "Business leader reviewing AI strategy and adoption plan",
+      "href": "/post/why-ai-why-now",
+      "page": {
+        "seo_title": "Why AI, Now?",
+        "description": "AI adoption rarely fails because the technology is unavailable. It fails because organizations buy tools before defining the problem they are trying to solve.",
+        "dek": "No hype, no doom. Here's what AI actually changes for a growing business, and what it doesn't.",
+        "read_time": "3 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "hybrid-human-ai-team",
+      "status": "published",
+      "pillar": "learn",
+      "category": "Future of Work",
+      "title": "The Hybrid Human-AI Team: How Roles Change in the Next 24 Months",
+      "excerpt": "AI doesn’t eliminate entire roles; it strips out repetitive tasks and leaves the judgment. Learn how to map out workflows, restructure job descriptions, and build high-leverage hybrid teams today.",
+      "image": "https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6ab10889de8ed1c29fa0d9f9.png",
+      "image_alt": "The Hybrid Human-AI Team: How Roles Change in the Next 24 Months",
+      "href": "/post/hybrid-human-ai-team",
+      "page": {
+        "seo_title": "The Hybrid Human-AI Team: How Roles Change in the Next 24 Months",
+        "description": "AI doesn’t eliminate entire roles; it strips out repetitive tasks and leaves the judgment. Learn how to map out workflows, restructure job descriptions, and build high-leverage hybrid teams today.",
+        "dek": "AI doesn’t eliminate entire roles; it strips out repetitive tasks and leaves the judgment. Learn how to map out workflows, restructure job descriptions, and build high-leverage hybrid teams today.",
+        "read_time": "3 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "responsible-ai-smes-guide",
+      "status": "published",
+      "pillar": "learn",
+      "category": "AI Ethics",
+      "title": "Responsible AI for SMEs: A Plain-Language Guide",
+      "excerpt": "Responsible AI doesn’t require a massive legal department. Learn the four practical guardrails, a one-page policy blueprint, and where human judgment must stay non-negotiable for growing businesses.",
+      "image": "https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6ab108a8ff484614db77e798.png",
+      "image_alt": "Responsible AI for SMEs: A Plain-Language Guide",
+      "href": "/post/responsible-ai-smes-guide",
+      "page": {
+        "seo_title": "Responsible AI for SMEs: A Plain-Language Guide",
+        "description": "Responsible AI doesn’t require a massive legal department. Learn the four practical guardrails, a one-page policy blueprint, and where human judgment must stay non-negotiable for growing businesses.",
+        "dek": "Responsible AI does not require a massive compliance department. It starts with clear ownership, practical guardrails, and knowing where human judgment still matters.",
+        "read_time": "3 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "leading-team-scared-of-ai",
+      "status": "published",
+      "pillar": "learn",
+      "category": "Leadership",
+      "title": "Leading a Team That's Scared of AI",
+      "excerpt": "Most AI rollouts fail on trust, not capability. Learn the four leadership moves that resolve team uncertainty, why mandatory training falls flat, and how to measure real trust alongside software adoption.",
+      "image": "https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6aa12b38d63e08439cde8de1.png",
+      "image_alt": "Leading a Team That's Scared of AI",
+      "href": "/post/leading-team-scared-of-ai",
+      "page": {
+        "seo_title": "Leading a Team That's Scared of AI",
+        "description": "Most AI rollouts fail on trust, not capability. Learn the four leadership moves that resolve team uncertainty, why mandatory training falls flat, and how to measure real trust alongside software adoption.",
+        "dek": "AI adoption is a people problem before it becomes a technology problem. Leaders need to address uncertainty, not simply announce another tool.",
+        "read_time": "3 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "business-audit-checklist",
+      "status": "published",
+      "pillar": "implement",
+      "category": "Checklist",
+      "title": "The Business Audit Checklist",
+      "excerpt": "Score your business in an hour: a free 48-point business audit checklist across 8 systems, with a leak cost calculator and a 30-day fix plan.",
+      "image": "https://files.leadconnectorhq.com/file/6b12c6d29fa76ddc92f16698/copy-of-dgs-2.png",
+      "image_alt": "The Business Audit Checklist",
+      "href": "/post/business-audit-checklist",
+      "page": {
+        "seo_title": "The Business Audit Checklist: A Free 48-Point Kit",
+        "description": "Score your business in an hour: a free 48-point business audit checklist across 8 systems, with a leak cost calculator and a 30-day fix plan.",
+        "dek": "Most growing businesses do not have a strategy problem. They have a systems problem. The work gets done, but only because a few people remember to do it, chase it, and fix it when it breaks.",
+        "read_time": "9 min read",
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "slug": "one-page-operating-plan-2027",
+      "status": "published",
+      "pillar": "implement",
+      "category": "Template",
+      "title": "The 2027 One-Page Operating Plan (Free Template)",
+      "excerpt": "Plan 2027 on one page: 3 priorities, quarterly milestones, a weekly scorecard, and your AI bets. Free one-page business plan template for SMEs.",
+      "image": "https://files.leadconnectorhq.com/file/6b1014c466f2f87a81d5ebe1/10.png",
+      "image_alt": "The 2027 One-Page Operating Plan (Free Template)",
+      "href": "/post/one-page-operating-plan-2027",
+      "page": {
+        "seo_title": "The 2027 One-Page Operating Plan (Free Template)",
+        "description": "Plan 2027 on one page: 3 priorities, quarterly milestones, a weekly scorecard, and your AI bets. Free one-page business plan template for SMEs.",
+        "dek": "Every December, growing businesses write ambitious plans for the new year. By February, most of those plans are sitting in a slide deck nobody opens. The problem is rarely ambition. It is that the plan is too long to remember and too vague to run the business from.",
+        "read_time": "23 min read",
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "slug": "remote-onboarding-checklist",
+      "status": "published",
+      "pillar": "implement",
+      "category": "Checklist",
+      "title": "Remote Onboarding Checklist",
+      "excerpt": "Never improvise a new hire's first month again. Download the Remote Onboarding Checklist: an 11-section framework covering offer signing to Day 30, IT security, role clarity, and a cross-functional ownership matrix.",
+      "image": "https://files.leadconnectorhq.com/file/6b1014c46afbbd33f334dd06/9.png",
+      "image_alt": "Remote Onboarding Checklist",
+      "href": "/post/remote-onboarding-checklist",
+      "page": {
+        "seo_title": "Remote Onboarding Checklist",
+        "description": "Never improvise a new hire's first month again. Download the Remote Onboarding Checklist: an 11-section framework covering offer signing to Day 30, IT security, role clarity, and a cross-functional ownership matrix.",
+        "dek": "Never improvise a new hire's first month again. Download the Remote Onboarding Checklist: an 11-section framework covering offer signing to Day 30, IT security, role clarity, and a cross-functional ownership matrix.",
+        "read_time": "3 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "ai-readiness-checklist",
+      "status": "published",
+      "pillar": "implement",
+      "category": "Checklist",
+      "title": "AI Readiness Checklist",
+      "excerpt": "Assess your data, processes, people, and governance before investing further in AI. Use this checklist to identify foundational strengths, gaps, and opportunities before adding more tools or automation.",
+      "image": "https://files.leadconnectorhq.com/file/6b1014c4ab9c968c9c7006bb/6.png",
+      "image_alt": "AI Readiness Checklist",
+      "href": "/post/ai-readiness-checklist",
+      "page": {
+        "seo_title": "AI Readiness Checklist",
+        "description": "Assess your data, processes, people, and governance before investing further in AI. Use this checklist to identify foundational strengths, gaps, and opportunities before adding more tools or automation.",
+        "dek": "Assess your data, processes, people, and governance before investing further in AI. Use this checklist to identify foundational strengths, gaps, and opportunities before adding more tools or automation.",
+        "read_time": "3 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "sop-template-pack",
+      "status": "published",
+      "pillar": "implement",
+      "category": "Template Pack",
+      "title": "SOP Template Pack",
+      "excerpt": "Stop relying on tribal knowledge and memory. Download the SOP Template Pack with 5 practical templates and 2 self-assessments to document workflows, assign clear ownership, and build repeatable operations.",
+      "image": "https://files.leadconnectorhq.com/file/6b1014c46afbbd33f334dd10/8.png",
+      "image_alt": "SOP Template Pack",
+      "href": "/post/sop-template-pack",
+      "page": {
+        "seo_title": "SOP Template Pack",
+        "description": "Stop relying on tribal knowledge and memory. Download the SOP Template Pack with 5 practical templates and 2 self-assessments to document workflows, assign clear ownership, and build repeatable operations.",
+        "dek": "Stop relying on tribal knowledge and memory. Download the SOP Template Pack with 5 practical templates and 2 self-assessments to document workflows, assign clear ownership, and build repeatable operations.",
+        "read_time": "3 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "speed-to-lead-playbook",
+      "status": "published",
+      "pillar": "implement",
+      "category": "Playbook",
+      "title": "Speed-to-Lead Playbook",
+      "excerpt": "Speed alone won't close leads. Download the 8-stage Speed-to-Lead Playbook to map your pipeline, automate inbound qualification and routing, eliminate email bottlenecks, and track response metrics.",
+      "image": "https://files.leadconnectorhq.com/file/6b1014c46583b3e214c93790/7.png",
+      "image_alt": "Speed-to-Lead Playbook",
+      "href": "/post/speed-to-lead-playbook",
+      "page": {
+        "seo_title": "Speed-to-Lead Playbook",
+        "description": "Speed alone won't close leads. Download the 8-stage Speed-to-Lead Playbook to map your pipeline, automate inbound qualification and routing, eliminate email bottlenecks, and track response metrics.",
+        "dek": "Speed alone won't close leads. Download the 8-stage Speed-to-Lead Playbook to map your pipeline, automate inbound qualification and routing, eliminate email bottlenecks, and track response metrics.",
+        "read_time": "2 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "compliance-calendar-template",
+      "status": "published",
+      "pillar": "implement",
+      "category": "Template",
+      "title": "Compliance Calendar Template",
+      "excerpt": "Keep recurring compliance tasks visible, assigned, and on schedule. Use this template to centralize recurring obligations, assign ownership, plan preparation time, and create a repeatable compliance rhythm.",
+      "image": "https://files.leadconnectorhq.com/file/6b1014c43abd658855b51563/11.png",
+      "image_alt": "Compliance Calendar Template",
+      "href": "/post/compliance-calendar-template",
+      "page": {
+        "seo_title": "Compliance Calendar Template",
+        "description": "Keep recurring compliance tasks visible, assigned, and on schedule. Use this template to centralize recurring obligations, assign ownership, plan preparation time, and create a repeatable compliance rhythm.",
+        "dek": "Keep recurring compliance tasks visible, assigned, and on schedule. Use this template to centralize recurring obligations, assign ownership, plan preparation time, and create a repeatable compliance rhythm.",
+        "read_time": "3 min read",
+        "date": "2026-09-07"
+      }
+    },
+    {
+      "slug": "future-of-agencies-cebu-summit-2026",
+      "status": "published",
+      "pillar": "connect",
+      "category": "Summit",
+      "title": "Future of Agencies - Cebu Summit",
+      "excerpt": "Join founders and operators at Future of Agencies Cebu Summit 2026 on October 2 to 3 at bai Hotel Cebu. Discover how AI first agencies scale operations, automate client workflows, and command authority globally.",
+      "image": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6ab4eb05b433085d2abf0e6f.jpg",
+      "image_alt": "Future of Agencies - Cebu Summit",
+      "href": "/post/future-of-agencies-cebu-summit-2026",
+      "redirect": "https://cebusummit.com",
+      "date": "2026-09-24"
+    },
+    {
+      "slug": "linkedin-b2b-growth-accelerator",
+      "status": "published",
+      "pillar": "connect",
+      "category": "Program",
+      "title": "AI + LinkedIn B2B Growth Accelerator",
+      "excerpt": "Turn your LinkedIn into a working B2B growth engine. Join Faith Works PH and CAP Hernandez starting September 30, 2026 to build authority, prospecting workflows, and pipeline systems.",
+      "image": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6ab3ba8d89b8b9422b95bd5f.jpg",
+      "image_alt": "AI + LinkedIn B2B Growth Accelerator",
+      "href": "/post/linkedin-b2b-growth-accelerator",
+      "redirect": "https://faithph.ai/ai--linkedin-b2b-growth-system",
+      "date": "2026-09-16"
+    },
+    {
+      "slug": "ai-for-business-workshop",
+      "status": "published",
+      "pillar": "connect",
+      "category": "Workshop",
+      "title": "AI for Business: Hands-On Workshop",
+      "excerpt": "Join our full-day, hands-on AI for Business workshop on September 25, 2026 at RK Bistro PH, Pampanga. Learn practical workflows for marketing, sales, and operations without writing any code.",
+      "image": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6ab383bb8bf21de2ae35f895.jpg",
+      "image_alt": "AI for Business: Hands-On Workshop",
+      "href": "/post/ai-for-business-workshop",
+      "redirect": "https://faithph.ai/faithworks-aiforbusiness-registration",
+      "date": "2026-09-16"
+    },
+    {
+      "slug": "from-operator-to-orchestrator-batch-2",
+      "status": "published",
+      "pillar": "connect",
+      "category": "Workshop",
+      "title": "From Operator to Orchestrator: Build AI Systems That Work For You",
+      "excerpt": "This is not another two-day lecture where you take notes and return to the same manual bottlenecks on Monday. Within your first two hours, you build a live, operational system tailored to your exact business challenge.",
+      "image": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6a97a560c7069f4fc7ad5d92.jpg",
+      "image_alt": "From Operator to Orchestrator: Build AI Systems That Work For You",
+      "href": "/post/from-operator-to-orchestrator-batch-2",
+      "redirect": "https://ayalavirtualassistance.site/ai-workshop/",
+      "date": "2026-09-07"
+    },
+    {
+      "slug": "elevate-business-leadership-summit-2026",
+      "status": "published",
+      "pillar": "connect",
+      "category": "Summit",
+      "title": "ELEVATE Business Leadership Summit 2026",
+      "excerpt": "Join founders and executives at ELEVATE Business Leadership Summit 2026 at Novel Hotel Manila. Discover high-level strategies to lead with presence, scale with AI, and connect with top business leaders.",
+      "image": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/UAA13luwQZmtw8ObS1Su/media/6ab3925cbbc772b582d2964e.jpg",
+      "image_alt": "ELEVATE Business Leadership Summit 2026",
+      "href": "/post/elevate-business-leadership-summit-2026",
+      "redirect": "https://api.faithph.ai/preview/Oc9J6TvnZMhPyanALUdg?fbclid=IwY2xjawSsB9xleHRuA2FlbQIxMABicmlkETF2UEtCWmdVVGp6QmVSazV1c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgOO-9SkXSR0uFQc59FMrwuFvHKsSfLShWP0qqrUruCxRDHUD_D0gU7_iepv_aem_0McouDxwikQNbGDmDpnV3Q",
+      "date": "2026-08-31"
+    }
+  ]
+}

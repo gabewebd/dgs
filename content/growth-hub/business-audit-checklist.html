@@ -1,0 +1,897 @@
+<style>
+  .dgs-blog-render {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: #0b1f35 !important;
+    line-height: 1.7 !important;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
+
+  .dgs-blog-lead {
+    font-size: 19px !important;
+    color: #0b1f35 !important;
+    line-height: 1.6 !important;
+    margin: 0 0 20px 0 !important;
+    font-weight: 500 !important;
+  }
+
+  .dgs-blog-render h1,
+  .dgs-blog-render h2 {
+    font-family: 'Sora', sans-serif !important;
+    color: #0b1f35 !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.025em !important;
+    margin-top: 52px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .dgs-blog-render h1 {
+    font-size: clamp(34px, 4.5vw, 48px) !important;
+    margin-top: 8px !important;
+  }
+
+  .dgs-blog-render h2 {
+    font-size: clamp(28px, 3.5vw, 38px) !important;
+  }
+
+  .dgs-blog-render h3 {
+    font-family: 'Sora', sans-serif !important;
+    color: #0b1f35 !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.015em !important;
+    margin-top: 36px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .dgs-blog-render p {
+    font-size: 17px !important;
+    color: #0b1f35 !important;
+    margin-bottom: 24px !important;
+    line-height: 1.7 !important;
+  }
+
+  .dgs-blog-render a {
+    color: #0b1f35 !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+    text-decoration-color: #00c49f !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 3px !important;
+  }
+
+  .dgs-blog-render a:hover {
+    color: #00a385 !important;
+  }
+
+  /* Inline List Item Stacks */
+  .dgs-signs-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 16px 0 36px 0 !important;
+  }
+
+  .dgs-signs-list li {
+    font-size: 16.5px !important;
+    color: #0b1f35 !important;
+    line-height: 1.65 !important;
+    margin-bottom: 16px !important;
+    padding-left: 0 !important;
+  }
+
+  .dgs-signs-list li strong {
+    color: #0b1f35 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Plain Unstyled List */
+  .dgs-plain-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 16px 0 32px 0 !important;
+  }
+
+  .dgs-plain-list li {
+    font-size: 16.5px !important;
+    color: #0b1f35 !important;
+    line-height: 1.65 !important;
+    margin-bottom: 14px !important;
+    padding-left: 12px !important;
+  }
+
+  .dgs-plain-list li strong {
+    color: #0b1f35 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Dark Callout (DGS Perspective) */
+  .dgs-card-dark {
+    background-color: #071f33 !important;
+    border-radius: 8px !important;
+    padding: 36px 40px !important;
+    margin: 36px 0 44px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border-left: 4px solid #00c49f !important;
+  }
+
+  .dgs-card-eyebrow {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: #00c49f !important;
+    margin-bottom: 14px !important;
+    display: block !important;
+  }
+
+  .dgs-card-dark p {
+    color: #ffffff !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
+  }
+
+  /* Left-bordered Pull Quote */
+  .dgs-pullquote {
+    border-left: 4px solid #cbd5e1 !important;
+    padding: 6px 0 6px 20px !important;
+    margin: 36px 0 !important;
+  }
+
+  .dgs-pullquote p {
+    font-family: 'Sora', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #0b1f35 !important;
+    letter-spacing: -0.015em !important;
+    margin: 0 !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Light Takeaway Card */
+  .dgs-card-light {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 32px 36px !important;
+    margin: 36px 0 !important;
+  }
+
+  .dgs-card-light p {
+    font-size: 16px !important;
+    color: #0b1f35 !important;
+    line-height: 1.65 !important;
+    margin: 0 !important;
+  }
+
+  .dgs-card-light p + p {
+    margin-top: 14px !important;
+  }
+
+  /* Comparison Table
+     GHL's blog theme styles every table in a post (table-layout: fixed,
+     a grey border on every cell, its own margins). These rules beat it. */
+  .dgs-blog-render .dgs-table-wrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    margin: 32px 0 40px 0 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    background-color: #ffffff !important;
+  }
+
+  .dgs-blog-render table.dgs-table {
+    width: 100% !important;
+    min-width: 640px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    table-layout: auto !important;
+    overflow: visible !important;
+    text-align: left !important;
+    font-size: 15px !important;
+  }
+
+  .dgs-blog-render .dgs-table th,
+  .dgs-blog-render .dgs-table td {
+    border: 0 !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    text-align: left !important;
+    vertical-align: top !important;
+  }
+
+  .dgs-blog-render .dgs-table th {
+    background-color: #0b1f35 !important;
+    color: #ffffff !important;
+    font-family: 'Sora', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    padding: 16px 18px !important;
+  }
+
+  .dgs-blog-render .dgs-table th:last-child {
+    box-shadow: inset 0 -3px 0 #00c49f !important;
+  }
+
+  .dgs-blog-render .dgs-table td {
+    padding: 16px 18px !important;
+    border-top: 1px solid #e2e8f0 !important;
+    background-color: #ffffff !important;
+    color: #0b1f35 !important;
+    line-height: 1.55 !important;
+  }
+
+  .dgs-blog-render .dgs-table tbody tr:nth-child(even) td {
+    background-color: #f8fafc !important;
+  }
+
+  .dgs-blog-render .dgs-table th:first-child,
+  .dgs-blog-render .dgs-table td:first-child {
+    width: 22% !important;
+  }
+
+  .dgs-blog-render .dgs-table td:last-child {
+    color: #0b1f35 !important;
+  }
+
+  .dgs-blog-render .dgs-table td strong {
+    color: #0b1f35 !important;
+    font-weight: 700 !important;
+  }
+
+  @media (max-width: 640px) {
+    .dgs-card-dark { padding: 28px 24px !important; }
+    .dgs-card-light { padding: 26px 22px !important; }
+
+    /* Phones: each row becomes its own card, labelled from data-label */
+    .dgs-blog-render .dgs-table-wrap {
+      overflow: visible !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background-color: transparent !important;
+    }
+
+    .dgs-blog-render table.dgs-table,
+    .dgs-blog-render .dgs-table tbody,
+    .dgs-blog-render .dgs-table tr,
+    .dgs-blog-render .dgs-table td {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+
+    .dgs-blog-render .dgs-table thead {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      clip: rect(0 0 0 0) !important;
+      white-space: nowrap !important;
+    }
+
+    .dgs-blog-render .dgs-table tr {
+      margin: 0 0 14px 0 !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+      background-color: #ffffff !important;
+    }
+
+    .dgs-blog-render .dgs-table td,
+    .dgs-blog-render .dgs-table tbody tr:nth-child(even) td {
+      padding: 12px 16px !important;
+      background-color: #ffffff !important;
+      font-size: 15px !important;
+    }
+
+    .dgs-blog-render .dgs-table td:first-child,
+    .dgs-blog-render .dgs-table tbody tr:nth-child(even) td:first-child {
+      width: 100% !important;
+      border-top: 0 !important;
+      background-color: #0b1f35 !important;
+      padding: 14px 16px !important;
+    }
+
+    .dgs-blog-render .dgs-table td:first-child strong {
+      color: #ffffff !important;
+      font-family: 'Sora', sans-serif !important;
+      font-size: 16px !important;
+    }
+
+    .dgs-blog-render .dgs-table td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .dgs-blog-render .dgs-table td:last-child[data-label]::before {
+      color: #00a385;
+    }
+  }
+
+  /* Checklist with empty tick boxes
+     GHL's BlogSingle ul rule beats class rules, so everything is !important. */
+  .dgs-blog-render .dgs-checklist {
+    list-style: none !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 16px 0 32px 0 !important;
+  }
+
+  .dgs-blog-render .dgs-checklist li {
+    position: relative !important;
+    list-style: none !important;
+    padding-left: 36px !important;
+    font-size: 16.5px !important;
+    color: #0b1f35 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .dgs-blog-render .dgs-checklist li::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 3px !important;
+    width: 19px !important;
+    height: 19px !important;
+    border: 2px solid #0b1f35 !important;
+    border-radius: 4px !important;
+    background-color: #ffffff !important;
+    box-sizing: border-box !important;
+  }
+
+  .dgs-blog-render .dgs-checklist li strong {
+    color: #0b1f35 !important;
+    font-weight: 700 !important;
+  }
+
+  .dgs-checklist-group {
+    font-family: 'Sora', sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: #0b1f35 !important;
+    margin: 28px 0 10px 0 !important;
+    display: block !important;
+  }
+
+  /* Fill-in template block */
+  .dgs-blog-render .dgs-template {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 4px solid #00c49f !important;
+    border-radius: 8px !important;
+    padding: 28px 32px 12px !important;
+    margin: 32px 0 40px 0 !important;
+  }
+
+  .dgs-template-title {
+    display: block !important;
+    font-family: 'Sora', sans-serif !important;
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    color: #0b1f35 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.3 !important;
+    margin: 0 0 6px 0 !important;
+  }
+
+  .dgs-template-note {
+    display: block !important;
+    font-size: 15px !important;
+    color: #64748b !important;
+    line-height: 1.55 !important;
+    margin: 0 0 18px 0 !important;
+  }
+
+  .dgs-template-field {
+    border-top: 1px solid #e2e8f0 !important;
+    padding: 14px 0 !important;
+  }
+
+  .dgs-field-label {
+    display: block !important;
+    font-family: 'Sora', sans-serif !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    color: #0b1f35 !important;
+    line-height: 1.4 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .dgs-field-hint {
+    display: block !important;
+    font-size: 15.5px !important;
+    color: #0b1f35 !important;
+    line-height: 1.6 !important;
+  }
+
+  @media (max-width: 640px) {
+    .dgs-blog-render .dgs-template { padding: 24px 20px 8px !important; }
+  }
+  /* More room between main.js's "On this page" sidebar (.dgs-ga-toc) and the
+     article. styles.css sets the grid gap to 3rem on every post; this post only. */
+  @media (min-width: 960px) {
+    :has(> .dgs-ga-toc + .dgs-blog-render) {
+      column-gap: 6rem !important;
+    }
+  }
+
+  /* Download card (PDF kit) */
+  .dgs-blog-render .dgs-download {
+    background-color: #f0f4f8 !important;
+    border: 1px solid #d5dee8 !important;
+    border-left: 4px solid #00c49f !important;
+    border-radius: 8px !important;
+    padding: 26px 30px 28px !important;
+    margin: 32px 0 40px 0 !important;
+  }
+
+  .dgs-download-title {
+    display: block !important;
+    font-family: 'Sora', sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: #0b1f35 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.3 !important;
+    margin: 0 0 8px 0 !important;
+  }
+
+  .dgs-download-note {
+    display: block !important;
+    font-size: 15.5px !important;
+    color: #334155 !important;
+    line-height: 1.6 !important;
+    margin: 0 0 20px 0 !important;
+  }
+
+  .dgs-blog-render a.dgs-download-btn {
+    display: inline-block !important;
+    background-color: #0b1f35 !important;
+    color: #ffffff !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    padding: 15px 24px !important;
+    border-radius: 6px !important;
+    transition: background-color 0.2s ease !important;
+  }
+
+  .dgs-blog-render a.dgs-download-btn:hover {
+    background-color: #00a385 !important;
+    color: #ffffff !important;
+  }
+
+  /* GET THE PLAN: same CTA card as the SOP Template Pack post
+     (.dgs-pb-cta-*), holding the same live GHL resource-request form.
+     !important where .dgs-blog-render p/h2 also set the property. */
+  .dgs-pb-cta-card {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    margin: 56px auto 0;
+    background: #0A1F33;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 50px rgba(10, 31, 51, 0.35);
+    padding: clamp(28px, 4vw, 44px);
+    scroll-margin-top: 110px;
+  }
+
+  /* Teal glow in the top-right corner. It covers the whole card and the
+     gradient has a fixed size, so it always fades out fully before any
+     edge (a clipped box left a hard line on tall mobile cards). */
+  .dgs-pb-cta-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(460px 380px at 100% 0%, rgba(0, 179, 159, 0.24) 0%, rgba(0, 179, 159, 0.08) 45%, rgba(0, 179, 159, 0) 75%);
+    pointer-events: none;
+  }
+
+  /* Text left, form right on desktop (same as the Growth Hub resource
+     pages); wraps to one column when the card is narrower than ~620px. */
+  .dgs-pb-cta-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(28px, 4vw, 48px);
+  }
+
+  .dgs-pb-cta-text {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .dgs-pb-cta-formcol {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .dgs-pb-cta-card .dgs-pb-cta-eyebrow {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Sora', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: #00B39F !important;
+    margin-bottom: 14px !important;
+  }
+
+  .dgs-pb-cta-card .dgs-pb-cta-text h2 {
+    font-family: 'Sora', sans-serif !important;
+    font-size: clamp(26px, 3vw, 34px) !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    color: #ffffff !important;
+    margin: 0 0 14px 0 !important;
+  }
+
+  .dgs-pb-cta-card .dgs-pb-cta-sub {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    margin: 0 0 24px 0 !important;
+  }
+
+  .dgs-pb-cta-card .dgs-pb-cta-meta {
+    font-size: 14.5px !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .dgs-pb-cta-form {
+    width: 100%;
+  }
+
+  /* The form paints its own white panel with rounded corners
+     (docs/ghl-forms/dgs-resource-request.css); the iframe itself stays
+     transparent so the navy card shows around those corners. */
+  .dgs-pb-cta-form iframe {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    display: block;
+    color-scheme: normal;
+  }
+
+  @media (max-width: 640px) {
+    .dgs-pb-cta-card { padding: 28px 22px; }
+    .dgs-blog-render .dgs-download { padding: 22px 20px 24px !important; }
+    .dgs-blog-render a.dgs-download-btn { display: block !important; text-align: center !important; }
+  }
+</style>
+
+<div class="dgs-blog-render">
+  <p>This <strong>business audit checklist</strong> shows you where that happens: 48 checks across the eight systems every growing company runs on, a simple way to score them, a way to price what is leaking, and a 30-day plan to fix the right thing first. It takes about an hour.</p>
+
+  <div class="dgs-download">
+    <span class="dgs-download-title">Get the free Business Audit Kit (PDF)</span>
+    <span class="dgs-download-note">Ten A4 pages you can type into or print: the 48-point checklist with automatic scoring, a leak cost calculator, and a 30-day fix plan.</span>
+    <a class="dgs-download-btn" href="#get-the-kit">Get the free kit</a>
+  </div>
+
+  <h2>What is a business audit?</h2>
+
+  <p>A <strong>business audit</strong> is a structured review of how a company actually runs: how leads become clients, how work is delivered, how cash is collected, and who owns what. It is not a financial audit. Your accounts can be perfect while your sales process depends entirely on one person's memory.</p>
+
+  <h2>Signs your business needs an audit now</h2>
+
+  <ul class="dgs-signs-list">
+    <li><strong>Revenue grows, but profit does not.</strong> Every new client adds more work than margin.</li>
+    <li><strong>The founder is the bottleneck.</strong> Proposals, approvals, and escalations all wait for one person. The <a href="https://digitalgrowthscale.com/post/founder-dependency-test">Founder Dependency Test</a> goes deeper on this one.</li>
+    <li><strong>Leads go cold before anyone replies.</strong> Enquiries arrive through five channels, and nobody tracks them in one place.</li>
+    <li><strong>Nobody can answer "how did last month go?" quickly.</strong> The numbers exist, but pulling them takes days.</li>
+    <li><strong>You bought tools that nobody fully uses.</strong> Data still moves by copy and paste.</li>
+  </ul>
+
+  <h2>How the scoring works</h2>
+
+  <p>Each of the eight systems has six checks. Score each check:</p>
+
+  <ul class="dgs-signs-list">
+    <li><strong>0, No.</strong> It does not exist, or you do not know.</li>
+    <li><strong>1, Partly.</strong> It depends on one person, or works some weeks and not others.</li>
+    <li><strong>2, Yes.</strong> It runs the same way every time, without the founder or a reminder.</li>
+  </ul>
+
+  <p>That gives each system a score out of 12 and the business a score out of 96. Score a normal Tuesday, not what the process document says. If you are not sure, it is a 0. And do it with one other leader: a big gap between your scores is a finding too.</p>
+
+  <h2>The 48-point business audit checklist</h2>
+
+  <h3>1. Leads and speed to lead</h3>
+
+  <ul class="dgs-checklist">
+    <li>Every enquiry, from every channel, lands in one place, such as a CRM or a shared inbox.</li>
+    <li>New enquiries get a real reply within one business hour.</li>
+    <li>Every open lead has one named owner and a dated next step.</li>
+    <li>Leads that go quiet get an automatic follow-up sequence.</li>
+    <li>You know which channels brought in your last 20 clients.</li>
+    <li>You can see this month's leads and enquiry-to-meeting rate without asking anyone.</li>
+  </ul>
+
+  <p><strong>If you scored low:</strong> route every channel into one place and give new enquiries an owner and an alert. See the <a href="https://digitalgrowthscale.com/post/speed-to-lead-playbook">Speed-to-Lead Playbook</a>.</p>
+
+  <h3>2. Sales and pipeline</h3>
+
+  <ul class="dgs-checklist">
+    <li>Your pipeline has defined stages, and everyone uses the same ones.</li>
+    <li>Every open deal has a next action and a date in the CRM.</li>
+    <li>Proposals are built from a template in under an hour.</li>
+    <li>You know last quarter's win rate and average deal size.</li>
+    <li>Someone other than the founder can run a sales call and close.</li>
+    <li>Lost deals get a reason, and you review those reasons every month.</li>
+  </ul>
+
+  <p><strong>If you scored low:</strong> agree on five or six pipeline stages, then build one proposal template.</p>
+
+  <h3>3. Client delivery and onboarding</h3>
+
+  <ul class="dgs-checklist">
+    <li>The handoff from sales to delivery happens in a system, not in a chat thread.</li>
+    <li>New clients go through the same onboarding checklist every time.</li>
+    <li>In week one, clients know who their contact is and what happens next.</li>
+    <li>Milestones are tracked against dates, so slips show up early.</li>
+    <li>You ask every client for feedback at least once per engagement.</li>
+    <li>Renewals and next offers are scheduled before the contract ends.</li>
+  </ul>
+
+  <p><strong>If you scored low:</strong> start with the sales-to-delivery handoff. Our guide to <a href="https://digitalgrowthscale.com/post/handoff-gap-ai-revenue-leaks">the handoff gap</a> shows how to close it.</p>
+
+  <h3>4. Operations and SOPs</h3>
+
+  <ul class="dgs-checklist">
+    <li>Your ten most repeated tasks are written down as SOPs.</li>
+    <li>SOPs live in one shared place and were updated in the last six months.</li>
+    <li>A new hire can do the core tasks of their role within two weeks.</li>
+    <li>Work passes between people on a clear trigger, such as a status change, a form, or a task.</li>
+    <li>Recurring tasks and deadlines run from a shared calendar or system.</li>
+    <li>Nobody types the same data into two different tools.</li>
+  </ul>
+
+  <p><strong>If you scored low:</strong> write SOPs for your ten most repeated tasks first. The <a href="https://digitalgrowthscale.com/post/sop-template-pack">SOP Template Pack</a> gives you a format.</p>
+
+  <h3>5. Finance and cash</h3>
+
+  <ul class="dgs-checklist">
+    <li>Invoices go out on the day the work or milestone is done.</li>
+    <li>Overdue invoices get automatic reminders, and one person owns collections.</li>
+    <li>You know today's cash position and how many months of runway you have.</li>
+    <li>You know your gross margin by service, product, or client.</li>
+    <li>The books are closed within ten working days of month end.</li>
+    <li>Spending has approval limits, so routine purchases do not wait for the founder.</li>
+  </ul>
+
+  <p><strong>If you scored low:</strong> trigger invoices from the milestone and automate the reminders. It is the fastest cash you will find.</p>
+
+  <h3>6. People and roles</h3>
+
+  <ul class="dgs-checklist">
+    <li>Every role has written outcomes, not only a list of tasks.</li>
+    <li>Every key process has exactly one named owner.</li>
+    <li>The business can run for two weeks without the founder.</li>
+    <li>Decisions below an agreed value are made without the founder.</li>
+    <li>Managers hold one-to-ones with their people on a set rhythm.</li>
+    <li>Hiring follows a repeatable process, with the same structured interview for every candidate.</li>
+  </ul>
+
+  <p><strong>If you scored low:</strong> pick one process the founder still owns and hand it over, with a written process and a named owner.</p>
+
+  <h3>7. Data and reporting</h3>
+
+  <ul class="dgs-checklist">
+    <li>You have a weekly scorecard of 5 to 15 numbers.</li>
+    <li>Each number on it has an owner and a target.</li>
+    <li>Most numbers update from your tools, not by hand into a spreadsheet.</li>
+    <li>Leaders review the scorecard together every week.</li>
+    <li>Client and contact data has one source of truth.</li>
+    <li>You can answer "how did last month go?" with numbers in under five minutes.</li>
+  </ul>
+
+  <p><strong>If you scored low:</strong> choose eight to ten numbers and give each an owner. The <a href="https://digitalgrowthscale.com/post/one-page-operating-plan-2027">2027 One-Page Operating Plan</a> includes a scorecard template.</p>
+
+  <h3>8. Tech, automation, and AI</h3>
+
+  <ul class="dgs-checklist">
+    <li>You have a list of every tool you pay for, with an owner and a monthly cost.</li>
+    <li>Your core tools are connected, so CRM, accounting, and project data flow between them.</li>
+    <li>At least three repetitive workflows run automatically.</li>
+    <li>You have a written AI use policy that says what data can go into AI tools.</li>
+    <li>Your team has had practical training on the AI tools they use.</li>
+    <li>Access to every tool is removed on the day someone leaves.</li>
+  </ul>
+
+  <p><strong>If you scored low:</strong> list what you pay for, connect the core three, and write simple AI rules. The <a href="https://digitalgrowthscale.com/post/ai-readiness-checklist">AI Readiness Checklist</a> covers the next steps.</p>
+
+  <h2>How to read your audit score</h2>
+
+  <p>Look at the shape before the total. For each system, <strong>0 to 5 is leaking</strong>, <strong>6 to 9 is patchy</strong>, and <strong>10 to 12 is solid</strong>. Your total puts you in one of three bands:</p>
+
+  <div class="dgs-table-wrap">
+    <table class="dgs-table">
+      <thead>
+        <tr>
+          <th>Total score</th>
+          <th>Band</th>
+          <th>What to do next</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0 to 39</strong></td>
+          <td data-label="Band">Running on memory</td>
+          <td data-label="What to do next">Fix the leaking systems before you add more leads or people.</td>
+        </tr>
+        <tr>
+          <td><strong>40 to 69</strong></td>
+          <td data-label="Band">Systems in patches</td>
+          <td data-label="What to do next">Two or three targeted fixes in the lowest systems usually move the whole score.</td>
+        </tr>
+        <tr>
+          <td><strong>70 to 96</strong></td>
+          <td data-label="Band">Systems-led</td>
+          <td data-label="What to do next">Your next gains come from automation, better data, and AI used on purpose.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Put a price on your leaks</h2>
+
+  <p>A score gets filed away. A number in your own currency gets fixed. Price two kinds of leak:</p>
+
+  <ul class="dgs-signs-list">
+    <li><strong>Time leaks:</strong> hours lost per week × people affected × cost per hour × 48 weeks.</li>
+    <li><strong>Revenue leaks:</strong> enquiries lost per month × win rate × average sale × 12 months.</li>
+  </ul>
+
+  <p>For example, three people spending four hours a week re-typing orders at ₱400 an hour is <strong>₱230,400 a year</strong>. Rough numbers are fine. You are looking for which leak costs the most. The PDF kit does the sums for you.</p>
+
+  <h2>Turn the audit into a 30-day fix plan</h2>
+
+  <p>Sort every leak by impact and effort. Fix the high-impact, low-effort ones now, plan the bigger ones for the quarter, and drop the rest on purpose. Then pick three fixes, no more, and give each one:</p>
+
+  <ul class="dgs-signs-list">
+    <li><strong>One owner,</strong> a name, not a team.</li>
+    <li><strong>A first step this week</strong> that takes under two hours.</li>
+    <li><strong>A clear picture of done</strong> and a due date inside 30 days.</li>
+  </ul>
+
+  <p>Review the three fixes for five minutes in every weekly leadership meeting. Then run the full audit again every quarter, and after any big change such as a new CRM or a jump in headcount.</p>
+
+  <h2>Common business audit mistakes</h2>
+
+  <ul class="dgs-signs-list">
+    <li><strong>Scoring the process document instead of reality.</strong> The SOP says leads get a reply in an hour. The inbox says otherwise. Score the inbox.</li>
+    <li><strong>Fixing everything at once.</strong> Ten fixes in parallel means none finish. Three, then the next three.</li>
+    <li><strong>Buying a tool to fix a process problem.</strong> If the process is unclear, a new tool only makes the confusion faster.</li>
+  </ul>
+
+  <h2>Where Digital GrowthScale fits in</h2>
+
+  <p>A self-audit tells you where it hurts. If you want a second pair of eyes on your score, book a free <a href="https://digitalgrowthscale.com/solutions/growth-systems-audit">Growth Systems Audit</a>. In 45 minutes we walk through your results, map where work and revenue leak, and tell you what to fix first. Your custom growth roadmap arrives within 24 hours.</p>
+
+  <h2>Frequently asked questions</h2>
+
+  <h3>What is a business audit checklist?</h3>
+
+  <p>A business audit checklist is a list of yes-or-no checks that shows how well a company's core systems work, from lead handling and sales to finance, people, reporting, and technology. Scoring each check shows where the business depends on people remembering instead of on a reliable process.</p>
+
+  <h3>How is a business audit different from a financial audit?</h3>
+
+  <p>A financial audit checks whether your accounts are accurate. A business audit checks whether the business runs well: how work flows, who owns it, and where time, money, and clients leak.</p>
+
+  <h3>How long does a business audit take?</h3>
+
+  <p>With this checklist, about an hour: 40 minutes to score the 48 checks, 10 minutes to price the biggest leaks, and 10 minutes to choose three fixes.</p>
+
+  <h3>What is a good business audit score?</h3>
+
+  <p>On this checklist, 70 or more out of 96 is systems-led, 40 to 69 means systems in patches, and under 40 means the business is running on memory. Look first at any system scoring 5 or less out of 12.</p>
+
+  <h3>Is the Business Audit Kit free?</h3>
+
+  <p>Yes. Use the checklist on this page, or request the free PDF kit with the form below. It adds up your scores for you and includes a leak cost calculator and a 30-day fix plan.</p>
+
+  <!-- GET THE KIT: same live GHL form widget as the other Growth Hub resources
+       (SOP Template Pack, 2027 One-Page Operating Plan). Identical src / data-form-id,
+       only requested_resource changes, so a submission creates the same lead record
+       and fires the same automation. The automation needs a branch for
+       requested_resource = Business Audit Kit that emails the PDF (upload
+       assets/downloads/business-audit-kit.pdf to GHL media first). -->
+  <div class="dgs-pb-cta-card" id="get-the-kit">
+    <div class="dgs-pb-cta-inner">
+      <div class="dgs-pb-cta-text">
+        <span class="dgs-pb-cta-eyebrow">Free Audit Kit</span>
+        <h2>Get the Business Audit Kit</h2>
+        <p class="dgs-pb-cta-sub">Enter your details and we'll send the kit straight to your inbox.</p>
+        <p class="dgs-pb-cta-meta">10 Pages + Automatic Scoring<br>Fillable &amp; Print-Ready (A4)</p>
+      </div>
+      <div class="dgs-pb-cta-formcol">
+        <div class="dgs-pb-cta-form">
+          <iframe src="https://api.faithph.ai/widget/form/Qiz26QRdUccuRKhh1gft?requested_resource=Business%20Audit%20Kit" id="inline-dgsBusinessAuditKit" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Resource Request - Business Audit Kit" data-height="400" data-layout-iframe-id="inline-dgsBusinessAuditKit" data-form-id="Qiz26QRdUccuRKhh1gft" title="Resource Request - Business Audit Kit"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a business audit checklist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A business audit checklist is a list of yes-or-no checks that shows how well a company's core systems work, from lead handling and sales to finance, people, reporting, and technology. Scoring each check shows where the business depends on people remembering instead of on a reliable process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a business audit different from a financial audit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A financial audit checks whether your accounts are accurate. A business audit checks whether the business runs well: how work flows, who owns it, and where time, money, and clients leak."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a business audit take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With this checklist, about an hour: 40 minutes to score the 48 checks, 10 minutes to price the biggest leaks, and 10 minutes to choose three fixes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good business audit score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On this checklist, 70 or more out of 96 is systems-led, 40 to 69 means systems in patches, and under 40 means the business is running on memory. Look first at any system scoring 5 or less out of 12."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Business Audit Kit free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Use the checklist on this page, or request the free PDF kit with the form below. It adds up your scores for you and includes a leak cost calculator and a 30-day fix plan."
+      }
+    }
+  ]
+}
+</script><script src="https://api.faithph.ai/js/form_embed.js"></script>

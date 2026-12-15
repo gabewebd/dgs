@@ -9,6 +9,7 @@
 !/assets
 !/images
 !/favicon_io
+!/data
 !/vercel.json
 
 # Belt and braces: never ship HTML, even inside the folders above.
