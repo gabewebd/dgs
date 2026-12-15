@@ -11,6 +11,8 @@ each item into one full HTML file, and you paste that file into its own GHL page
 | `html-templates/growth-hub/<slug>.html` | **Paste file** for each article / event redirect. |
 | `html-templates/growth-hub/_preview/` | The same pages with local css/js. They open straight from disk. |
 | `html-templates/growth-hub/GHL-SETTINGS.md` | The path and SEO fields to type into each GHL page. |
+| `ghl-upload/growth-hub/<slug>/` | **Ready-to-copy folder** for each published article and resource (like Faith Works' `ghl-upload`): `page.html` to paste, `settings.txt` with the path, SEO title, description and social image (the cover link, already on GHL) in the order you fill them. Rebuilt every time. |
+| `ghl-upload/growth-hub/<slug>/` | **Ready-to-copy folder** for each published article and resource (like Faith Works' `ghl-upload`): `page.html` to paste, `settings.txt` with the path, SEO title, description and social image (the cover link, already on GHL) in the order you fill them. Rebuilt every time. |
 
 The hub's Insights & Resources list (articles and resources together, newest first, with a search box,
 All / Articles / Resources tabs and page numbers) and every article's Keep reading cards come
