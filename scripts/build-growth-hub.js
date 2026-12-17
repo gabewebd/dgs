@@ -41,6 +41,8 @@ const OUT = path.join(ROOT, 'html-templates', 'growth-hub');
 const PREVIEW = path.join(OUT, '_preview');
 const UPLOAD = path.join(ROOT, 'ghl-upload', 'growth-hub'); // one folder per published article / resource
 const HUB_FILES = [
+  'index.html', // homepage Growth Hub rail (data-dgs-gh="home")
+  'html-templates/index.html',
   'growth-hub.html',
   'html-templates/growth-hub.html',
   'docs/ghl-pages/growth-hub/block-3-hero-learn.html',
