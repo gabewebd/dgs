@@ -1656,6 +1656,7 @@
               gallery); pw, ph are the photo's real pixel size, used by
               the album to keep each photo's own proportions.
        cat    the album collection key (see DGS_ALBUM_COLLECTIONS).
+       pos    optional crop focus (CSS object-position) for tiles that crop.
        title  the caption, exactly as published in the events gallery.
        alt    what the photo shows, for screen readers.
 
@@ -1664,6 +1665,10 @@
      list; nothing else needs editing.
      ════════════════════════════════════════════════════════════ */
   var DGS_PHOTO_LIBRARY = [
+    { slug: 'aict-innovation-partnering-seoul', src: 'https://dgs-omega.vercel.app/images/album/aict-innovation-partnering-seoul.webp', w: 1000, h: 750, pw: 1080, ph: 1080, cat: 'summits', year: 2026,
+      title: 'AICT Innovation Partnering: Connect to Next', alt: 'Standing beside the AICT Innovation Partnering: Connect to Next banner at the Global Startup Center in Seoul' },
+    { slug: 'microsoft-ignite-2026-recap', src: 'https://dgs-omega.vercel.app/images/album/microsoft-ignite-2026-recap.webp', w: 1000, h: 750, pw: 1080, ph: 1080, pos: '50% 38%', cat: 'summits', year: 2026,
+      title: 'Microsoft Ignite 2026 Recap', alt: 'Standing beside the Microsoft Ignite 2026 Recap screen at Microsoft Korea, overlooking Seoul' },
     { slug: 'business-show-australia-2026', src: 'https://files.leadconnectorhq.com/file/6b0ecf8d927691569cf48a41/business-show-australia.png', w: 1000, h: 750, pw: 1440, ph: 1800, cat: 'summits', year: 2026,
       title: 'Business Show Australia 2026', alt: 'Attendees at the entrance to Business Show Australia 2026' },
     { slug: 'start-up-summit', src: 'https://files.leadconnectorhq.com/file/6b0ed12f3abd65885587aeb1/start-up-summit-1.png', w: 1000, h: 750, pw: 1257, ph: 705, cat: 'stage', year: 2026,
@@ -1745,7 +1750,7 @@
     { key: 'stage', cover: 'angeles-city-library', title: 'On Stage', layout: 'film',
       blurb: 'Talks, panels and recognitions, from a packed auditorium in Angeles City to Business Show Asia in Singapore. Mostly about AI, and how to lead through it.' },
     { key: 'summits', cover: 'ai-business-summit-cebu', title: 'Summits &amp; Expos', layout: 'mosaic-reverse',
-      blurb: 'Expo halls, chamber meetings, community milestones and summit ballrooms, from Manila and Cebu all the way to Australia.' },
+      blurb: 'Expo halls, chamber meetings, community milestones and summit ballrooms, from Manila and Cebu all the way to Seoul and Australia.' },
     { key: 'culture', cover: 'costume-party', title: 'Culture &amp; Community', layout: 'frames',
       blurb: 'Costume parties, creative shoots and nights of outreach. The people behind the work, and the moments that never make it into a proposal.' }
   ];
@@ -2765,6 +2770,7 @@
           '<button type="button" class="dgs-ph__btn" aria-label="View photo: ' + textOf(p.title).replace(/"/g, '&quot;') + '">' +
             '<span class="dgs-ph__media">' +
               '<img class="dgs-no-fade" src="' + thumb(p) + '" srcset="' + srcset(p) + '" sizes="' + sizes + '" ' +
+                (p.pos ? 'style="object-position:' + p.pos + '" ' : '') +
                 'width="' + fitWidth(p, 960) + '" height="' + Math.round(fitWidth(p, 960) * p.ph / p.pw) + '" ' +
                 'alt="' + p.alt.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async" draggable="false">' +
               '<span class="dgs-ph__tone" aria-hidden="true"></span>' +
