@@ -20,7 +20,15 @@ only these lines changed:
   class script now also adds `dgs-css-growth-article` to `<html>` and `<body>`, so the page is
   styled from first paint. `<main>` gained `data-dgs-js="growth-article"` and `data-dgs-css`.
 - **Block 2:** the section gained `data-dgs-js="growth-article"`, a backup in case GHL drops the `<main>`.
-- **Block 3:** comment text only.
+- **Block 3:** an author + Share row (`.dgs-ga-post-end`, styles.css section 11) now sits
+  under the post, same buttons as the built pages; main.js shares the post's own URL.
+  styles.css lines it, GHL's tags and Back to Top up with the article column (right of
+  "On this page"), measured on the live post; Keep Reading is wrapped in `.dgs-ga--hub`
+  so it gets the built pages' Keep Reading CSS.
+  Keep Reading gained its card grid (`data-dgs-gh="keep-reading"`, empty). main.js
+  fills it with 3 cards from dgs-omega `data/growth-hub.json` (the post's own pillar first) and
+  takes the slug from the `/post/<slug>` URL, so a post never lists itself. Same cards as the
+  built pages in `html-templates/growth-hub/`.
 - **Block 4:** the two dgs-assets `<script>` tags became one dgs-omega `main.js`.
 
 What this brings:

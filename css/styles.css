@@ -11421,6 +11421,105 @@ body:where(.dgs-css-growth-article,.dgs-css-growth-article *) {
   }
 }
 
+/* GHL blog post template (docs/ghl-pages/blog-post block 3): the post's
+   tags, Back to Top and the author + Share row sit in the ARTICLE column,
+   right of "On this page", like the built pages' .dgs-ga--hub .dgs-ga-end.
+   Geometry mirrors #blogPostContent (measured live 2026-12-17): its auto
+   margins size it to its content, TOC 260px + 3rem gap + 860px body, plus
+   its own side padding, so 1280px at most; the body column starts
+   260px + 3rem in from its padding (960px+, where the TOC grid starts).
+   A post with no TOC keeps one centred 860px column. */
+html.dgs-css-growth-article {
+  --dgs-post-pad: 1rem;
+  --dgs-post-toc: 0px;
+  --dgs-post-max: calc(860px + 2 * var(--dgs-post-pad));
+}
+
+@media (min-width: 768px) {
+  html.dgs-css-growth-article { --dgs-post-pad: 2rem; }
+}
+
+@media (min-width: 1024px) {
+  html.dgs-css-growth-article { --dgs-post-pad: 3.5rem; }
+}
+
+@media (min-width: 960px) {
+  html.dgs-css-growth-article:has(.blog-html .dgs-ga-toc) {
+    --dgs-post-toc: calc(260px + 3rem);
+    --dgs-post-max: 1280px;
+  }
+  /* Learn posts (.dgs-blog-render): the built pages' columns, below */
+  html.dgs-css-growth-article:has(.blog-html .dgs-ga-toc + .dgs-blog-render) {
+    --dgs-post-toc: calc(220px + clamp(3.5rem, 7vw, 7.5rem));
+    --dgs-post-max: calc(220px + clamp(3.5rem, 7vw, 7.5rem) + 760px + 2 * var(--dgs-post-pad));
+  }
+}
+
+/* "On this page" + body like the built pages (.dgs-ga--hub, 2026-12-17):
+   220px TOC, the same wide gap, a 760px body. Only for .dgs-blog-render
+   posts; the Implement/Connect template pages keep their own widths. */
+@media (min-width: 960px) {
+  html.dgs-css-growth-article .blog-html-container-single :has(> .dgs-ga-toc + .dgs-blog-render) {
+    grid-template-columns: 220px minmax(0, 760px);
+    gap: clamp(3.5rem, 7vw, 7.5rem);
+  }
+  html.dgs-css-growth-article .blog-html-container-single .dgs-ga-toc { max-width: 220px; }
+}
+
+html.dgs-css-growth-article .blog-html-container-single .dgs-ga-toc + .dgs-blog-render {
+  max-width: 760px !important;
+}
+
+html.dgs-css-growth-article .blog-html-container-single > .blog-tags,
+html.dgs-css-growth-article .blog-html-container-single > .hl-blog-content-back-to-top-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--dgs-post-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: calc(var(--dgs-post-pad) + var(--dgs-post-toc)) !important;
+  padding-right: var(--dgs-post-pad) !important;
+}
+
+/* Full-width white band (<main> is navy behind it); its one grid column is
+   that box minus padding, and the row skips the TOC's width inside it */
+.dgs-ga-post-end:where(.dgs-css-growth-article,.dgs-css-growth-article *) {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--dgs-post-max) - 2 * var(--dgs-post-pad)));
+  justify-content: center;
+  padding: 0 var(--dgs-post-pad) clamp(4rem, 7vw, 6rem);
+  background: var(--bg-white, #ffffff);
+}
+
+.dgs-ga-post-end > .dgs-ga-end:where(.dgs-css-growth-article,.dgs-css-growth-article *) {
+  margin-left: var(--dgs-post-toc);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--ga-hairline, rgba(10, 31, 51, 0.1));
+}
+
+.dgs-ga-post-end .dgs-ga-author:where(.dgs-css-growth-article,.dgs-css-growth-article *) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dgs-ga-post-end .dgs-blog-share:where(.dgs-css-growth-article,.dgs-css-growth-article *) {
+  padding: 0;
+  background: none;
+}
+
+.dgs-ga-post-end .dgs-blog-share-inner:where(.dgs-css-growth-article,.dgs-css-growth-article *) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 /* ---------------------------------------------------------
    12. Previous / Next article (.dgs-blog-prev-next)
    Sits inside .dgs-ga-related-inner, after .dgs-ga-related-head — see
@@ -39268,15 +39367,19 @@ html:has(.dgs-hub-hero) body {
 .dgs-ga--hub .dgs-ga-layout { padding-bottom: clamp(4rem, 7vw, 6rem); }
 
 /* On this page: each heading in its own box (no rail line); the section in
-   view is the navy box. !important where the base list rules use it. */
-.dgs-ga--hub .dgs-ga-toc-label { margin-bottom: .75rem; }
-.dgs-ga--hub .dgs-ga-toc-list {
+   view is the navy box. Also the GHL blog post template's TOC (main.js builds
+   it inside .blog-html-container-single). !important where the base list rules use it. */
+.dgs-ga--hub .dgs-ga-toc-label,
+html.dgs-css-growth-article .blog-html-container-single .dgs-ga-toc-label { margin-bottom: .75rem; }
+.dgs-ga--hub .dgs-ga-toc-list,
+html.dgs-css-growth-article .blog-html-container-single .dgs-ga-toc-list {
   border: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
   gap: .375rem !important;
 }
-.dgs-ga--hub .dgs-ga-toc-list a {
+.dgs-ga--hub .dgs-ga-toc-list a,
+html.dgs-css-growth-article .blog-html-container-single .dgs-ga-toc-list a {
   padding: .6rem .8rem;
   border-radius: var(--radius-lg, 6px);
   background: #F4F7FA;
@@ -39287,19 +39390,22 @@ html:has(.dgs-hub-hero) body {
   line-height: 1.4;
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
-.dgs-ga--hub .dgs-ga-toc-list a:hover {
+.dgs-ga--hub .dgs-ga-toc-list a:hover,
+html.dgs-css-growth-article .blog-html-container-single .dgs-ga-toc-list a:hover {
   background: #EAF0F5;
   border-color: #D7E0E8;
   color: #0A1F33;
   font-weight: 500;
 }
-.dgs-ga--hub .dgs-ga-toc-list a.is-active {
+.dgs-ga--hub .dgs-ga-toc-list a.is-active,
+html.dgs-css-growth-article .blog-html-container-single .dgs-ga-toc-list a.is-active {
   background: #0A1F33;
   border-color: #0A1F33;
   color: #FFFFFF;
   font-weight: 600;
 }
-.dgs-ga--hub .dgs-ga-toc-list a:focus-visible {
+.dgs-ga--hub .dgs-ga-toc-list a:focus-visible,
+html.dgs-css-growth-article .blog-html-container-single .dgs-ga-toc-list a:focus-visible {
   outline: 2px solid #00B39F;
   outline-offset: 2px;
 }

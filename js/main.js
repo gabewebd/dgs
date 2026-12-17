@@ -1871,7 +1871,14 @@
     function apply() {
       if (!data) return;
       document.querySelectorAll('[data-dgs-gh]').forEach(function (el) {
-        var html = DGS_GH.render(el.getAttribute('data-dgs-gh'), data);
+        var name = el.getAttribute('data-dgs-gh');
+        /* The shared GHL blog post template can't name its post: a bare
+           "keep-reading" takes the slug from the /post/<slug> URL */
+        if (name === 'keep-reading') {
+          var m = location.pathname.match(/\/post\/([^\/?#]+)/);
+          if (m) name += ':' + decodeURIComponent(m[1]);
+        }
+        var html = DGS_GH.render(name, data);
         if (!html) return; // unknown list or nothing to show: keep what was built
         var h = DGS_GH.hash(html);
         if (el.getAttribute('data-dgs-gh-hash') === h) return; // as built
