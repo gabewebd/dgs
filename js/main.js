@@ -1240,17 +1240,30 @@
     const panels = document.querySelectorAll('.dgs-success-panel');
     const diagrams = document.querySelectorAll('.dgs-cs-diagram-container');
     
+    // Proof-style panels (styles.css C36): .is-staged plays scene 1 (logo
+    // tiles) and raises the window; the cards inside start (.is-animated) once
+    // the window is up. Reduced motion skips straight to the cards.
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SCENE_MS = 1450;
+
     function playDiagramAnimation(diagram) {
       if (!diagram) return;
-      diagram.classList.remove('is-animated');
+      clearTimeout(diagram._dgsStage);
+      diagram.classList.remove('is-animated', 'is-staged');
       // Force DOM reflow so CSS transitions/animations restart cleanly
       void diagram.offsetWidth;
-      diagram.classList.add('is-animated');
+      diagram.classList.add('is-staged');
+      if (reduceMotion || !diagram.querySelector('.dgs-cs-scene')) {
+        diagram.classList.add('is-animated');
+        return;
+      }
+      diagram._dgsStage = setTimeout(() => diagram.classList.add('is-animated'), SCENE_MS);
     }
 
     function resetDiagramAnimation(diagram) {
       if (!diagram) return;
-      diagram.classList.remove('is-animated');
+      clearTimeout(diagram._dgsStage);
+      diagram.classList.remove('is-animated', 'is-staged');
     }
 
     if (tabs.length > 0 && panels.length > 0) {
@@ -1787,6 +1800,20 @@
       var text = [a.title, a.excerpt, a.category, a.pillar].join(' ').toLowerCase();
       return card(a, ' data-pillar="' + esc(a.pillar) + '" data-text="' + esc(text) + '"');
     }
+    // Homepage rail card: cover, title, two-line excerpt, then category and read time
+    var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+    function homeCard(a) {
+      var read = a.page && a.page.read_time;
+      return '<a href="' + esc(href(a)) + '" class="dgs-hgh-card">' +
+        '<span class="dgs-hgh-media"><img src="' + esc(a.image) + '" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>' +
+        '<h3 class="dgs-hgh-card-title">' + esc(a.title) + '</h3>' +
+        (a.excerpt ? '<p class="dgs-hgh-desc">' + esc(a.excerpt) + '</p>' : '') +
+        '<span class="dgs-hgh-meta">' +
+          (a.category ? '<span class="dgs-hgh-cat">' + esc(a.category) + '</span>' : '') +
+          (read ? '<span>' + esc(read) + '</span>' : '') +
+        '</span>' +
+      '</a>';
+    }
     // Newest first by date; items with the same date keep their JSON order
     function newestFirst(items) {
       return items.map(function (a, i) { return { a: a, i: i }; })
@@ -1799,6 +1826,17 @@
       hub: function (data) {
         return newestFirst(listed(data).filter(function (a) { return a.pillar === 'learn' || a.pillar === 'implement'; }))
           .map(indexCard).join('');
+      },
+      // Homepage Growth Hub rail: the 8 newest articles and resources, then a
+      // card into the hub that counts everything there
+      home: function (data) {
+        var items = newestFirst(listed(data).filter(function (a) { return a.pillar === 'learn' || a.pillar === 'implement'; }));
+        if (!items.length) return null;
+        return items.slice(0, 8).map(homeCard).join('') +
+          '<a href="/growth-hub#learn" class="dgs-hgh-card dgs-hgh-all">' +
+            '<span class="dgs-hgh-all-title">See all ' + items.length + ' articles and resources</span>' +
+            '<span class="dgs-hgh-all-cta">Enter the Growth Hub' + ARROW + '</span>' +
+          '</a>';
       },
       // Three cards: the article's own pillar first, then the newest of the rest
       'keep-reading': function (data, slug) {
@@ -1872,6 +1910,70 @@
         document.documentElement.setAttribute('data-dgs-gh-live', 'failed');
         if (window.console) console.warn('[DGS] Growth Hub cards: showing them as built (' + (err && err.message) + ')');
       });
+  });
+
+  /* ─── HOMEPAGE GROWTH HUB RAIL (#dgs-growth-hub[data-hgh]) ───
+     A native horizontal scroller (touch, trackpad and shift+wheel already
+     work; cards snap) with Previous / Next in the heading row and the arrow
+     keys on the focused track. A step is as many whole cards as fit.
+     Delegated from the document and re-queried each time, because GHL
+     re-renders its code blocks after load and growth-hub-live may swap the
+     cards. */
+  dgsModule('home-growth-hub', {}, function () {
+    if (!document.querySelector('[data-hgh]')) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function parts(from) {
+      var root = (from && from.closest && from.closest('[data-hgh]')) || document.querySelector('[data-hgh]');
+      return root && { root: root, track: root.querySelector('.dgs-hgh-track') };
+    }
+    function step(track) {
+      var card = track.querySelector('.dgs-hgh-card');
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      var one = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+      return Math.max(one, Math.floor((track.clientWidth - pad) / one) * one);
+    }
+    function update() {
+      var p = parts();
+      if (!p || !p.track) return;
+      var t = p.track, max = t.scrollWidth - t.clientWidth;
+      var prev = p.root.querySelector('[data-hgh-dir="-1"]');
+      var next = p.root.querySelector('[data-hgh-dir="1"]');
+      if (prev) prev.disabled = t.scrollLeft <= 4;
+      if (next) next.disabled = t.scrollLeft >= max - 4;
+      p.root.classList.toggle('is-static', max <= 4);
+    }
+    function go(track, dir) {
+      track.scrollBy({ left: dir * step(track), behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-hgh-dir]');
+      if (!btn) return;
+      var p = parts(btn);
+      if (p && p.track) go(p.track, +btn.getAttribute('data-hgh-dir'));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!e.target.classList || !e.target.classList.contains('dgs-hgh-track')) return;
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      go(e.target, e.key === 'ArrowRight' ? 1 : -1);
+    });
+    var queued = false;
+    function soon() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; update(); });
+    }
+    // Element scroll does not bubble: listen in the capture phase
+    document.addEventListener('scroll', function (e) {
+      if (e.target.classList && e.target.classList.contains('dgs-hgh-track')) soon();
+    }, { capture: true, passive: true });
+    window.addEventListener('resize', soon);
+    window.addEventListener('load', update);
+    document.addEventListener('dgs-gh:updated', soon);
+    update();
   });
 
   /* ─── GROWTH HUB FINDER (/growth-hub): Insights & Resources ───
