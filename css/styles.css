@@ -39363,6 +39363,38 @@ html:has(.dgs-hub-hero) body {
 /* Keep reading on article pages: cover, category and title only */
 .dgs-ga--hub .dgs-ga-related-grid[data-dgs-gh^="keep-reading"] .dgs-ga-related-desc { display: none; }
 
+/* The same Keep reading on the GHL blog post template (docs/ghl-pages/
+   blog-post block 3), which has no .dgs-ga--hub around it on the live
+   page: keyed on the JSON card grid instead. Values = the .dgs-ga--hub
+   rules above (column, title sizes, gap, 3:2 covers, no excerpts). */
+.dgs-ga-related:has([data-dgs-gh^="keep-reading"]) .dgs-ga-related-inner {
+  max-width: calc(1320px + 2 * clamp(1rem, 4vw, 3.5rem));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 4vw, 3.5rem);
+  padding-right: clamp(1rem, 4vw, 3.5rem);
+}
+.dgs-ga-related:has([data-dgs-gh^="keep-reading"]) .dgs-ga-related-head { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.dgs-ga-related:has([data-dgs-gh^="keep-reading"]) h2.dgs-ga-related-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+}
+.dgs-ga-related:has([data-dgs-gh^="keep-reading"]) h3.dgs-ga-related-card-title {
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem) !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.01em !important;
+  font-weight: 700 !important;
+}
+.dgs-ga-related:has([data-dgs-gh^="keep-reading"]) .dgs-ga-related-grid { gap: 2.5rem clamp(1.5rem, 3vw, 2.75rem); }
+.dgs-ga-related:has([data-dgs-gh^="keep-reading"]) .dgs-ga-related-media {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-lg, 6px);
+  margin-bottom: .9rem;
+}
+.dgs-ga-related:has([data-dgs-gh^="keep-reading"]) .dgs-ga-related-media img { border-radius: 0 !important; }
+.dgs-ga-related-grid[data-dgs-gh^="keep-reading"] .dgs-ga-related-desc { display: none; }
+
 /* More room between the share row and the grey Keep reading band */
 .dgs-ga--hub .dgs-ga-layout { padding-bottom: clamp(4rem, 7vw, 6rem); }
 
