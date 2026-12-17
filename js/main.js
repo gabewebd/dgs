@@ -5113,13 +5113,17 @@ if (!window.__dgsGrowthArticleRan && document.querySelector('[data-dgs-js~="grow
      js/main.js's initSmoothScroll() never initializes Lenis for at
      all). */
   function scrollToTarget(target, offsetPx) {
-    if (window.dgsLenis && typeof window.dgsLenis.scrollTo === 'function') {
-      window.dgsLenis.scrollTo(target, { offset: -(offsetPx || 0) });
-      return;
-    }
+    /* Always a pixel position, also for Lenis: given an element, Lenis
+       1.3 adds the page's scroll-padding-top and the element's
+       scroll-margin-top on top of our offset, so a TOC heading landed
+       ~300px down instead of just under the header. */
     var y = typeof target === 'number'
       ? target
       : target.getBoundingClientRect().top + window.scrollY - (offsetPx || 0);
+    if (window.dgsLenis && typeof window.dgsLenis.scrollTo === 'function') {
+      window.dgsLenis.scrollTo(y);
+      return;
+    }
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
 
@@ -5481,19 +5485,70 @@ if (!window.__dgsGrowthArticleRan && document.querySelector('[data-dgs-js~="grow
       .map(function (link) { return document.getElementById(link.getAttribute('href').slice(1)); })
       .filter(Boolean);
 
-    if (headings.length && 'IntersectionObserver' in window) {
-      var headingObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var id = entry.target.id;
-          tocLinks.forEach(function (link) {
-            link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
-          });
-        });
-      }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    /* Active section = the last heading that has passed a reading line
+       just under the fixed header. (The old IntersectionObserver only
+       switched when a heading crossed a 15%-30% band, so a heading that
+       landed outside it after a click, or the last sections that can't
+       scroll that high, left the previous entry highlighted.) A click
+       marks its own entry straight away and holds it until the smooth
+       scroll settles, so the highlight never flickers through the
+       sections in between or disagrees with what was clicked. */
+    if (!headings.length) return;
 
-      headings.forEach(function (h) { headingObserver.observe(h); });
+    function setActive(id) {
+      tocLinks.forEach(function (link) {
+        link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+      });
     }
+
+    var clickLock = false;
+    var settleTimer = null;
+
+    function spy() {
+      if (clickLock) return;
+      var line = Math.max(TOC_SCROLL_OFFSET + 48, window.innerHeight * 0.3);
+      var current = headings[0];
+      for (var i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
+        else break;
+      }
+      /* Scrolled to the very bottom: the last heading may never reach the
+         line, so the last one on screen wins. */
+      var doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+        for (var j = headings.length - 1; j >= 0; j--) {
+          if (headings[j].getBoundingClientRect().top < window.innerHeight) { current = headings[j]; break; }
+        }
+      }
+      setActive(current.id);
+    }
+
+    /* Called by the capture-phase TOC click handler below (it stops the
+       click before it reaches the link, so a listener on the link would
+       never run). */
+    toc.dgsTocPick = function (id) {
+      setActive(id);
+      clickLock = true;
+      clearTimeout(settleTimer);
+      /* Released once no scroll event has fired for 200ms (the smooth
+         scroll has finished); if the page was already there and never
+         scrolls, after 1.2s. */
+      settleTimer = setTimeout(function () { clickLock = false; }, 1200);
+    };
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (clickLock) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(function () { clickLock = false; }, 200);
+        return;
+      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; spy(); });
+    }, { passive: true });
+    window.addEventListener('resize', spy, { passive: true });
+    spy();
   }
 
   function syncGhlHero() {
@@ -5543,6 +5598,8 @@ if (!window.__dgsGrowthArticleRan && document.querySelector('[data-dgs-js~="grow
     if (!target) return;
     e.preventDefault();
     e.stopPropagation();
+    var tocEl = link.closest('[data-ga-toc]');
+    if (tocEl && tocEl.dgsTocPick) tocEl.dgsTocPick(target.id);
     scrollToTarget(target, TOC_SCROLL_OFFSET);
   }, true);
 
@@ -6009,13 +6066,17 @@ if (!window.__dgsCareersRan && document.querySelector('[data-dgs-js~="careers"]'
      and pulled back by Lenis's own untouched internal scroll state
      one frame later. */
   function scrollToTarget(target, offsetPx) {
-    if (window.dgsLenis && typeof window.dgsLenis.scrollTo === 'function') {
-      window.dgsLenis.scrollTo(target, { offset: -(offsetPx || 0) });
-      return;
-    }
+    /* Always a pixel position, also for Lenis: given an element, Lenis
+       1.3 adds the page's scroll-padding-top and the element's
+       scroll-margin-top on top of our offset, so a TOC heading landed
+       ~300px down instead of just under the header. */
     var y = typeof target === 'number'
       ? target
       : target.getBoundingClientRect().top + window.scrollY - (offsetPx || 0);
+    if (window.dgsLenis && typeof window.dgsLenis.scrollTo === 'function') {
+      window.dgsLenis.scrollTo(y);
+      return;
+    }
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
 

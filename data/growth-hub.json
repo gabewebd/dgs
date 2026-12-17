@@ -2,6 +2,24 @@
   "site": "https://digitalgrowthscale.com",
   "articles": [
     {
+      "slug": "real-holiday-break-automation",
+      "status": "published",
+      "pillar": "learn",
+      "category": "Operations",
+      "title": "A Real Holiday Break: Let Automation Mind the Business",
+      "excerpt": "Give your team a Christmas break that's actually a break. How simple automations look after your customers while everyone rests, and why it pays off all year.",
+      "image": "https://files.leadconnectorhq.com/file/6b20032fa157ae6c9d6faf90/copy-of-dgs-3.png",
+      "image_alt": "A Filipino business owner relaxing at home over Christmas with a cup of coffee, her phone face down beside her, while automation looks after her customers.",
+      "href": "/post/real-holiday-break-automation",
+      "page": {
+        "seo_title": "A Real Holiday Break: Let Automation Mind the Business",
+        "description": "Give your team a Christmas break that's actually a break. How simple automations look after your customers while everyone rests, and why it pays off all year.",
+        "dek": "The best gift you can give your team this Christmas might not be a bonus or a party, although those help. It is a break that is actually a break. No checking the inbox during Noche Buena. No replying to enquiries from a family reunion. Good systems make that possible, and setting them up takes less time than you might think.",
+        "read_time": "7 min read",
+        "date": "2026-12-14"
+      }
+    },
+    {
       "slug": "ai-automation-roi",
       "status": "published",
       "pillar": "learn",

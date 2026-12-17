@@ -1785,6 +1785,11 @@ html.dgs-menu-open .dgs-header.dgs-header--hidden {
   position: relative;
   width: 100%;
   overflow: hidden;
+  /* clip, not hidden: a hidden box can still be scrolled by code. When the
+     newsletter form focuses its empty email field on submit, the browser
+     scrolled the footer itself (the ::after glow gives it room), so the
+     content slid up under the CTA and left a gap at the bottom. */
+  overflow: clip;
   border-top: 1px solid var(--surface-border);
   margin-top: 0 !important;
   margin-bottom: 0 !important;
@@ -35980,6 +35985,11 @@ html.dgs-menu-open .dgs-header.dgs-header--hidden:where(.dgs-css-social-hub,.dgs
   position: relative;
   width: 100%;
   overflow: hidden;
+  /* clip, not hidden: a hidden box can still be scrolled by code. When the
+     newsletter form focuses its empty email field on submit, the browser
+     scrolled the footer itself (the ::after glow gives it room), so the
+     content slid up under the CTA and left a gap at the bottom. */
+  overflow: clip;
   border-top: 1px solid var(--surface-border);
   margin-top: 0 !important;
   margin-bottom: 0 !important;
