@@ -2,6 +2,8 @@
   "scripts": {
     "build:includes": "node scripts/build-includes.js",
     "build": "node scripts/build-includes.js",
-    "build:growth-hub": "node scripts/build-growth-hub.js"
+    "build:ghl": "node scripts/build-ghl-blocks.js",
+    "build:growth-hub": "node scripts/build-growth-hub.js",
+    "preview": "node scripts/preview-templates.js"
   }
 }
