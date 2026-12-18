@@ -1715,9 +1715,9 @@
      ════════════════════════════════════════════════════════════ */
   var DGS_PHOTO_LIBRARY = [
     { slug: 'aict-innovation-partnering-seoul', src: 'https://dgs-omega.vercel.app/images/album/aict-innovation-partnering-seoul.webp', w: 1000, h: 750, pw: 1080, ph: 1080, cat: 'summits', year: 2026,
-      title: 'AICT Innovation Partnering: Connect to Next', alt: 'Standing beside the AICT Innovation Partnering: Connect to Next banner at the Global Startup Center in Seoul' },
+      title: 'AICT Innovation Partnering: Connect to Next, South Korea', alt: 'Standing beside the AICT Innovation Partnering: Connect to Next banner at the Global Startup Center in Seoul' },
     { slug: 'microsoft-ignite-2026-recap', src: 'https://dgs-omega.vercel.app/images/album/microsoft-ignite-2026-recap.webp', w: 1000, h: 750, pw: 1080, ph: 1080, pos: '50% 38%', cat: 'summits', year: 2026,
-      title: 'Microsoft Ignite 2026 Recap', alt: 'Standing beside the Microsoft Ignite 2026 Recap screen at Microsoft Korea, overlooking Seoul' },
+      title: 'Microsoft Ignite 2026 Recap, South Korea', alt: 'Standing beside the Microsoft Ignite 2026 Recap screen at Microsoft Korea, overlooking Seoul' },
     { slug: 'business-show-australia-2026', src: 'https://files.leadconnectorhq.com/file/6b0ecf8d927691569cf48a41/business-show-australia.png', w: 1000, h: 750, pw: 1440, ph: 1800, cat: 'summits', year: 2026,
       title: 'Business Show Australia 2026', alt: 'Attendees at the entrance to Business Show Australia 2026' },
     { slug: 'business-show-australia-2026-booth', src: 'https://dgs-omega.vercel.app/images/album/business-show-australia-2026-booth.webp', w: 1000, h: 750, pw: 4096, ph: 4095, pos: '50% 45%', cat: 'summits', year: 2026,
