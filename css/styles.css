@@ -40082,7 +40082,8 @@ html.dgs-js #dgs-client-success .dgs-cs-diagram-container:not(.is-staged):not(.i
    one supporting line and a teal "See open roles" text link; the
    whole bar is the link. Phones keep one row with a smaller title. The page gets matching bottom padding
    so the bar never covers the end of the footer, and fixed
-   back-to-top buttons are lifted above it. Hidden by html class
+   back-to-top buttons are lifted above it (only while html has
+   .dgs-hiring-on, which main.js sets once the bar is on the page). Hidden by html class
    .dgs-hiring-off (careers pages, and after X until the next page load: inline
    script in includes/navbar.html, main.js initHiringBar) and slid
    away while the mobile drawer is open.
@@ -40097,11 +40098,11 @@ html.dgs-js #dgs-client-success .dgs-cs-diagram-container:not(.is-staged):not(.i
   }
 }
 
-html:not(.dgs-hiring-off) body {
+html.dgs-hiring-on:not(.dgs-hiring-off) body {
   padding-bottom: calc(var(--dgs-hiring-h) + env(safe-area-inset-bottom, 0px));
 }
 
-html:not(.dgs-hiring-off) .dgs-ga-top {
+html.dgs-hiring-on:not(.dgs-hiring-off) .dgs-ga-top {
   bottom: calc(var(--dgs-hiring-h) + env(safe-area-inset-bottom, 0px) + 1rem);
 }
 

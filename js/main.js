@@ -894,13 +894,49 @@
      Closing hides the bar (html.dgs-hiring-off) for this page view
      only; nothing is stored, so a refresh or the next page shows it
      again. Delegated on document, because GHL can swap the header node
-     after this runs. */
+     after this runs.
+     Pages whose pasted HTML predates the bar get it from here: it is
+     appended to <body> (outside GHL's re-rendered app root), so no GHL
+     page needs re-pasting. Careers pages get html.dgs-hiring-off, which
+     also drops the bottom padding styles.css reserves for the bar. */
   (function initHiringBar() {
+    var root = document.documentElement;
+    var onCareers = location.hostname.indexOf('careers.') === 0 ||
+      /(^|\/)careers?([-\/.]|$)/.test(location.pathname);
+    if (onCareers) root.classList.add('dgs-hiring-off');
+
     document.addEventListener('click', function (e) {
       var btn = e.target.closest && e.target.closest('.dgs-hiring-close');
       if (!btn) return;
-      document.documentElement.classList.add('dgs-hiring-off');
+      root.classList.add('dgs-hiring-off');
     });
+
+    function mountHiringBar() {
+      if (onCareers) return;
+      if (document.querySelector('.dgs-hiring')) { root.classList.add('dgs-hiring-on'); return; }
+      // Marketing pages only (they carry the shared header or footer).
+      if (!document.querySelector('.dgs-header, .dgs-footer')) return;
+      var bar = document.createElement('aside');
+      bar.className = 'dgs-hiring';
+      bar.id = 'dgs-hiring';
+      bar.setAttribute('aria-label', 'We\u2019re hiring');
+      bar.innerHTML =
+        '<div class="dgs-hiring-inner">' +
+          '<a class="dgs-hiring-link" href="https://careers.digitalgrowthscale.com">' +
+            '<span class="dgs-hiring-title">We\u2019re hiring</span>' +
+            '<span class="dgs-hiring-more">Join the team building AI-run operations for growing businesses.</span>' +
+            '<span class="dgs-hiring-cta">See open roles<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span>' +
+          '</a>' +
+          '<button type="button" class="dgs-hiring-close" aria-label="Close the hiring banner">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>' +
+          '</button>' +
+        '</div>';
+      document.body.appendChild(bar);
+      root.classList.add('dgs-hiring-on');
+    }
+    dgsWhenReady(mountHiringBar);
+    // GHL can render its custom-code blocks late; try once more on load.
+    window.addEventListener('load', mountHiringBar, { once: true });
   })();
 
   /* ─── HERO TRUST-STRIP ACCENT — IDLE DRIFT + MOUSE FOLLOW ───
