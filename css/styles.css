@@ -40268,14 +40268,21 @@ html.dgs-menu-open .dgs-hiring {
     gap: 1.5rem;
     padding: 0 4.5rem;
   }
+
+  /* the same hairline divider the sentence uses on desktop, now
+     between title and link */
+  .dgs-hiring-cta {
+    padding-left: 1.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+  }
 }
 
 /* Phones: one row, smaller title. Sizes scale with the screen so the
    row fits down to 320px. */
 @media (max-width: 720px) {
   .dgs-hiring-link {
-    gap: 1rem;
-    padding: 0 3rem;
+    gap: clamp(0.625rem, 3.2vw, 1rem);
+    padding: 0 2.75rem;
   }
 
   .dgs-hiring-title {
@@ -40288,8 +40295,9 @@ html.dgs-menu-open .dgs-hiring {
   }
 
   .dgs-hiring-cta {
-    font-size: clamp(0.875rem, 3.9vw, 1rem);
+    font-size: clamp(0.8125rem, 3.9vw, 1rem);
     gap: 0.35rem;
+    padding-left: clamp(0.625rem, 3.2vw, 1rem);
   }
 
   .dgs-hiring-cta svg {
