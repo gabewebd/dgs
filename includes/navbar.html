@@ -1,4 +1,35 @@
-<header class="dgs-header" id="navbar">
+<header class="dgs-header dgs-nav-v2" id="navbar">
+  <!-- DGS Line nav icons (24px grid, outline, currentColor). Used by the
+       desktop menus and the mobile drawer below with <use href="#dgs-n-...">. -->
+  <svg class="dgs-nav-sprite" aria-hidden="true" focusable="false">
+    <symbol id="dgs-n-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+    <symbol id="dgs-n-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+    <symbol id="dgs-n-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="dgs-n-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.25 8.75l-1.9 4.6-4.6 1.9 1.9-4.6z"/></symbol>
+    <symbol id="dgs-n-careers" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.5 3.1-5.5 6.5-5.5 1.2 0 2.3.25 3.25.75M18 14.5v6M15 17.5h6"/></symbol>
+    <symbol id="dgs-n-album" viewBox="0 0 24 24"><rect x="3.5" y="7" width="13.5" height="11" rx="1.5"/><path d="M7 4h12a1.5 1.5 0 0 1 1.5 1.5V15"/><path d="M3.5 15.25l3.75-3.25 3 2.5 2.25-1.75 4.5 3.5"/><circle cx="12.75" cy="10.25" r="1.1"/></symbol>
+    <symbol id="dgs-n-audit" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.25 15.25l5.25 5.25M8 12.75v-1.5M10.5 12.75v-4.5M13 12.75v-3"/></symbol>
+    <symbol id="dgs-n-ai" viewBox="0 0 24 24"><path d="M10.5 3.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/><path d="M17.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="dgs-n-os" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.25L12 12 3.5 7.75z"/><path d="M3.5 12L12 16.25 20.5 12M3.5 16.25L12 20.5l8.5-4.25"/></symbol>
+    <symbol id="dgs-n-funnel" viewBox="0 0 24 24"><path d="M3.5 4.5h17l-6.5 7.75v6.25l-4 2v-8.25z"/></symbol>
+    <symbol id="dgs-n-remote" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5s1.1-6.1 3.4-8.5z"/></symbol>
+    <symbol id="dgs-n-recruit" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.1-5.5 6.5-5.5 1 0 1.9.15 2.7.45"/><circle cx="17" cy="16" r="3"/><path d="M19.2 18.2l2.3 2.3"/></symbol>
+    <symbol id="dgs-n-learn" viewBox="0 0 24 24"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.75c1.5 1.4 3.5 2.25 5.5 2.25s4-.85 5.5-2.25V11M21.5 9v5"/></symbol>
+    <symbol id="dgs-n-ops" viewBox="0 0 24 24"><path d="M12 3.5l7.5 2.75v5.5c0 4.5-3.2 7.6-7.5 8.75-4.3-1.15-7.5-4.25-7.5-8.75v-5.5z"/><path d="M8.75 12l2.25 2.25 4.25-4.5"/></symbol>
+    <symbol id="dgs-n-construction" viewBox="0 0 24 24"><path d="M4.5 16.5a7.5 7.5 0 0 1 15 0"/><path d="M3 16.5h18v2.5H3zM10 9.25V5.5h4v3.75"/></symbol>
+    <symbol id="dgs-n-education" viewBox="0 0 24 24"><path d="M12 6.75C10.2 5.4 7.7 4.75 4.5 4.75V17.5c3.2 0 5.7.65 7.5 2 1.8-1.35 4.3-2 7.5-2V4.75c-3.2 0-5.7.65-7.5 2zM12 6.75V19.5"/></symbol>
+    <symbol id="dgs-n-finance" viewBox="0 0 24 24"><path d="M3.5 9L12 4.5 20.5 9zM5.75 11.5v5.5M10 11.5v5.5M14 11.5v5.5M18.25 11.5v5.5M3.5 19.5h17"/></symbol>
+    <symbol id="dgs-n-smes" viewBox="0 0 24 24"><path d="M3.5 19.5h17M6.5 16v-3M11 16v-5.5M15.5 16V8.5M13.75 6l3.25-2.5L20.25 6M17 3.5v6"/></symbol>
+    <symbol id="dgs-n-health" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-10A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10z"/><path d="M7.5 12.25h2.5l1.25-2 1.5 4 1.25-2h2.5"/></symbol>
+    <symbol id="dgs-n-hospitality" viewBox="0 0 24 24"><path d="M3 5.5v14M3 14.5h18v5M21 14.5v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.75"/></symbol>
+    <symbol id="dgs-n-logistics" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.75"/><circle cx="17" cy="17.5" r="1.75"/></symbol>
+    <symbol id="dgs-n-outsourcing" viewBox="0 0 24 24"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="3.5" height="5.5" rx="1.25"/><rect x="17" y="13" width="3.5" height="5.5" rx="1.25"/><path d="M18.75 18.5c0 1.5-1.5 2.5-4 2.5h-2"/></symbol>
+    <symbol id="dgs-n-professional" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></symbol>
+    <symbol id="dgs-n-realestate" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5"/><path d="M6 9v10.5h12V9M10 19.5v-5h4v5"/></symbol>
+    <symbol id="dgs-n-recruitment" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15.75 14.1c.25-.05.5-.1.75-.1 2.3 0 4 1.6 4.5 4.5"/></symbol>
+    <symbol id="dgs-n-retail" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></symbol>
+  </svg>
+
   <div class="dgs-container dgs-nav">
 
     <!-- Logo -->
@@ -11,308 +42,159 @@
     <nav class="dgs-nav-links" aria-label="Primary Navigation">
       <a href="/">Home</a>
 
-      <!-- About Dropdown -->
-      <div class="dgs-nav-item dgs-dropdown-trigger">
-        <a href="/about" class="dgs-dropdown-toggle">
+      <!-- About -->
+      <div class="dgs-nav-item dgs-nav-item--about">
+        <a href="/about" class="dgs-dropdown-toggle" aria-haspopup="true">
           About
-          <svg class="dgs-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
+          <svg class="dgs-dropdown-arrow" aria-hidden="true"><use href="#dgs-n-chev"/></svg>
         </a>
-        <div class="dgs-dropdown-megamenu dgs-dropdown-2-col">
-          <div class="dgs-dropdown-column">
-            <span class="dgs-dropdown-col-title">Identity</span>
-            <a href="/about#story" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Our Story</span>
-                <span class="item-desc">How we started</span>
+        <div class="dgs-mega dgs-mega--about">
+          <div class="dgs-mega__list">
+            <a href="/about" class="dgs-mega-item">
+              <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-about"/></svg></span>
+              <span class="dgs-mega-text">
+                <span class="dgs-mega-title">About overview</span>
+                <span class="dgs-mega-desc">Our story, leadership and approach</span>
               </span>
             </a>
-            <a href="/about#leadership" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Leadership</span>
-                <span class="item-desc">Meet the team</span>
+            <a href="https://careers.digitalgrowthscale.com/" class="dgs-mega-item">
+              <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-careers"/></svg></span>
+              <span class="dgs-mega-text">
+                <span class="dgs-mega-title">Careers</span>
+                <span class="dgs-mega-desc">Open roles and life at DGS</span>
               </span>
             </a>
-            <a href="/careers" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Careers</span>
-                <span class="item-desc">We're hiring</span>
-              </span>
-            </a>
-          </div>
-          <div class="dgs-dropdown-column">
-            <span class="dgs-dropdown-col-title">Mission</span>
-            <a href="/about#why" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Why DGS</span>
-                <span class="item-desc">Our core focus</span>
-              </span>
-            </a>
-            <a href="/about#approach" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Our Approach</span>
-                <span class="item-desc">CSR &amp; values</span>
-              </span>
-            </a>
-            <a href="/about#trust" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Trust Center</span>
-                <span class="item-desc">Impact and trust</span>
+            <a href="/about/album" class="dgs-mega-item">
+              <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-album"/></svg></span>
+              <span class="dgs-mega-text">
+                <span class="dgs-mega-title">DGS Album</span>
+                <span class="dgs-mega-desc">Events, workshops and the people behind them</span>
               </span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Solutions Dropdown -->
-      <div class="dgs-nav-item dgs-dropdown-trigger">
-        <a href="/solutions" class="dgs-dropdown-toggle">
+      <!-- Solutions -->
+      <div class="dgs-nav-item dgs-nav-item--wide">
+        <a href="/solutions" class="dgs-dropdown-toggle" aria-haspopup="true">
           Solutions
-          <svg class="dgs-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
+          <svg class="dgs-dropdown-arrow" aria-hidden="true"><use href="#dgs-n-chev"/></svg>
         </a>
-        <div class="dgs-dropdown-megamenu">
-          <div class="dgs-dropdown-column">
-            <span class="dgs-dropdown-col-title">Transform</span>
-            <a href="/solutions/growth-systems-audit" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Systems Audit</span>
-                <span class="item-desc">Map bottlenecks &amp; workflows</span>
-              </span>
-            </a>
-            <a href="/solutions/intelligent-automation" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="4" y="4" width="16" height="16" rx="2" />
-                  <rect x="9" y="9" width="6" height="6" />
-                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">AI Consulting</span>
-                <span class="item-desc">AI strategy &amp; consulting</span>
-              </span>
-            </a>
-            <a href="/solutions/growth-os-setup" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M3 9h18M9 21V9" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Growth OS Setup</span>
-                <span class="item-desc">Business operating systems</span>
+        <div class="dgs-mega dgs-mega--wide dgs-mega--solutions">
+          <div class="dgs-mega__head">
+            <a href="/solutions" class="dgs-mega-item dgs-mega-item--overview">
+              <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-grid"/></svg></span>
+              <span class="dgs-mega-text">
+                <span class="dgs-mega-title">Solutions overview<svg class="dgs-ni dgs-mega-go" aria-hidden="true"><use href="#dgs-n-arrow"/></svg></span>
+                <span class="dgs-mega-desc">How Transform, Enable and Elevate work together</span>
               </span>
             </a>
           </div>
-          <div class="dgs-dropdown-column">
-            <span class="dgs-dropdown-col-title">Enable</span>
-            <a href="/solutions/crm-funnel-automation" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">CRM &amp; Funnels</span>
-                <span class="item-desc">Lead generation systems</span>
-              </span>
-            </a>
-            <a href="/solutions/remote-staffing-solutions" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path
-                    d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Remote Staffing</span>
-                <span class="item-desc">Outsourcing &amp; remote teams</span>
-              </span>
-            </a>
-            <a href="/solutions/recruitment-executive-search" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 8v8M8 12h8" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Recruitment</span>
-                <span class="item-desc">Talent mapping &amp; search</span>
-              </span>
-            </a>
-          </div>
-          <div class="dgs-dropdown-column">
-            <span class="dgs-dropdown-col-title">Elevate</span>
-            <a href="/solutions/corporate-training" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">AI Learning</span>
-                <span class="item-desc">Corporate training &amp; literacy</span>
-              </span>
-            </a>
-            <a href="/solutions/eor-hr-support" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Ops Support</span>
-                <span class="item-desc">Finance, legal, HR &amp; compliance</span>
-              </span>
-            </a>
+          <div class="dgs-mega__groups">
+            <div class="dgs-mega__group" role="group" aria-labelledby="dgs-mg-transform">
+              <p class="dgs-mega__label" id="dgs-mg-transform">Transform</p>
+              <a href="/solutions/growth-systems-audit" class="dgs-mega-item">
+                <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-audit"/></svg></span>
+                <span class="dgs-mega-text">
+                  <span class="dgs-mega-title">Systems Audit</span>
+                  <span class="dgs-mega-desc">Map bottlenecks &amp; workflows</span>
+                </span>
+              </a>
+              <a href="/solutions/intelligent-automation" class="dgs-mega-item">
+                <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-ai"/></svg></span>
+                <span class="dgs-mega-text">
+                  <span class="dgs-mega-title">AI Consulting</span>
+                  <span class="dgs-mega-desc">AI strategy &amp; consulting</span>
+                </span>
+              </a>
+              <a href="/solutions/growth-os-setup" class="dgs-mega-item">
+                <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-os"/></svg></span>
+                <span class="dgs-mega-text">
+                  <span class="dgs-mega-title">Growth OS Setup</span>
+                  <span class="dgs-mega-desc">Business operating systems</span>
+                </span>
+              </a>
+            </div>
+            <div class="dgs-mega__group" role="group" aria-labelledby="dgs-mg-enable">
+              <p class="dgs-mega__label" id="dgs-mg-enable">Enable</p>
+              <a href="/solutions/crm-funnel-automation" class="dgs-mega-item">
+                <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-funnel"/></svg></span>
+                <span class="dgs-mega-text">
+                  <span class="dgs-mega-title">CRM &amp; Funnels</span>
+                  <span class="dgs-mega-desc">Lead generation systems</span>
+                </span>
+              </a>
+              <a href="/solutions/remote-staffing-solutions" class="dgs-mega-item">
+                <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-remote"/></svg></span>
+                <span class="dgs-mega-text">
+                  <span class="dgs-mega-title">Remote Staffing</span>
+                  <span class="dgs-mega-desc">Outsourcing &amp; remote teams</span>
+                </span>
+              </a>
+              <a href="/solutions/recruitment-executive-search" class="dgs-mega-item">
+                <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-recruit"/></svg></span>
+                <span class="dgs-mega-text">
+                  <span class="dgs-mega-title">Recruitment</span>
+                  <span class="dgs-mega-desc">Talent mapping &amp; search</span>
+                </span>
+              </a>
+            </div>
+            <div class="dgs-mega__group" role="group" aria-labelledby="dgs-mg-elevate">
+              <p class="dgs-mega__label" id="dgs-mg-elevate">Elevate</p>
+              <a href="/solutions/corporate-training" class="dgs-mega-item">
+                <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-learn"/></svg></span>
+                <span class="dgs-mega-text">
+                  <span class="dgs-mega-title">AI Learning</span>
+                  <span class="dgs-mega-desc">Corporate training &amp; literacy</span>
+                </span>
+              </a>
+              <a href="/solutions/eor-hr-support" class="dgs-mega-item">
+                <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-ops"/></svg></span>
+                <span class="dgs-mega-text">
+                  <span class="dgs-mega-title">Ops Support</span>
+                  <span class="dgs-mega-desc">Finance, legal, HR &amp; compliance</span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Industries Dropdown -->
-      <div class="dgs-nav-item dgs-dropdown-trigger">
-        <a href="/industries" class="dgs-dropdown-toggle">
+      <!-- Industries -->
+      <div class="dgs-nav-item dgs-nav-item--wide">
+        <a href="/industries" class="dgs-dropdown-toggle" aria-haspopup="true">
           Industries
-          <svg class="dgs-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
+          <svg class="dgs-dropdown-arrow" aria-hidden="true"><use href="#dgs-n-chev"/></svg>
         </a>
-        <div class="dgs-dropdown-megamenu dgs-dropdown-2-col">
-          <div class="dgs-dropdown-column">
-            <span class="dgs-dropdown-col-title">Framework</span>
-            <a href="/industries#selector" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                  <polyline points="2 17 12 22 22 17" />
-                  <polyline points="2 12 12 17 22 12" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Solution Selector</span>
-                <span class="item-desc">Find your systems fit</span>
-              </span>
-            </a>
-            <a href="/industries#problems" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Problems to Solutions</span>
-                <span class="item-desc">Resolving operations gaps</span>
+        <div class="dgs-mega dgs-mega--wide dgs-mega--industries">
+          <div class="dgs-mega__head">
+            <a href="/industries" class="dgs-mega-item dgs-mega-item--overview">
+              <span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-grid"/></svg></span>
+              <span class="dgs-mega-text">
+                <span class="dgs-mega-title">Industries overview<svg class="dgs-ni dgs-mega-go" aria-hidden="true"><use href="#dgs-n-arrow"/></svg></span>
+                <span class="dgs-mega-desc">How DGS works across twelve sectors</span>
               </span>
             </a>
           </div>
-          <div class="dgs-dropdown-column">
-            <span class="dgs-dropdown-col-title">Proof</span>
-            <a href="/industries#results" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="18" y1="20" x2="18" y2="10" />
-                  <line x1="12" y1="20" x2="12" y2="4" />
-                  <line x1="6" y1="20" x2="6" y2="14" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Results &amp; Cases</span>
-                <span class="item-desc">Client outcome metrics</span>
-              </span>
-            </a>
+          <div class="dgs-mega__cells">
+            <a href="/industries/construction" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-construction"/></svg></span><span class="dgs-mega-title">Construction</span></a>
+            <a href="/industries/education" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-education"/></svg></span><span class="dgs-mega-title">Education</span></a>
+            <a href="/industries/financial-services" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-finance"/></svg></span><span class="dgs-mega-title">Financial Services</span></a>
+            <a href="/industries/growing-smes" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-smes"/></svg></span><span class="dgs-mega-title">Growing SMEs</span></a>
+            <a href="/industries/healthcare" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-health"/></svg></span><span class="dgs-mega-title">Healthcare</span></a>
+            <a href="/industries/hospitality" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-hospitality"/></svg></span><span class="dgs-mega-title">Hospitality</span></a>
+            <a href="/industries/logistics" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-logistics"/></svg></span><span class="dgs-mega-title">Logistics</span></a>
+            <a href="/industries/outsourcing" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-outsourcing"/></svg></span><span class="dgs-mega-title">Outsourcing &amp; BPO</span></a>
+            <a href="/industries/professional-services" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-professional"/></svg></span><span class="dgs-mega-title">Professional Services</span></a>
+            <a href="/industries/real-estate" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-realestate"/></svg></span><span class="dgs-mega-title">Real Estate</span></a>
+            <a href="/industries/recruitment" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-recruitment"/></svg></span><span class="dgs-mega-title">Recruitment</span></a>
+            <a href="/industries/retail" class="dgs-mega-item dgs-mega-item--compact"><span class="dgs-mega-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-retail"/></svg></span><span class="dgs-mega-title">Retail</span></a>
           </div>
         </div>
       </div>
 
-      <!-- Growth Hub Dropdown -->
-      <div class="dgs-nav-item dgs-dropdown-trigger">
-        <a href="/growth-hub" class="dgs-dropdown-toggle">
-          Growth Hub
-          <svg class="dgs-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </a>
-        <div class="dgs-dropdown-megamenu dgs-dropdown-2-col">
-          <div class="dgs-dropdown-column">
-            <span class="dgs-dropdown-col-title">Content</span>
-            <a href="/growth-hub#learn" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Learn</span>
-                <span class="item-desc">Guides &amp; systems tutorials</span>
-              </span>
-            </a>
-            <a href="/growth-hub#implement" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Implement</span>
-                <span class="item-desc">Blueprints &amp; systems tools</span>
-              </span>
-            </a>
-            <a href="/growth-hub#inspire" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Inspire</span>
-                <span class="item-desc">Case studies &amp; success</span>
-              </span>
-            </a>
-          </div>
-          <div class="dgs-dropdown-column">
-            <span class="dgs-dropdown-col-title">Connect</span>
-            <a href="/growth-hub#connect" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">Connect</span>
-                <span class="item-desc">Events &amp; workshops</span>
-              </span>
-            </a>
-            <a href="/growth-hub#faqs" class="dgs-dropdown-item">
-              <span class="item-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                  <line x1="12" y1="17" x2="12.01" y2="17" />
-                </svg></span>
-              <span class="item-text-wrap">
-                <span class="item-title">FAQs</span>
-                <span class="item-desc">Frequently asked questions</span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-
+      <a href="/growth-hub">Growth Hub</a>
       <a href="/contact">Contact</a>
     </nav>
 
@@ -373,99 +255,79 @@
     </div>
 
     <nav class="dgs-mobile-links" aria-label="Mobile Navigation">
-      <a href="/">
+      <a href="/" style="--i:0">
         <span>Home</span>
-        <svg class="dgs-mobile-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
+        <svg class="dgs-mobile-link-arrow" aria-hidden="true"><use href="#dgs-n-arrow"/></svg>
       </a>
-      <button class="dgs-mobile-link-toggle" type="button" aria-expanded="false" aria-controls="dgs-mobile-sub-about">
+
+      <button class="dgs-mobile-link-toggle" type="button" aria-expanded="false" aria-controls="dgs-mobile-sub-about" style="--i:1">
         <span>About</span>
-        <svg class="dgs-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
+        <svg class="dgs-dropdown-arrow" aria-hidden="true"><use href="#dgs-n-chev"/></svg>
       </button>
       <div class="dgs-mobile-submenu" id="dgs-mobile-sub-about">
         <div class="dgs-mobile-submenu-inner">
-          <a href="/about">About Overview</a>
-          <a href="/about#story">Our Story</a>
-          <a href="/about#leadership">Leadership</a>
-          <a href="/careers">Careers</a>
-          <a href="/about#why">Why DGS</a>
-          <a href="/about#approach">Our Approach</a>
-          <a href="/about#trust">Trust Center</a>
+          <a href="/about" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-about"/></svg></span><span>About overview</span></a>
+          <a href="https://careers.digitalgrowthscale.com/" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-careers"/></svg></span><span>Careers</span></a>
+          <a href="/about/album" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-album"/></svg></span><span>DGS Album</span></a>
         </div>
       </div>
 
-      <button class="dgs-mobile-link-toggle" type="button" aria-expanded="false" aria-controls="dgs-mobile-sub-solutions">
+      <button class="dgs-mobile-link-toggle" type="button" aria-expanded="false" aria-controls="dgs-mobile-sub-solutions" style="--i:2">
         <span>Solutions</span>
-        <svg class="dgs-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
+        <svg class="dgs-dropdown-arrow" aria-hidden="true"><use href="#dgs-n-chev"/></svg>
       </button>
       <div class="dgs-mobile-submenu" id="dgs-mobile-sub-solutions">
         <div class="dgs-mobile-submenu-inner">
-          <a href="/solutions">Solutions Overview</a>
+          <a href="/solutions" class="dgs-msub-item dgs-msub-item--overview"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-grid"/></svg></span><span>Solutions overview</span></a>
           <span class="dgs-mobile-submenu-label">Transform</span>
-          <a href="/solutions/growth-systems-audit">Systems Audit</a>
-          <a href="/solutions/intelligent-automation">AI Consulting</a>
-          <a href="/solutions/growth-os-setup">Growth OS Setup</a>
+          <a href="/solutions/growth-systems-audit" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-audit"/></svg></span><span>Systems Audit</span></a>
+          <a href="/solutions/intelligent-automation" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-ai"/></svg></span><span>AI Consulting</span></a>
+          <a href="/solutions/growth-os-setup" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-os"/></svg></span><span>Growth OS Setup</span></a>
           <span class="dgs-mobile-submenu-label">Enable</span>
-          <a href="/solutions/crm-funnel-automation">CRM &amp; Funnels</a>
-          <a href="/solutions/remote-staffing-solutions">Remote Staffing</a>
-          <a href="/solutions/recruitment-executive-search">Recruitment</a>
+          <a href="/solutions/crm-funnel-automation" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-funnel"/></svg></span><span>CRM &amp; Funnels</span></a>
+          <a href="/solutions/remote-staffing-solutions" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-remote"/></svg></span><span>Remote Staffing</span></a>
+          <a href="/solutions/recruitment-executive-search" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-recruit"/></svg></span><span>Recruitment</span></a>
           <span class="dgs-mobile-submenu-label">Elevate</span>
-          <a href="/solutions/corporate-training">AI Learning</a>
-          <a href="/solutions/eor-hr-support">Ops Support</a>
+          <a href="/solutions/corporate-training" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-learn"/></svg></span><span>AI Learning</span></a>
+          <a href="/solutions/eor-hr-support" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-ops"/></svg></span><span>Ops Support</span></a>
         </div>
       </div>
 
-      <button class="dgs-mobile-link-toggle" type="button" aria-expanded="false" aria-controls="dgs-mobile-sub-industries">
+      <button class="dgs-mobile-link-toggle" type="button" aria-expanded="false" aria-controls="dgs-mobile-sub-industries" style="--i:3">
         <span>Industries</span>
-        <svg class="dgs-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
+        <svg class="dgs-dropdown-arrow" aria-hidden="true"><use href="#dgs-n-chev"/></svg>
       </button>
       <div class="dgs-mobile-submenu" id="dgs-mobile-sub-industries">
         <div class="dgs-mobile-submenu-inner">
-          <a href="/industries">Industries Overview</a>
-          <a href="/industries#selector">Solution Selector</a>
-          <a href="/industries#problems">Problems to Solutions</a>
-          <a href="/industries#results">Results &amp; Cases</a>
+          <a href="/industries" class="dgs-msub-item dgs-msub-item--overview"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-grid"/></svg></span><span>Industries overview</span></a>
+          <div class="dgs-msub-grid">
+            <a href="/industries/construction" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-construction"/></svg></span><span>Construction</span></a>
+            <a href="/industries/education" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-education"/></svg></span><span>Education</span></a>
+            <a href="/industries/financial-services" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-finance"/></svg></span><span>Financial Services</span></a>
+            <a href="/industries/growing-smes" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-smes"/></svg></span><span>Growing SMEs</span></a>
+            <a href="/industries/healthcare" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-health"/></svg></span><span>Healthcare</span></a>
+            <a href="/industries/hospitality" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-hospitality"/></svg></span><span>Hospitality</span></a>
+            <a href="/industries/logistics" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-logistics"/></svg></span><span>Logistics</span></a>
+            <a href="/industries/outsourcing" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-outsourcing"/></svg></span><span>Outsourcing &amp; BPO</span></a>
+            <a href="/industries/professional-services" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-professional"/></svg></span><span>Professional Services</span></a>
+            <a href="/industries/real-estate" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-realestate"/></svg></span><span>Real Estate</span></a>
+            <a href="/industries/recruitment" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-recruitment"/></svg></span><span>Recruitment</span></a>
+            <a href="/industries/retail" class="dgs-msub-item"><span class="dgs-msub-chip"><svg class="dgs-ni" aria-hidden="true"><use href="#dgs-n-retail"/></svg></span><span>Retail</span></a>
+          </div>
         </div>
       </div>
 
-      <button class="dgs-mobile-link-toggle" type="button" aria-expanded="false" aria-controls="dgs-mobile-sub-growth-hub">
+      <a href="/growth-hub" style="--i:4">
         <span>Growth Hub</span>
-        <svg class="dgs-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </button>
-      <div class="dgs-mobile-submenu" id="dgs-mobile-sub-growth-hub">
-        <div class="dgs-mobile-submenu-inner">
-          <a href="/growth-hub">Growth Hub Overview</a>
-          <a href="/growth-hub#learn">Learn</a>
-          <a href="/growth-hub#implement">Implement</a>
-          <a href="/growth-hub#inspire">Inspire</a>
-          <a href="/growth-hub#connect">Connect</a>
-          <a href="/growth-hub#faqs">FAQs</a>
-        </div>
-      </div>
-
-      <a href="/contact">
-        <span>Contact</span>
-        <svg class="dgs-mobile-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
+        <svg class="dgs-mobile-link-arrow" aria-hidden="true"><use href="#dgs-n-arrow"/></svg>
       </a>
 
-      <div class="dgs-mobile-nav-buttons">
+      <a href="/contact" style="--i:5">
+        <span>Contact</span>
+        <svg class="dgs-mobile-link-arrow" aria-hidden="true"><use href="#dgs-n-arrow"/></svg>
+      </a>
+
+      <div class="dgs-mobile-nav-buttons" style="--i:6">
         <a href="/audit" class="dgs-btn-saas dgs-btn-saas--primary">
           <span class="dgs-btn-flip">
             <span class="dgs-btn-flip-track">
@@ -490,6 +352,7 @@
             </span>
           </span>
         </a>
+        <a href="/contact" class="dgs-msub-alt">Book a Consultation</a>
       </div>
     </nav>
 
@@ -523,3 +386,23 @@
     </div>
   </div>
 </header>
+
+<!-- Hiring bar: fixed to the bottom of the screen, stays while scrolling
+     (styles.css C37, main.js initHiringBar). Outside <header> on purpose:
+     the header slides away on scroll and would take the bar with it.
+     The inline script hides it (html.dgs-hiring-off) before paint on
+     careers pages. Closing it (X) hides it for that page view only: a
+     refresh or the next page shows it again. -->
+<script>(function(){try{if(location.hostname.indexOf('careers.')===0||/(^|\/)careers?([-\/.]|$)/.test(location.pathname))document.documentElement.classList.add('dgs-hiring-off');}catch(e){}})();</script>
+<aside class="dgs-hiring" id="dgs-hiring" aria-label="We're hiring">
+  <div class="dgs-hiring-inner">
+    <a class="dgs-hiring-link" href="https://careers.digitalgrowthscale.com">
+      <span class="dgs-hiring-title">We&rsquo;re hiring</span>
+      <span class="dgs-hiring-more">Join the team building AI-run operations for growing businesses.</span>
+      <span class="dgs-hiring-cta">See open roles<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span>
+    </a>
+    <button type="button" class="dgs-hiring-close" aria-label="Close the hiring banner">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+    </button>
+  </div>
+</aside>

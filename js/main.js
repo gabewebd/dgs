@@ -890,6 +890,19 @@
     dgsOnScroll(updateHeaderScroll);
   }
 
+  /* ─── HIRING BAR (initHiringBar, styles.css C37) ───
+     Closing hides the bar (html.dgs-hiring-off) for this page view
+     only; nothing is stored, so a refresh or the next page shows it
+     again. Delegated on document, because GHL can swap the header node
+     after this runs. */
+  (function initHiringBar() {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('.dgs-hiring-close');
+      if (!btn) return;
+      document.documentElement.classList.add('dgs-hiring-off');
+    });
+  })();
+
   /* ─── HERO TRUST-STRIP ACCENT — IDLE DRIFT + MOUSE FOLLOW ───
      The gradient bar riding the top hairline drifts continuously on its
      own, but when the cursor moves near the top of the strip it snaps to
@@ -2710,8 +2723,10 @@
        [data-dgs-album]            the DGS Album page (/about/album): every
                                    collection, each in its own layout
        [data-dgs-album-index]      the album's collection index (cover + count)
-       [data-dgs-photo-mosaic]     an asymmetric grid of the listed slugs
-       [data-dgs-photo-rail]       a horizontal strip of the listed slugs
+       [data-dgs-photo-mosaic]     an asymmetric grid of the listed slugs,
+                                   or "latest" (newest first, see photosFor)
+       [data-dgs-photo-rail]       a horizontal strip of the listed slugs,
+                                   or "latest"
        [data-dgs-rail]             any horizontal strip already in the HTML
                                    (Growth Hub resources and events)
        [data-dgs-album-count]      text = number of photos / collections
@@ -2749,6 +2764,20 @@
     function photosIn(key) { return LIB.filter(function (p) { return p.cat === key; }); }
     function slugList(attr) {
       return (attr || '').split(',').map(function (s) { return BY_SLUG[s.trim()]; }).filter(Boolean);
+    }
+    /* A mosaic or rail lists slugs, or says "latest": then it takes the
+       newest photos straight from the top of DGS_PHOTO_LIBRARY, skipping
+       data-skip of them (the ones an earlier block on the page already
+       shows) and keeping data-count. So a photo added to the top of the
+       library shows first, with nothing else to edit:
+         data-dgs-photo-mosaic="latest" data-count="5"
+         data-dgs-photo-rail="latest" data-skip="5" data-count="12" */
+    function photosFor(el, attr) {
+      var v = (el.getAttribute(attr) || '').trim();
+      if (v !== 'latest') return slugList(v);
+      var skip = parseInt(el.getAttribute('data-skip'), 10) || 0;
+      var count = parseInt(el.getAttribute('data-count'), 10) || LIB.length;
+      return LIB.slice(skip, skip + count);
     }
     function textOf(html) {
       var d = document.createElement('div');
@@ -2992,13 +3021,13 @@
     }
 
     function drawMosaic(el) {
-      var photos = slugList(el.getAttribute('data-dgs-photo-mosaic'));
+      var photos = photosFor(el, 'data-dgs-photo-mosaic');
       el.innerHTML = mosaicHTML(photos, el.getAttribute('data-variant') || 'a', el.getAttribute('data-label') || 'Photos');
       markLoaded(el);
       armUnveil(el.firstElementChild);
     }
     function drawRail(el) {
-      var photos = slugList(el.getAttribute('data-dgs-photo-rail'));
+      var photos = photosFor(el, 'data-dgs-photo-rail');
       el.innerHTML = railHTML(photos, el.getAttribute('data-variant') || 'film', el.getAttribute('data-label') || 'Photos');
       markLoaded(el);
       bindRail(el.firstElementChild);
