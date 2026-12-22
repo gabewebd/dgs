@@ -1716,6 +1716,8 @@
   var DGS_PHOTO_LIBRARY = [
     { slug: 'faith-works-group-photo', src: 'https://dgs-omega.vercel.app/images/album/faith-works-group-photo.webp', w: 1000, h: 750, pw: 2400, ph: 1800, pos: '50% 72%', cat: 'culture', year: 2026,
       title: 'Faith Works Year-End Party', alt: 'A large group smiling for a group photo in a function room at the Faith Works year-end party, with the front row seated' },
+    { slug: 'faith-works-year-end-party-dinner', src: 'https://dgs-omega.vercel.app/images/album/faith-works-year-end-party-dinner.webp', w: 1000, h: 750, pw: 5712, ph: 4284, pos: '50% 55%', cat: 'culture', year: 2026,
+      title: 'Faith Works Year-End Party Dinner', alt: 'The group smiling around a long restaurant table full of food at dinner after the Faith Works year-end party' },
     { slug: 'aict-innovation-partnering-seoul', src: 'https://dgs-omega.vercel.app/images/album/aict-innovation-partnering-seoul.webp', w: 1000, h: 750, pw: 1080, ph: 1080, pos: '50% 22%', cat: 'summits', year: 2026,
       title: 'AICT Innovation Partnering: Connect to Next, South Korea', alt: 'Standing beside the AICT Innovation Partnering: Connect to Next banner at the Global Startup Center in Seoul' },
     { slug: 'microsoft-ignite-2026-recap', src: 'https://dgs-omega.vercel.app/images/album/microsoft-ignite-2026-recap.webp', w: 1000, h: 750, pw: 1080, ph: 1080, pos: '50% 38%', cat: 'summits', year: 2026,
