@@ -1714,7 +1714,9 @@
      list; nothing else needs editing.
      ════════════════════════════════════════════════════════════ */
   var DGS_PHOTO_LIBRARY = [
-    { slug: 'aict-innovation-partnering-seoul', src: 'https://dgs-omega.vercel.app/images/album/aict-innovation-partnering-seoul.webp', w: 1000, h: 750, pw: 1080, ph: 1080, cat: 'summits', year: 2026,
+    { slug: 'faith-works-group-photo', src: 'https://dgs-omega.vercel.app/images/album/faith-works-group-photo.webp', w: 1000, h: 750, pw: 2400, ph: 1800, pos: '50% 72%', cat: 'workshops', year: 2026,
+      title: 'Faith Works', alt: 'A large group of Faith Works attendees smiling for a group photo in a function room, with the front row seated' },
+    { slug: 'aict-innovation-partnering-seoul', src: 'https://dgs-omega.vercel.app/images/album/aict-innovation-partnering-seoul.webp', w: 1000, h: 750, pw: 1080, ph: 1080, pos: '50% 22%', cat: 'summits', year: 2026,
       title: 'AICT Innovation Partnering: Connect to Next, South Korea', alt: 'Standing beside the AICT Innovation Partnering: Connect to Next banner at the Global Startup Center in Seoul' },
     { slug: 'microsoft-ignite-2026-recap', src: 'https://dgs-omega.vercel.app/images/album/microsoft-ignite-2026-recap.webp', w: 1000, h: 750, pw: 1080, ph: 1080, pos: '50% 38%', cat: 'summits', year: 2026,
       title: 'Microsoft Ignite 2026 Recap, South Korea', alt: 'Standing beside the Microsoft Ignite 2026 Recap screen at Microsoft Korea, overlooking Seoul' },
